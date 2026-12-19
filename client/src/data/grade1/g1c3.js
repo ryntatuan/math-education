@@ -208,26 +208,12 @@ export const g1c3 = {
           }
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đặt tính", "viết các số thẳng cột với nhau"],
-                ["Bước 2 — Tính", "tính lần lượt từ phải sang trái"],
-                ["Bước 3 — Thử lại", "kiểm lại bằng cách tính ngược lại một lần nữa"],
-              ]
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           "type": "typeAnswer",
           "content": {
             "question": "Tính rồi viết kết quả",
-            "expression": "8 + 8 =",
-            "answer": 16,
-            "mascotHint": "8 + 2 = 10, còn lại 6 nên 10 + 6 = 16."
+            "expression": "5 + 4 =",
+            "answer": 9,
+            "mascotHint": "Từ 5 đếm thêm 4 bước: 6, 7, 8, 9. Vậy 5 + 4 = 9."
           }
         },
         {
@@ -714,20 +700,6 @@ export const g1c3 = {
           }
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đặt tính", "viết các số thẳng cột với nhau"],
-                ["Bước 2 — Tính", "tính lần lượt từ phải sang trái"],
-                ["Bước 3 — Thử lại", "kiểm lại bằng cách tính ngược lại một lần nữa"],
-              ]
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "8 − 1 bằng bao nhiêu?",
@@ -1189,12 +1161,17 @@ export const g1c3 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "4 + 8 bằng bao nhiêu?",
-            options: [11, 12, 13, 22],
-            answer: 12,
-            mascotHint: "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 12."
+          "type": "quiz",
+          "content": {
+            "question": "4 + 5 bằng bao nhiêu?",
+            "options": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "answer": 9,
+            "mascotHint": "Từ 4 đếm thêm 5 bước: 5, 6, 7, 8, 9."
           }
         },
         {
@@ -1625,12 +1602,17 @@ export const g1c3 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "5 + 7 bằng bao nhiêu?",
-            options: [2, 11, 12, 13],
-            answer: 12,
-            mascotHint: "hàng đơn vị 5 + 7 = 12, viết 2 nhớ 1. Kết quả 12."
+          "type": "quiz",
+          "content": {
+            "question": "5 + 3 bằng bao nhiêu?",
+            "options": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "answer": 8,
+            "mascotHint": "Từ 5 đếm thêm 3 bước: 6, 7, 8."
           }
         },
         {

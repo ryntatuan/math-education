@@ -17,7 +17,7 @@ export function nhanhLop1(topic, _gNum, _grade, _depth, _topicId, _pickFromGrade
 // --- GRADE 1 GENERATORS ---
 // ==========================================
 if (topic === "g1_count") {
-  const count = randInt(1, 15);
+  const count = randInt(1, 10);
   const emoji = EMOJIS[randInt(0, EMOJIS.length - 1)];
   const icons = Array(count).fill(emoji).join(" ");
   return {
@@ -56,8 +56,8 @@ if (topic === "g1_add_sub_10") {
   }
 }
 if (topic === "g1_compare") {
-  const a = randInt(0, 20);
-  let b = randInt(0, 20);
+  const a = randInt(0, 10);
+  let b = randInt(0, 10);
   if (Math.random() < 0.25) b = a;
   let ans = "=";
   if (a > b) ans = ">";
@@ -66,7 +66,7 @@ if (topic === "g1_compare") {
     question: `Điền dấu thích hợp vào chỗ trống: ${a} ... ${b}`,
     options: [">", "<", "="],
     answer: ans,
-    hint: "Mũi tên nhọn luôn chĩa về phía số bé hơn!",
+    hint: "Dấu lớn (>) mở về phía số lớn hơn, mũi nhọn chĩa về phía số bé hơn!",
     explanation: `${a} ${ans} ${b}.`,
   };
 }
@@ -80,7 +80,7 @@ if (topic === "g1_add_sub_20") {
       question: `Tính nhẩm: ${a} + ${b} = ?`,
       options: generateOptions(ans, 4),
       answer: ans,
-      hint: `Tách số hoặc đếm thêm: ${a} + ${b} = ${ans}!`,
+      hint: `Bắt đầu từ ${a}, tách ${b} để cộng đủ 10 trước rồi cộng phần còn lại!`,
       explanation: `${a} + ${b} = ${ans}.`,
     };
   } else {
@@ -91,7 +91,7 @@ if (topic === "g1_add_sub_20") {
       question: `Tính nhẩm: ${a} - ${b} = ?`,
       options: generateOptions(ans, 4),
       answer: ans,
-      hint: `Lấy ${a} trừ đi ${b} bằng bao nhiêu?`,
+      hint: `Bắt đầu từ ${a}, đếm lùi ${b} bước để tìm kết quả!`,
       explanation: `${a} - ${b} = ${ans}.`,
     };
   }
@@ -109,15 +109,32 @@ if (topic === "g1_numbers_100") {
   };
 }
 if (topic === "g1_add_sub_100") {
-  const a = randInt(20, 70);
-  const b = randInt(1, 9);
-  const ans = a + b;
+  const isAdd = Math.random() > 0.45;
+  if (isAdd) {
+    const chuc = randInt(2, 8);
+    const dv = randInt(0, 7);
+    const b = randInt(1, 9 - dv);
+    const a = chuc * 10 + dv;
+    const ans = a + b;
+    return {
+      question: `Tính nhẩm: ${a} + ${b} = ?`,
+      options: generateOptions(ans, 5),
+      answer: ans,
+      hint: `Cộng hàng đơn vị trước: ${dv} + ${b} = ${dv + b}, giữ nguyên ${chuc} chục!`,
+      explanation: `${a} + ${b} = ${ans}.`,
+    };
+  }
+  const chuc = randInt(2, 9);
+  const dv = randInt(2, 9);
+  const b = randInt(1, dv);
+  const a = chuc * 10 + dv;
+  const ans = a - b;
   return {
-    question: `Tính nhẩm: ${a} + ${b} = ?`,
+    question: `Tính nhẩm: ${a} - ${b} = ?`,
     options: generateOptions(ans, 5),
     answer: ans,
-    hint: `Cộng hàng đơn vị trước: 0 + ${b} = ${b}!`,
-    explanation: `${a} + ${b} = ${ans}.`,
+    hint: `Trừ hàng đơn vị trước: ${dv} − ${b} = ${dv - b}, giữ nguyên ${chuc} chục!`,
+    explanation: `${a} - ${b} = ${ans}.`,
   };
 }
 if (topic === "g1_shapes") {
@@ -144,14 +161,15 @@ if (topic === "g1_shapes") {
 }
 if (topic === "g1_time_clock") {
   const hour = randInt(1, 12);
+  const wrongs = [];
+  for (const offset of [1, -1, 2, -2, 3, 6]) {
+    const h = ((hour - 1 + offset + 12) % 12) + 1;
+    if (h !== hour && !wrongs.includes(h)) wrongs.push(h);
+    if (wrongs.length === 3) break;
+  }
   return {
     question: `Đồng hồ có kim ngắn chỉ số ${hour}, kim dài chỉ số 12. Hỏi lúc đó là mấy giờ?`,
-    options: shuffle([
-      `${hour} giờ`,
-      `${(hour % 12) + 1} giờ`,
-      `${hour > 1 ? hour - 1 : 12} giờ`,
-      "12 giờ",
-    ]),
+    options: shuffle([`${hour} giờ`, ...wrongs.map((h) => `${h} giờ`)]),
     answer: `${hour} giờ`,
     hint: "Kim ngắn chỉ số nào là đúng số giờ đó khi kim dài chỉ số 12!",
     explanation: `Kim ngắn chỉ ${hour}, kim dài chỉ 12 là ${hour} giờ đúng.`,
@@ -182,17 +200,25 @@ if (topic === "g1_numbers_20") {
   const n = randInt(11, 20);
   const chuc = Math.floor(n / 10);
   const dv = n % 10;
+  const correct = `${chuc} chục và ${dv} đơn vị`;
+  const candidates = [
+    `${dv} chục và ${chuc} đơn vị`,
+    `${chuc} chục và ${dv === 9 ? 8 : dv + 1} đơn vị`,
+    `${chuc === 1 ? 2 : 1} chục và ${dv} đơn vị`,
+    `${chuc} chục và ${dv === 0 ? 1 : dv - 1} đơn vị`,
+    `0 chục và ${dv} đơn vị`,
+  ];
+  const opts = [correct];
+  for (const c of candidates) {
+    if (!opts.includes(c)) opts.push(c);
+    if (opts.length === 4) break;
+  }
   return {
     question: `Số ${n} gồm mấy chục và mấy đơn vị?`,
-    options: shuffle([
-      `${chuc} chục và ${dv} đơn vị`,
-      `${dv} chục và ${chuc} đơn vị`,
-      `${chuc} chục và ${dv === 9 ? 8 : dv + 1} đơn vị`,
-      `2 chục và ${dv} đơn vị`,
-    ]),
-    answer: `${chuc} chục và ${dv} đơn vị`,
-    hint: "Số từ 11 đến 20 luôn gồm 1 chục và một số đơn vị!",
-    explanation: `${n} = 10 + ${dv}, tức là ${chuc} chục và ${dv} đơn vị.`,
+    options: shuffle(opts),
+    answer: correct,
+    hint: "Hàng chục là chữ số đứng trước, hàng đơn vị là chữ số đứng sau!",
+    explanation: `${n} = ${chuc * 10} + ${dv}, tức là ${chuc} chục và ${dv} đơn vị.`,
   };
 }
 if (topic === "g1_shapes_3d") {
@@ -315,13 +341,22 @@ if (topic === "g1_compare_2digit") {
   };
 }
 if (topic === "g1_length_cm") {
+  const makePosOpts = (ans) => {
+    const set = new Set([ans]);
+    for (const d of [1, 2, -1, 3, -2, 4]) {
+      const v = ans + d;
+      if (v >= 1) set.add(v);
+      if (set.size === 4) break;
+    }
+    return shuffle([...set]);
+  };
   const kieu = randInt(0, 2);
   if (kieu === 0) {
     const a = randInt(3, 12);
     const b = randInt(2, 9);
     return {
       question: `Đoạn thẳng AB dài ${a} cm, đoạn thẳng BC dài ${b} cm. Hỏi đoạn thẳng AC (nối tiếp) dài bao nhiêu xăng-ti-mét?`,
-      options: generateOptions(a + b, 3).map((x) => Math.max(1, x)),
+      options: makePosOpts(a + b),
       answer: a + b,
       hint: "Nối tiếp nhau thì cộng hai độ dài lại!",
       explanation: `${a} + ${b} = ${a + b} cm.`,
@@ -332,7 +367,7 @@ if (topic === "g1_length_cm") {
     const b = randInt(2, 7);
     return {
       question: `Băng giấy dài ${a} cm, cắt đi ${b} cm. Hỏi băng giấy còn lại dài bao nhiêu xăng-ti-mét?`,
-      options: generateOptions(a - b, 3).map((x) => Math.max(1, x)),
+      options: makePosOpts(a - b),
       answer: a - b,
       hint: "Cắt đi thì làm phép trừ!",
       explanation: `${a} - ${b} = ${a - b} cm.`,

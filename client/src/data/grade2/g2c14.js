@@ -651,36 +651,30 @@ export const g2c14 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Nhìn kỹ", "nhìn hết cả hình, xem có mấy nhóm đồ vật"],
-                ["Bước 2 — Đếm", "đếm từng nhóm, lần lượt từ trái sang phải"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa rồi mới đọc số"],
-              ],
-            },
-            text: "Ba bước đếm cho đúng — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
-          },
+          "type": "quiz",
+          "content": {
+            "question": "Nhóm Hoa có 7 vạch kiểm đếm, nhóm Mai có 5 vạch. Nhóm nào nhiều hơn?",
+            "options": [
+              "Nhóm Hoa",
+              "Nhóm Mai",
+              "Hai nhóm bằng nhau"
+            ],
+            "answer": "Nhóm Hoa",
+            "mascotHint": "7 nhiều hơn 5 nên nhóm Hoa có nhiều hơn nhóm Mai."
+          }
         },
         {
-          type: "quiz",
-          content: {
-            question: "7 × 3 bằng bao nhiêu?",
-            options: [20, 21, 22, 31],
-            answer: 21,
-            mascotHint: "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 21.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "6 × 9 bằng bao nhiêu?",
-            options: [4, 53, 54, 55],
-            answer: 54,
-            mascotHint: "hàng đơn vị 6 × 9 = 54, viết 4 nhớ 5. Kết quả 54.",
-          },
+          "type": "quiz",
+          "content": {
+            "question": "Trong túi chỉ toàn bi xanh, lấy ra 1 viên bi thì việc lấy được bi đỏ là:",
+            "options": [
+              "Chắc chắn xảy ra",
+              "Có thể xảy ra",
+              "Không thể xảy ra"
+            ],
+            "answer": "Không thể xảy ra",
+            "mascotHint": "Trong túi không có bi đỏ nên không thể lấy được bi đỏ."
+          }
         },
         {
           type: "quiz",

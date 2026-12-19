@@ -50,18 +50,6 @@ export const g1c7 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị bé học", "Dùng để làm gì"],
-              rows: [
-                ["xăng-ti-mét (cm)", "đo độ dài vật ngắn: bút chì, quyển sách"],
-              ],
-            },
-            text: "Ba bước đo cho đúng\n· Bước 1 — Đặt thước sát vật, vạch 0 trùng với một đầu vật\n· Bước 2 — Nhìn đầu kia của vật, đọc số ở vạch đó\n· Bước 3 — Ghi kết quả kèm đơn vị cm rồi đo lại một lần",
-          },
-        },
-        {
           type: "concept",
           content: {
             badge: "Mẹo Nhớ",
@@ -257,18 +245,6 @@ export const g1c7 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị bé học", "Dùng để làm gì"],
-              rows: [
-                ["xăng-ti-mét (cm)", "đo độ dài vật ngắn: bút chì, quyển sách"],
-              ],
-            },
-            text: "Ba bước đo cho đúng\n· Bước 1 — Đặt thước sát vật, vạch 0 trùng với một đầu vật\n· Bước 2 — Nhìn đầu kia của vật, đọc số ở vạch đó\n· Bước 3 — Ghi kết quả kèm đơn vị cm rồi đo lại một lần",
-          },
-        },
-        {
           type: "concept",
           content: {
             badge: "Mẹo Nhớ",
@@ -377,18 +353,6 @@ export const g1c7 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị bé học", "Dùng để làm gì"],
-              rows: [
-                ["xăng-ti-mét (cm)", "đo độ dài vật ngắn: bút chì, quyển sách"],
-              ],
-            },
-            text: "Ba bước đo cho đúng\n· Bước 1 — Đặt thước sát vật, vạch 0 trùng với một đầu vật\n· Bước 2 — Nhìn đầu kia của vật, đọc số ở vạch đó\n· Bước 3 — Ghi kết quả kèm đơn vị cm rồi đo lại một lần",
-          },
-        },
-        {
           type: "concept",
           content: {
             badge: "Mẹo Nhớ",
@@ -474,18 +438,6 @@ export const g1c7 = {
               },
               label: "Đầu vật đặt ở vạch 0, đầu kia ở vạch 8 → vật dài 8 cm",
             },
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị bé học", "Dùng để làm gì"],
-              rows: [
-                ["xăng-ti-mét (cm)", "đo độ dài vật ngắn: bút chì, quyển sách"],
-              ],
-            },
-            text: "Ba bước đo cho đúng\n· Bước 1 — Đặt thước sát vật, vạch 0 trùng với một đầu vật\n· Bước 2 — Nhìn đầu kia của vật, đọc số ở vạch đó\n· Bước 3 — Ghi kết quả kèm đơn vị cm rồi đo lại một lần",
           },
         },
         {
@@ -592,18 +544,6 @@ export const g1c7 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị bé học", "Dùng để làm gì"],
-              rows: [
-                ["xăng-ti-mét (cm)", "đo độ dài vật ngắn: bút chì, quyển sách"],
-              ],
-            },
-            text: "Ba bước đo cho đúng\n· Bước 1 — Đặt thước sát vật, vạch 0 trùng với một đầu vật\n· Bước 2 — Nhìn đầu kia của vật, đọc số ở vạch đó\n· Bước 3 — Ghi kết quả kèm đơn vị cm rồi đo lại một lần",
-          },
-        },
-        {
           type: "concept",
           content: {
             badge: "Mẹo Nhớ",
@@ -696,18 +636,6 @@ export const g1c7 = {
               },
               label: "Ước lượng 20 cm — đo thật 20 cm ✓",
             },
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị bé học", "Dùng để làm gì"],
-              rows: [
-                ["xăng-ti-mét (cm)", "đo độ dài vật ngắn: bút chì, quyển sách"],
-              ],
-            },
-            text: "Ba bước đo cho đúng\n· Bước 1 — Đặt thước sát vật, vạch 0 trùng với một đầu vật\n· Bước 2 — Nhìn đầu kia của vật, đọc số ở vạch đó\n· Bước 3 — Ghi kết quả kèm đơn vị cm rồi đo lại một lần",
           },
         },
         {
@@ -951,18 +879,6 @@ export const g1c7 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị bé học", "Dùng để làm gì"],
-              rows: [
-                ["xăng-ti-mét (cm)", "đo độ dài vật ngắn: bút chì, quyển sách"],
-              ],
-            },
-            text: "Ba bước đo cho đúng\n· Bước 1 — Đặt thước sát vật, vạch 0 trùng với một đầu vật\n· Bước 2 — Nhìn đầu kia của vật, đọc số ở vạch đó\n· Bước 3 — Ghi kết quả kèm đơn vị cm rồi đo lại một lần",
-          },
-        },
-        {
           type: "concept",
           content: {
             badge: "Mẹo Nhớ",
@@ -1073,18 +989,6 @@ export const g1c7 = {
               remember: true,
             },
             text: "Bé tự đặt tính: 4 + 6\nhàng đơn vị 4 + 6 = 10, viết 0 nhớ 1\ncòn nhớ 1 ở hàng cao hơn, viết 1\nVậy 4 + 6 = 10.",
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị bé học", "Dùng để làm gì"],
-              rows: [
-                ["xăng-ti-mét (cm)", "đo độ dài vật ngắn: bút chì, quyển sách"],
-              ],
-            },
-            text: "Ba bước đo cho đúng\n· Bước 1 — Đặt thước sát vật, vạch 0 trùng với một đầu vật\n· Bước 2 — Nhìn đầu kia của vật, đọc số ở vạch đó\n· Bước 3 — Ghi kết quả kèm đơn vị cm rồi đo lại một lần",
           },
         },
         {
@@ -1230,13 +1134,17 @@ export const g1c7 = {
           },
         },
         {
-          type: "quiz",
-          content: {
-            question: "Con nào cao hơn?",
-            options: ["Hươu cao cổ", "Ngựa vằn", "Hai con cao bằng nhau"],
-            answer: "Hươu cao cổ",
-            mascotHint: "Hươu cao cổ cao hơn ngựa vằn.",
-          },
+          "type": "quiz",
+          "content": {
+            "question": "So sánh chiều cao ngoài đời thật: giữa hươu cao cổ và ngựa vằn, con nào cao hơn?",
+            "options": [
+              "Hươu cao cổ",
+              "Ngựa vằn",
+              "Hai con cao bằng nhau"
+            ],
+            "answer": "Hươu cao cổ",
+            "mascotHint": "Hươu cao cổ có chiếc cổ rất dài nên cao hơn ngựa vằn."
+          }
         },
         {
           type: "quiz",

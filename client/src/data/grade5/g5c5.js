@@ -73,33 +73,6 @@ export const g5c5 = {
           }
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Hình nào có 3 cạnh?",
@@ -210,33 +183,6 @@ export const g5c5 = {
               "hình thang có đường cao là khoảng cách giữa hai đáy.",
               "Cách kiểm tra: bé đếm cạnh, tìm hai đáy; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
             ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
           }
         },
         {
@@ -370,33 +316,6 @@ export const g5c5 = {
               "hình tròn có đường kính gấp đôi bán kính.",
               "Cách kiểm tra: bé tìm tâm, đo bán kính; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
             ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
           }
         },
         {
@@ -653,33 +572,6 @@ export const g5c5 = {
               "hình tròn có đường kính gấp đôi bán kính.",
               "Cách kiểm tra: bé tìm tâm, đo bán kính; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
             ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
           }
         },
         {

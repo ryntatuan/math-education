@@ -309,32 +309,6 @@ export const g3c2 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              "rows": [
-                [
-                  "Bước 1 — Số chữ số",
-                  "nhiều chữ số hơn thì số đó lớn hơn"
-                ],
-                [
-                  "Bước 2 — So từ trái",
-                  "so từng hàng từ trái sang phải, khác nhau thì dừng"
-                ],
-                [
-                  "Bước 3 — Đọc số",
-                  "đọc từ trái sang phải, hết mỗi lớp ba chữ số"
-                ]
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "8 × 8 bằng bao nhiêu?",
@@ -707,32 +681,6 @@ export const g3c2 = {
               "Học thuộc rồi thì đọc ngược lại cũng được: 35 : 7 = 5.",
               "Đọc thành tiếng 3 lần mỗi dòng, rồi tự che kết quả để tự kiểm tra."
             ]
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              "rows": [
-                [
-                  "Bước 1 — Số chữ số",
-                  "nhiều chữ số hơn thì số đó lớn hơn"
-                ],
-                [
-                  "Bước 2 — So từ trái",
-                  "so từng hàng từ trái sang phải, khác nhau thì dừng"
-                ],
-                [
-                  "Bước 3 — Đọc số",
-                  "đọc từ trái sang phải, hết mỗi lớp ba chữ số"
-                ]
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
           }
         },
         {
@@ -1111,32 +1059,6 @@ export const g3c2 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              "rows": [
-                [
-                  "Bước 1 — Số chữ số",
-                  "nhiều chữ số hơn thì số đó lớn hơn"
-                ],
-                [
-                  "Bước 2 — So từ trái",
-                  "so từng hàng từ trái sang phải, khác nhau thì dừng"
-                ],
-                [
-                  "Bước 3 — Đọc số",
-                  "đọc từ trái sang phải, hết mỗi lớp ba chữ số"
-                ]
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "8 × 2 bằng bao nhiêu?",
@@ -1507,32 +1429,6 @@ export const g3c2 = {
               "Học thuộc rồi thì đọc ngược lại cũng được: 45 : 9 = 5.",
               "Đọc thành tiếng 3 lần mỗi dòng, rồi tự che kết quả để tự kiểm tra."
             ]
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              "rows": [
-                [
-                  "Bước 1 — Số chữ số",
-                  "nhiều chữ số hơn thì số đó lớn hơn"
-                ],
-                [
-                  "Bước 2 — So từ trái",
-                  "so từng hàng từ trái sang phải, khác nhau thì dừng"
-                ],
-                [
-                  "Bước 3 — Đọc số",
-                  "đọc từ trái sang phải, hết mỗi lớp ba chữ số"
-                ]
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
           }
         },
         {

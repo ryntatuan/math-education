@@ -271,23 +271,6 @@ export const g1c1 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                [
-                  "Bước 1 — Nhìn kỹ",
-                  "nhìn hết cả hình, xem có mấy nhóm đồ vật",
-                ],
-                ["Bước 2 — Đếm", "đếm từng nhóm, lần lượt từ trái sang phải"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa rồi mới đọc số"],
-              ],
-            },
-            text: "Ba bước đếm cho đúng — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question:
@@ -584,38 +567,6 @@ export const g1c1 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                [
-                  "Bước 1 — Nhìn kỹ",
-                  "nhìn hết cả hình, xem có mấy nhóm đồ vật",
-                ],
-                ["Bước 2 — Đếm", "đếm từng nhóm, lần lượt từ trái sang phải"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa rồi mới đọc số"],
-              ],
-            },
-            text: "Ba bước đếm cho đúng — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question:
-              "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa",
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint:
-              "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "Bé đếm từ 1: số nào đếm đến sau — 4 hay 6?",
@@ -787,38 +738,6 @@ export const g1c1 = {
               ],
               unit: "Bé đếm xem có mấy con chim",
             },
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                [
-                  "Bước 1 — Nhìn kỹ",
-                  "nhìn hết cả hình, xem có mấy nhóm đồ vật",
-                ],
-                ["Bước 2 — Đếm", "đếm từng nhóm, lần lượt từ trái sang phải"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa rồi mới đọc số"],
-              ],
-            },
-            text: "Ba bước đếm cho đúng — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question:
-              "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa",
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint:
-              "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi.",
           },
         },
         {
@@ -1018,44 +937,6 @@ export const g1c1 = {
               "Ghép hết mà không nhóm nào thừa thì hai nhóm BẰNG NHAU.",
               "Ví dụ: 3 con ếch và 2 chiếc lá — ghép đôi thì thừa ra 1 con ếch, vậy ếch nhiều hơn lá.",
             ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                [
-                  "Bước 1 — Đếm",
-                  "đếm số lượng của mỗi bên (hoặc đọc hai số đã cho)",
-                ],
-                [
-                  "Bước 2 — Ghép đôi",
-                  "ghép từng cặp một để thấy bên nào thừa ra",
-                ],
-                [
-                  "Bước 3 — Nói kết quả",
-                  "nói lại một lần nữa: nhiều hơn, ít hơn hay bằng nhau",
-                ],
-              ],
-            },
-            text: "Ba bước so sánh — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question:
-              "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa",
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint:
-              "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi.",
           },
         },
         {
@@ -1514,44 +1395,6 @@ export const g1c1 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                [
-                  "Bước 1 — Đếm",
-                  "đếm số lượng của mỗi bên (hoặc đọc hai số đã cho)",
-                ],
-                [
-                  "Bước 2 — Ghép đôi",
-                  "ghép từng cặp một để thấy bên nào thừa ra",
-                ],
-                [
-                  "Bước 3 — Nói kết quả",
-                  "nói lại một lần nữa: nhiều hơn, ít hơn hay bằng nhau",
-                ],
-              ],
-            },
-            text: "Ba bước so sánh — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question:
-              "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa",
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint:
-              "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "Số nào lớn hơn: 8 hay 4?",
@@ -1725,38 +1568,6 @@ export const g1c1 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                [
-                  "Bước 1 — Nhìn kỹ",
-                  "nhìn hết cả hình, xem có mấy nhóm đồ vật",
-                ],
-                ["Bước 2 — Đếm", "đếm từng nhóm, lần lượt từ trái sang phải"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa rồi mới đọc số"],
-              ],
-            },
-            text: "Ba bước đếm cho đúng — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question:
-              "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa",
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint:
-              "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "Số nào lớn hơn: 9 hay 5?",
@@ -1898,39 +1709,6 @@ export const g1c1 = {
           },
         },
         {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "So sánh hai số cho đúng",
-            explanation:
-              "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            points: [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 10 có 2 chữ số, 5 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-            ],
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Bé đếm tiếp: ngay sau số 10 thì đến số nào?",
-            options: [10, 11, 12, 20],
-            answer: 11,
-            mascotHint: "Đếm tiếp một bước từ số đã cho thì được số đó.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Số nào LỚN NHẤT trong các số sau: 10, 5, 45, 6?",
-            options: ["5", "6", "10", "45"],
-            answer: "45",
-            mascotHint:
-              "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 45.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "6 gồm 2 và mấy?",
@@ -2056,44 +1834,6 @@ export const g1c1 = {
               "Ba dấu cần nhớ: “>” đọc là lớn hơn, “<” đọc là bé hơn, “=” đọc là bằng nhau.",
               "Với hai số của bài này: 6 < 11, đọc là “6 bé hơn 11”.",
             ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                [
-                  "Bước 1 — Đếm",
-                  "đếm số lượng của mỗi bên (hoặc đọc hai số đã cho)",
-                ],
-                [
-                  "Bước 2 — Ghép đôi",
-                  "ghép từng cặp một để thấy bên nào thừa ra",
-                ],
-                [
-                  "Bước 3 — Nói kết quả",
-                  "nói lại một lần nữa: nhiều hơn, ít hơn hay bằng nhau",
-                ],
-              ],
-            },
-            text: "Ba bước so sánh — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question:
-              "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa",
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint:
-              "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi.",
           },
         },
         {

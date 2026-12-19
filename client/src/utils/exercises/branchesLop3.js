@@ -21,7 +21,7 @@ if (topic === "g3_mul_6789") {
     question: `Tính nhẩm: ${t} × ${m} = ?`,
     options: generateOptions(ans, 8),
     answer: ans,
-    hint: `Nhẩm bảng nhân ${t}: ${t} × ${m} = ${ans}!`,
+    hint: `Nhẩm lại bảng nhân ${t}: lấy ${t} × ${m - 1} rồi cộng thêm ${t}!`,
     explanation: `${t} × ${m} = ${ans}.`,
   };
 }
@@ -68,23 +68,38 @@ if (topic === "g3_mul_div_multi") {
   };
 }
 if (topic === "g3_numbers_100k") {
-  const roman = [
-    { r: "IV", v: 4 },
-    { r: "VI", v: 6 },
-    { r: "IX", v: 9 },
-    { r: "XI", v: 11 },
-    { r: "XIV", v: 14 },
-    { r: "XV", v: 15 },
-    { r: "XIX", v: 19 },
-    { r: "XX", v: 20 },
-  ];
-  const chosen = roman[randInt(0, roman.length - 1)];
+  const kieu = randInt(0, 1);
+  if (kieu === 0) {
+    const n = randInt(10000, 99999);
+    const chucNghin = Math.floor(n / 10000);
+    const nghin = Math.floor((n % 10000) / 1000);
+    const tram = Math.floor((n % 1000) / 100);
+    const chuc = Math.floor((n % 100) / 10);
+    const dv = n % 10;
+    const { answer, options } = digitPlaceOptions([
+      { value: chucNghin, label: "chục nghìn" },
+      { value: nghin, label: "nghìn" },
+      { value: tram, label: "trăm" },
+      { value: chuc, label: "chục" },
+      { value: dv, label: "đơn vị" },
+    ]);
+    return {
+      question: `Số ${n.toLocaleString("en-US").replaceAll(",", " ")} gồm mấy chục nghìn, nghìn, trăm, chục và đơn vị?`,
+      options,
+      answer,
+      hint: "Đọc lần lượt từ trái sang phải: chục nghìn → nghìn → trăm → chục → đơn vị!",
+      explanation: `${n} = ${chucNghin} chục nghìn, ${nghin} nghìn, ${tram} trăm, ${chuc} chục, ${dv} đơn vị.`,
+    };
+  }
+  const n = randInt(10001, 99998);
+  const askNext = Math.random() > 0.5;
+  const ans = askNext ? n + 1 : n - 1;
   return {
-    question: `Chữ số La Mã "${chosen.r}" biểu diễn số tự nhiên nào?`,
-    options: generateOptions(chosen.v, 4),
-    answer: chosen.v,
-    hint: "X là 10, V là 5, I là 1. I đứng trước V là 4, đứng trước X là 9!",
-    explanation: `Chữ số La Mã ${chosen.r} có giá trị là ${chosen.v}.`,
+    question: `Số ${askNext ? "liền sau" : "liền trước"} của ${n.toLocaleString("en-US").replaceAll(",", " ")} là số nào?`,
+    options: shuffle([ans, askNext ? n - 1 : n + 1, n + 10, n - 10]),
+    answer: ans,
+    hint: askNext ? "Số liền sau thì cộng thêm 1!" : "Số liền trước thì bớt đi 1!",
+    explanation: `Số ${askNext ? "liền sau" : "liền trước"} của ${n} là ${ans}.`,
   };
 }
 if (topic === "g3_perimeter_area") {
@@ -192,40 +207,51 @@ if (topic === "g3_div_3_4") {
   };
 }
 if (topic === "g3_geometry_flat") {
-  if (Math.random() > 0.5) {
-    const doan = randInt(6, 20);
-    const dat = Math.random() > 0.5;
+  const kieu = randInt(0, 2);
+  if (kieu === 0) {
+    const doan = randInt(3, 10) * 2;
     return {
       question: `Đoạn thẳng AB dài ${doan} cm. M là trung điểm của AB. Hỏi AM dài bao nhiêu xăng-ti-mét?`,
       options: generateOptions(doan / 2, 3),
       answer: doan / 2,
       hint: "Trung điểm chia đoạn thẳng thành hai phần bằng nhau!",
-      explanation: `AM = MB = ${doan} : 2 = ${doan / 2} cm${dat ? "" : ""}.`,
+      explanation: `AM = MB = ${doan} : 2 = ${doan / 2} cm.`,
     };
   }
-  const goc = [
+  if (kieu === 1) {
+    const r = randInt(3, 12);
+    const d = r * 2;
+    return {
+      question: `Một hình tròn tâm O có bán kính ${r} cm. Đường kính của hình tròn đó dài bao nhiêu xăng-ti-mét?`,
+      options: generateOptions(d, 4),
+      answer: d,
+      hint: "Đường kính luôn gấp 2 lần bán kính!",
+      explanation: `d = ${r} × 2 = ${d} cm.`,
+    };
+  }
+  const cauHoi = [
     {
-      q: "Góc bé hơn góc vuông gọi là gì?",
-      a: "góc nhọn",
-      sai: ["góc tù", "góc bẹt", "góc vuông"],
+      q: "Đường kính của hình tròn gấp mấy lần bán kính?",
+      a: "2 lần",
+      sai: ["3 lần", "4 lần", "1 lần"],
     },
     {
-      q: "Góc lớn hơn góc vuông và bé hơn góc bẹt gọi là gì?",
-      a: "góc tù",
-      sai: ["góc nhọn", "góc vuông", "góc bẹt"],
+      q: "Dụng cụ nào giúp bé kiểm tra một góc có phải góc vuông hay không?",
+      a: "ê-ke",
+      sai: ["compa", "cân", "đồng hồ"],
     },
     {
-      q: "Góc bằng hai góc vuông gọi là gì?",
-      a: "góc bẹt",
-      sai: ["góc nhọn", "góc tù", "góc vuông"],
+      q: "Điểm nằm giữa và chia đoạn thẳng thành hai phần bằng nhau gọi là gì?",
+      a: "trung điểm",
+      sai: ["tâm", "đỉnh", "góc vuông"],
     },
   ];
-  const chon = goc[randInt(0, goc.length - 1)];
+  const chon = cauHoi[randInt(0, cauHoi.length - 1)];
   return {
     question: chon.q,
     options: shuffle([chon.a, ...chon.sai]),
     answer: chon.a,
-    hint: "Góc vuông tham chiếu là góc của cạnh ô vuông trong vở!",
+    hint: "Nhớ lại kiến thức trung điểm, hình tròn và góc vuông ở Lớp 3 nhé!",
     explanation: `Đáp án đúng: ${chon.a}.`,
   };
 }
@@ -284,9 +310,15 @@ if (topic === "g3_roman") {
     { r: "XXI", v: 21 },
   ];
   const chon = laMa[randInt(0, laMa.length - 1)];
+  const optsSet = new Set([chon.v]);
+  for (const d of [1, 2, -1, 3, 4, -2, 5]) {
+    const v = chon.v + d;
+    if (v >= 1) optsSet.add(v);
+    if (optsSet.size === 4) break;
+  }
   return {
     question: `Chữ số La Mã “${chon.r}” biểu diễn số tự nhiên nào?`,
-    options: generateOptions(chon.v, 4).map((x) => Math.max(1, x)),
+    options: shuffle([...optsSet]),
     answer: chon.v,
     hint: "I = 1, V = 5, X = 10. I đứng TRƯỚC V hoặc X thì bớt đi 1!",
     explanation: `Chữ số La Mã ${chon.r} có giá trị là ${chon.v}.`,
@@ -364,18 +396,19 @@ if (topic === "g3_time_money") {
   const kieu = randInt(0, 2);
   if (kieu === 0) {
     const gio = randInt(1, 11);
-    const phut = randInt(1, 11) * 5;
+    const phut = [35, 40, 45, 50, 55][randInt(0, 4)];
+    const kem = 60 - phut;
     return {
       question: `${gio} giờ ${phut} phút còn đọc là mấy giờ kém mấy phút?`,
       options: shuffle([
-        `${gio + 1} giờ kém ${60 - phut} phút`,
-        `${gio} giờ kém ${60 - phut} phút`,
+        `${gio + 1} giờ kém ${kem} phút`,
+        `${gio} giờ kém ${kem} phút`,
         `${gio + 1} giờ kém ${phut} phút`,
         `${gio} giờ kém ${phut} phút`,
       ]),
-      answer: `${gio + 1} giờ kém ${60 - phut} phút`,
+      answer: `${gio + 1} giờ kém ${kem} phút`,
       hint: "Còn bao nhiêu phút nữa là tới giờ tiếp theo thì gọi là “kém bấy nhiêu”!",
-      explanation: `${gio} giờ ${phut} phút = ${gio + 1} giờ kém ${60 - phut} phút.`,
+      explanation: `${gio} giờ ${phut} phút = ${gio + 1} giờ kém ${kem} phút.`,
     };
   }
   if (kieu === 1) {

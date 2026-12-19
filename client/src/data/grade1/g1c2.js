@@ -131,86 +131,6 @@ export const g1c2 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            planeShape: {
-              kind: "square",
-              vertices: true,
-              vertexLabel: "đỉnh"
-            },
-            text: "hình vuông bé học hôm nay có gì đặc biệt?\n· 4 cạnh dài bằng nhau\nBé đếm cạnh, đếm đỉnh ngay trên hình vẽ rồi đọc lại đặc điểm trên nhé."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Ghi Nhớ",
-            title: "Đặc điểm của hình vuông",
-            explanation: "Nhìn hình và gọi tên đúng là bước đầu; bước sau là nêu được đặc điểm của hình vuông.",
-            points: [
-              "hình vuông có 4 cạnh dài bằng nhau.",
-              "hình vuông có 4 cạnh dài bằng nhau.",
-              "hình vuông có 4 đỉnh.",
-              "Cách kiểm tra: bé đếm cạnh, đếm đỉnh; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint: "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Hình nào có 4 cạnh dài bằng nhau?",
-            options: [
-              "hình vuông",
-              "hình tròn",
-              "hình tam giác",
-              "hình chữ nhật"
-            ],
-            answer: "hình vuông",
-            mascotHint: "hình vuông: 4 cạnh dài bằng nhau · 4 đỉnh."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong bài hôm nay có hình vuông và hình tròn. Hình nào có 4 cạnh dài bằng nhau?",
-            options: [
-              "hình vuông",
-              "hình tròn",
-              "hình tam giác",
-              "hình chữ nhật"
-            ],
-            answer: "hình vuông",
-            mascotHint: "Đáp án là hình vuông: 4 cạnh dài bằng nhau · 4 đỉnh."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Hình tròn có mấy cạnh?",
@@ -299,33 +219,6 @@ export const g1c2 = {
               "hình tam giác có 3 góc.",
               "Cách kiểm tra: bé đếm cạnh, đếm đỉnh; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
             ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint: "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi."
           }
         },
         {
@@ -657,86 +550,6 @@ export const g1c2 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            planeShape: {
-              kind: "square",
-              vertices: true,
-              vertexLabel: "đỉnh"
-            },
-            text: "hình vuông bé học hôm nay có gì đặc biệt?\n· 4 cạnh dài bằng nhau\nBé đếm cạnh, đếm đỉnh ngay trên hình vẽ rồi đọc lại đặc điểm trên nhé."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Ghi Nhớ",
-            title: "Đặc điểm của hình vuông",
-            explanation: "Nhìn hình và gọi tên đúng là bước đầu; bước sau là nêu được đặc điểm của hình vuông.",
-            points: [
-              "hình vuông có 4 cạnh dài bằng nhau.",
-              "hình vuông có 4 cạnh dài bằng nhau.",
-              "hình vuông có 4 đỉnh.",
-              "Cách kiểm tra: bé đếm cạnh, đếm đỉnh; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint: "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Hình nào có 4 cạnh dài bằng nhau?",
-            options: [
-              "hình vuông",
-              "hình tròn",
-              "hình tam giác",
-              "hình chữ nhật"
-            ],
-            answer: "hình vuông",
-            mascotHint: "hình vuông: 4 cạnh dài bằng nhau · 4 đỉnh."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong bài hôm nay có hình vuông và hình tròn và hình tam giác. Hình nào có 4 cạnh dài bằng nhau?",
-            options: [
-              "hình vuông",
-              "hình tròn",
-              "hình tam giác",
-              "hình chữ nhật"
-            ],
-            answer: "hình vuông",
-            mascotHint: "Đáp án là hình vuông: 4 cạnh dài bằng nhau · 4 đỉnh."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question:
@@ -818,86 +631,6 @@ export const g1c2 = {
               note: "1 hình tam giác (mái) · 1 hình chữ nhật (thân) · 2 hình vuông (2 cửa sổ)",
             },
           },
-        },
-        {
-          type: "visual",
-          content: {
-            planeShape: {
-              kind: "square",
-              vertices: true,
-              vertexLabel: "đỉnh"
-            },
-            text: "hình vuông bé học hôm nay có gì đặc biệt?\n· 4 cạnh dài bằng nhau\nBé đếm cạnh, đếm đỉnh ngay trên hình vẽ rồi đọc lại đặc điểm trên nhé."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Ghi Nhớ",
-            title: "Đặc điểm của hình vuông",
-            explanation: "Nhìn hình và gọi tên đúng là bước đầu; bước sau là nêu được đặc điểm của hình vuông.",
-            points: [
-              "hình vuông có 4 cạnh dài bằng nhau.",
-              "hình vuông có 4 cạnh dài bằng nhau.",
-              "hình vuông có 4 đỉnh.",
-              "Cách kiểm tra: bé đếm cạnh, đếm đỉnh; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint: "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Hình nào có 4 cạnh dài bằng nhau?",
-            options: [
-              "hình vuông",
-              "hình tròn",
-              "hình tam giác",
-              "hình chữ nhật"
-            ],
-            answer: "hình vuông",
-            mascotHint: "hình vuông: 4 cạnh dài bằng nhau · 4 đỉnh."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong bài hôm nay có hình vuông và hình tam giác và hình chữ nhật. Hình nào có 4 cạnh dài bằng nhau?",
-            options: [
-              "hình vuông",
-              "hình tròn",
-              "hình tam giác",
-              "hình chữ nhật"
-            ],
-            answer: "hình vuông",
-            mascotHint: "Đáp án là hình vuông: 4 cạnh dài bằng nhau · 4 đỉnh."
-          }
         },
         {
           type: "quiz",
@@ -990,37 +723,9 @@ export const g1c2 = {
             explanation: "Nhìn hình và gọi tên đúng là bước đầu; bước sau là nêu được đặc điểm của hình vuông.",
             points: [
               "hình vuông có 4 cạnh dài bằng nhau.",
-              "hình vuông có 4 cạnh dài bằng nhau.",
-              "hình vuông có 4 đỉnh.",
+                            "hình vuông có 4 đỉnh.",
               "Cách kiểm tra: bé đếm cạnh, đếm đỉnh; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
             ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Kiểm lại một lần nữa theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Kiểm lại một lần nữa theo điều cần nhớ",
-            mascotHint: "Kiểm lại một lần nữa rồi mới nộp bài — kiểm lại là thói quen của người học giỏi."
           }
         },
         {

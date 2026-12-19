@@ -153,6 +153,78 @@ describe("bộ sinh bài tập — tính chất của câu hỏi", () => {
     for (let lop = 1; lop <= 5; lop++)
       expect(mazeTopicId(lop)).toMatch(/^g\d+_number_maze$/);
   });
+
+  it("chất lượng sư phạm: phạm vi lớp, không lộ/sai đáp án, dấu thập phân tiếng Việt", () => {
+    const loi = [];
+    for (let i = 0; i < 60; i++) {
+      const qCount = generateQuestion(1, "g1_count");
+      if (qCount.answer < 1 || qCount.answer > 10)
+        loi.push(`g1_count ngoài 1..10: ${qCount.answer}`);
+
+      const qCmp = generateQuestion(1, "g1_compare");
+      const mCmp = qCmp.question.match(/:\s*(\d+)\s*\.\.\.\s*(\d+)/);
+      if (mCmp && (Number(mCmp[1]) > 10 || Number(mCmp[2]) > 10))
+        loi.push(`g1_compare ngoài 0..10: ${qCmp.question}`);
+
+      const q100 = generateQuestion(1, "g1_add_sub_100");
+      const m100 = q100.question.match(/(\d+)\s*([+-])\s*(\d+)/);
+      if (m100) {
+        const dv = Number(m100[1]) % 10;
+        const b = Number(m100[3]);
+        if (m100[2] === "+" && dv + b >= 10)
+          loi.push(`g1_add_sub_100 cộng có nhớ: ${q100.question}`);
+        if (m100[2] === "-" && dv < b)
+          loi.push(`g1_add_sub_100 trừ có nhớ: ${q100.question}`);
+      }
+
+      const q20 = generateQuestion(2, "g2_add_sub_20");
+      if (q20.question.includes("-") && q20.answer >= 10)
+        loi.push(`g2_add_sub_20 trừ không qua 10: ${q20.question}`);
+
+      const qCal = generateQuestion(2, "g2_time_calendar");
+      if (qCal.question.includes("chỉ số 0"))
+        loi.push(`g2_time_calendar chỉ số 0: ${qCal.question}`);
+      const mMonth = qCal.question.match(/^Tháng (\d+) có bao nhiêu ngày\?$/);
+      if (mMonth) {
+        const th = Number(mMonth[1]);
+        const expected =
+          th === 2
+            ? "28 hoặc 29 ngày"
+            : [4, 6, 9, 11].includes(th)
+              ? "30 ngày"
+              : "31 ngày";
+        if (qCal.answer !== expected)
+          loi.push(`g2_time_calendar sai ngày tháng ${th}: ${qCal.answer}`);
+      }
+
+      const qLit = generateQuestion(2, "g2_measure_weight");
+      const mLit = qLit.question.match(/Can có (\d+) lít nước, rót thêm (\d+) lít/);
+      if (mLit && qLit.answer !== Number(mLit[1]) + Number(mLit[2]))
+        loi.push(`g2_measure_weight sai đáp án: ${qLit.question} -> ${qLit.answer}`);
+
+      const q3Geo = generateQuestion(3, "g3_geometry_flat");
+      if (typeof q3Geo.answer === "number" && !Number.isInteger(q3Geo.answer))
+        loi.push(`g3_geometry_flat đáp án thập phân: ${q3Geo.answer}`);
+
+      const q4Geo = generateQuestion(4, "g4_geometry");
+      if (typeof q4Geo.answer === "number" && !Number.isInteger(q4Geo.answer))
+        loi.push(`g4_geometry đáp án thập phân: ${q4Geo.answer}`);
+
+      for (const tid of ["g5_decimals_basic", "g5_decimals_calc"]) {
+        const q = generateQuestion(5, tid);
+        if (/\d+\.\d+/.test(q.question) || /\d+\.\d+/.test(q.explanation))
+          loi.push(`${tid} lẫn dấu chấm thập phân: ${q.question} | ${q.explanation}`);
+      }
+      const q5Plane = generateQuestion(5, "g5_geometry_plane");
+      if (/\d+\.\d+/.test(String(q5Plane.answer)))
+        loi.push(`g5_geometry_plane lẫn dấu chấm thập phân: ${q5Plane.answer}`);
+
+      const q5Chart = generateQuestion(5, "g5_charts_stats");
+      if (!q5Chart.options.includes(q5Chart.answer))
+        loi.push(`g5_charts_stats mất đáp án đúng: ${q5Chart.answer}`);
+    }
+    expect(loi.slice(0, 10)).toEqual([]);
+  });
 });
 
 describe("bộ sinh bài tập — vân tay (phát hiện mọi thay đổi hành vi)", () => {

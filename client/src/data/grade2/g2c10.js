@@ -87,30 +87,6 @@ export const g2c10 = {
           },
         },
         {
-          "type": "visual",
-          "content": {
-            "baseTen": {
-              "tens": 0,
-              "ones": 1
-            },
-            "text": "1 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 1 ô rời\nVậy 1 = 0 chục và 1 đơn vị"
-          }
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Mẹo Nhớ",
-            "title": "So sánh hai số cho đúng",
-            "explanation": "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            "points": [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 10 có 2 chữ số, 1 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "Số liền sau của số 1 là số nào?",
@@ -122,19 +98,6 @@ export const g2c10 = {
             ],
             "answer": 2,
             "mascotHint": "Số liền sau hơn số đã cho 1 đơn vị: 1 + 1 = 2."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Số nào LỚN NHẤT trong các số sau: 1, 10, 100?",
-            "options": [
-              "1",
-              "10",
-              "100"
-            ],
-            "answer": "100",
-            "mascotHint": "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 100."
           }
         },
         {
@@ -227,30 +190,6 @@ export const g2c10 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "baseTen": {
-              "tens": 0,
-              "ones": 2
-            },
-            "text": "2 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 2 ô rời\nVậy 2 = 0 chục và 2 đơn vị"
-          }
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Mẹo Nhớ",
-            "title": "So sánh hai số cho đúng",
-            "explanation": "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            "points": [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 1000 có 4 chữ số, 2 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "Số liền sau của số 2 là số nào?",
@@ -262,20 +201,6 @@ export const g2c10 = {
             ],
             "answer": 3,
             "mascotHint": "Số liền sau hơn số đã cho 1 đơn vị: 2 + 1 = 3."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Số nào LỚN NHẤT trong các số sau: 2, 1000, 10, 1?",
-            "options": [
-              "1",
-              "2",
-              "10",
-              "1000"
-            ],
-            "answer": "1000",
-            "mascotHint": "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 1000."
           }
         },
         {
@@ -371,30 +296,6 @@ export const g2c10 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "baseTen": {
-              "tens": 0,
-              "ones": 3
-            },
-            "text": "3 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 3 ô rời\nVậy 3 = 0 chục và 3 đơn vị"
-          }
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Mẹo Nhớ",
-            "title": "So sánh hai số cho đúng",
-            "explanation": "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            "points": [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 100 có 3 chữ số, 3 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "Số liền sau của số 3 là số nào?",
@@ -406,20 +307,6 @@ export const g2c10 = {
             ],
             "answer": 4,
             "mascotHint": "Số liền sau hơn số đã cho 1 đơn vị: 3 + 1 = 4."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Số nào LỚN NHẤT trong các số sau: 3, 100, 200, 300?",
-            "options": [
-              "3",
-              "100",
-              "200",
-              "300"
-            ],
-            "answer": "300",
-            "mascotHint": "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 300."
           }
         },
         {
@@ -520,30 +407,6 @@ export const g2c10 = {
           },
         },
         {
-          "type": "visual",
-          "content": {
-            "baseTen": {
-              "tens": 0,
-              "ones": 4
-            },
-            "text": "4 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 4 ô rời\nVậy 4 = 0 chục và 4 đơn vị"
-          }
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Mẹo Nhớ",
-            "title": "So sánh hai số cho đúng",
-            "explanation": "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            "points": [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 250 có 3 chữ số, 4 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "Số liền sau của số 4 là số nào?",
@@ -555,20 +418,6 @@ export const g2c10 = {
             ],
             "answer": 5,
             "mascotHint": "Số liền sau hơn số đã cho 1 đơn vị: 4 + 1 = 5."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Số nào LỚN NHẤT trong các số sau: 4, 250, 10, 20?",
-            "options": [
-              "4",
-              "10",
-              "20",
-              "250"
-            ],
-            "answer": "250",
-            "mascotHint": "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 250."
           }
         },
         {
@@ -791,30 +640,6 @@ export const g2c10 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "baseTen": {
-              "tens": 0,
-              "ones": 6
-            },
-            "text": "6 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 6 ô rời\nVậy 6 = 0 chục và 6 đơn vị"
-          }
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Mẹo Nhớ",
-            "title": "So sánh hai số cho đúng",
-            "explanation": "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            "points": [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 245 có 3 chữ số, 6 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "Số liền sau của số 6 là số nào?",
@@ -826,20 +651,6 @@ export const g2c10 = {
             ],
             "answer": 7,
             "mascotHint": "Số liền sau hơn số đã cho 1 đơn vị: 6 + 1 = 7."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Số nào LỚN NHẤT trong các số sau: 6, 245, 2, 4?",
-            "options": [
-              "2",
-              "4",
-              "6",
-              "245"
-            ],
-            "answer": "245",
-            "mascotHint": "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 245."
           }
         },
         {
@@ -1085,30 +896,6 @@ export const g2c10 = {
           },
         },
         {
-          "type": "visual",
-          "content": {
-            "baseTen": {
-              "tens": 0,
-              "ones": 8
-            },
-            "text": "8 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 8 ô rời\nVậy 8 = 0 chục và 8 đơn vị"
-          }
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Mẹo Nhớ",
-            "title": "So sánh hai số cho đúng",
-            "explanation": "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            "points": [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 245 có 3 chữ số, 8 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "Số liền sau của số 8 là số nào?",
@@ -1120,20 +907,6 @@ export const g2c10 = {
             ],
             "answer": 9,
             "mascotHint": "Số liền sau hơn số đã cho 1 đơn vị: 8 + 1 = 9."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Số nào LỚN NHẤT trong các số sau: 8, 245, 100, 10?",
-            "options": [
-              "8",
-              "10",
-              "100",
-              "245"
-            ],
-            "answer": "245",
-            "mascotHint": "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 245."
           }
         },
         {
@@ -1368,30 +1141,6 @@ export const g2c10 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "baseTen": {
-              "tens": 1,
-              "ones": 0
-            },
-            "text": "10 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 1 thanh chục và 0 ô rời\nVậy 10 = 1 chục và 0 đơn vị"
-          }
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Mẹo Nhớ",
-            "title": "So sánh hai số cho đúng",
-            "explanation": "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            "points": [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 245 có 3 chữ số, 10 có 2 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "Số liền sau của số 10 là số nào?",
@@ -1403,20 +1152,6 @@ export const g2c10 = {
             ],
             "answer": 11,
             "mascotHint": "Số liền sau hơn số đã cho 1 đơn vị: 10 + 1 = 11."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Số nào LỚN NHẤT trong các số sau: 10, 245, 254, 199?",
-            "options": [
-              "10",
-              "199",
-              "245",
-              "254"
-            ],
-            "answer": "254",
-            "mascotHint": "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 254."
           }
         },
         {

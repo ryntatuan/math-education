@@ -64,50 +64,6 @@ export const g4c12 = {
           }
         },
         {
-          type: "visual",
-          content: {
-            fractionBar: {
-              parts: 3,
-              shaded: 2,
-              label: "2/3",
-              unit: "băng giấy"
-            },
-            text: "Phân số 2/3: chia băng giấy thành 3 phần bằng nhau\ntô màu 2 phần trong số đó\nĐọc là “2 phần 3”."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Ghi Nhớ",
-            title: "Đọc và hiểu phân số",
-            explanation: "Mẫu số cho biết chia thành mấy phần BẰNG NHAU; tử số cho biết lấy mấy phần.",
-            points: [
-              "Mẫu số 3 — chia đều thành 3 phần.",
-              "Tử số 2 — lấy 2 phần trong số đó.",
-              "Mẫu số phải khác 0; chia thành 0 phần thì không có gì để lấy.",
-              "Hai phân số bằng nhau khi cùng biểu diễn một phần của cùng một vật: 2/3 = 4/6."
-            ]
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong phân số 2/3, mẫu số là số nào?",
-            options: [2, 3, 4, 5],
-            answer: 3,
-            mascotHint: "Mẫu số là số dưới dấu gạch: 3."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong phân số 2/3, tử số là số nào?",
-            options: [1, 2, 3, 4],
-            answer: 2,
-            mascotHint: "Tử số là số TRÊN dấu gạch: 2."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "3 × 3 bằng bao nhiêu?",
@@ -193,80 +149,6 @@ export const g4c12 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            fractionBar: {
-              parts: 4,
-              shaded: 3,
-              label: "3/4",
-              unit: "băng giấy"
-            },
-            text: "Phân số 3/4: chia băng giấy thành 4 phần bằng nhau\ntô màu 3 phần trong số đó\nĐọc là “3 phần 4”."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Ghi Nhớ",
-            title: "Đọc và hiểu phân số",
-            explanation: "Mẫu số cho biết chia thành mấy phần BẰNG NHAU; tử số cho biết lấy mấy phần.",
-            points: [
-              "Mẫu số 4 — chia đều thành 4 phần.",
-              "Tử số 3 — lấy 3 phần trong số đó.",
-              "Mẫu số phải khác 0; chia thành 0 phần thì không có gì để lấy.",
-              "Hai phân số bằng nhau khi cùng biểu diễn một phần của cùng một vật: 3/4 = 6/8."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Số chữ số", "nhiều chữ số hơn thì số đó lớn hơn"],
-                [
-                  "Bước 2 — So từ trái",
-                  "so từng hàng từ trái sang phải, khác nhau thì dừng"
-                ],
-                ["Bước 3 — Đọc số", "đọc từ trái sang phải, hết mỗi lớp ba chữ số"]
-              ]
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong phân số 3/4, mẫu số là số nào?",
-            options: [3, 4, 5, 6],
-            answer: 4,
-            mascotHint: "Mẫu số là số dưới dấu gạch: 4."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong phân số 3/4, tử số là số nào?",
-            options: [2, 3, 4, 5],
-            answer: 3,
-            mascotHint: "Tử số là số TRÊN dấu gạch: 3."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Tính: 3/4 : 2/5 = ?",
@@ -344,70 +226,12 @@ export const g4c12 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            fractionBar: {
-              parts: 3,
-              shaded: 2,
-              label: "2/3",
-              unit: "băng giấy"
-            },
-            text: "Phân số 2/3: chia băng giấy thành 3 phần bằng nhau\ntô màu 2 phần trong số đó\nĐọc là “2 phần 3”."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Ghi Nhớ",
-            title: "Đọc và hiểu phân số",
-            explanation: "Mẫu số cho biết chia thành mấy phần BẰNG NHAU; tử số cho biết lấy mấy phần.",
-            points: [
-              "Mẫu số 3 — chia đều thành 3 phần.",
-              "Tử số 2 — lấy 2 phần trong số đó.",
-              "Mẫu số phải khác 0; chia thành 0 phần thì không có gì để lấy.",
-              "Hai phân số bằng nhau khi cùng biểu diễn một phần của cùng một vật: 2/3 = 4/6."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đơn vị", "viết kết quả luôn kèm đơn vị"],
-                ["Bước 2 — Bậc thang", "đi xuống thì nhân, đi lên thì chia"],
-                ["Bước 3 — Kiểm lại", "lấy kết quả đổi ngược lại xem có về số ban đầu"]
-              ]
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "2 × 6 bằng bao nhiêu?",
             options: [11, 12, 13, 22],
             answer: 12,
             mascotHint: "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 12."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong phân số 2/3, mẫu số là số nào?",
-            options: [2, 3, 4, 5],
-            answer: 3,
-            mascotHint: "Mẫu số là số dưới dấu gạch: 3."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong phân số 2/3, tử số là số nào?",
-            options: [1, 2, 3, 4],
-            answer: 2,
-            mascotHint: "Tử số là số TRÊN dấu gạch: 2."
           }
         },
         {
@@ -472,70 +296,12 @@ export const g4c12 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            fractionBar: {
-              parts: 4,
-              shaded: 3,
-              label: "3/4",
-              unit: "băng giấy"
-            },
-            text: "Phân số 3/4: chia băng giấy thành 4 phần bằng nhau\ntô màu 3 phần trong số đó\nĐọc là “3 phần 4”."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Ghi Nhớ",
-            title: "Đọc và hiểu phân số",
-            explanation: "Mẫu số cho biết chia thành mấy phần BẰNG NHAU; tử số cho biết lấy mấy phần.",
-            points: [
-              "Mẫu số 4 — chia đều thành 4 phần.",
-              "Tử số 3 — lấy 3 phần trong số đó.",
-              "Mẫu số phải khác 0; chia thành 0 phần thì không có gì để lấy.",
-              "Hai phân số bằng nhau khi cùng biểu diễn một phần của cùng một vật: 3/4 = 6/8."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Nhìn kỹ", "nhìn hết cả hình, xem có mấy nhóm đồ vật"],
-                ["Bước 2 — Đếm", "đếm từng nhóm, lần lượt từ trái sang phải"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa rồi mới đọc số"],
-              ]
-            },
-            text: "Ba bước đếm cho đúng — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           "type": "typeAnswer",
           "content": {
             "question": "Tính rồi viết kết quả",
             "expression": "71 × 2 =",
             "answer": 142,
             "mascotHint": "70 × 2 = 140, thêm 1 × 2 = 2 được 142."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong phân số 3/4, mẫu số là số nào?",
-            options: [3, 4, 5, 6],
-            answer: 4,
-            mascotHint: "Mẫu số là số dưới dấu gạch: 4."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong phân số 3/4, tử số là số nào?",
-            options: [2, 3, 4, 5],
-            answer: 3,
-            mascotHint: "Tử số là số TRÊN dấu gạch: 3."
           }
         },
         {

@@ -446,59 +446,18 @@ export const g2c11 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị", "Bằng bao nhiêu đơn vị liền sau"],
-              rows: [
-                ["1 m", "10 dm"],
-                ["1 dm", "10 cm"],
-              ],
-            },
-            text: "Bậc thang đơn vị đo độ dài\n· m\n· dm\n· cm\nĐi xuống một bậc: đổi ra đơn vị nhỏ hơn (1 m = 10 dm). Đi lên một bậc: đổi ra đơn vị lớn hơn.",
-          },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "Cách đổi đơn vị đo độ dài",
-            explanation:
-              "Bé chỉ cần nhớ đúng BẬC THANG đơn vị rồi nhân hoặc chia theo hệ số của từng bậc.",
-            points: [
-              "1 m = 10 dm.",
-              "Đi xuống hai bậc thì nhân hai lần: 1 m = 10 × 10 = 100 cm.",
-              "Đổi số lớn ra số bé: NHÂN. Ví dụ 2 m = 20 dm.",
-              "Đổi số bé ra số lớn: CHIA. Ví dụ 30 dm = 3 m.",
+          "type": "quiz",
+          "content": {
+            "question": "Hai tờ 500 đồng có giá trị bằng tờ tiền nào?",
+            "options": [
+              "1 000 đồng",
+              "2 000 đồng",
+              "5 000 đồng",
+              "500 đồng"
             ],
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "1 m bằng bao nhiêu dm?",
-            options: [1, 10, 11, 100],
-            answer: 10,
-            mascotHint: "Hai đơn vị liền nhau: 1 m = 10 dm.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "3 m bằng bao nhiêu dm?",
-            options: [10, 30, 40, 300],
-            answer: 30,
-            mascotHint: "Đổi số lớn ra số bé thì nhân: 3 × 10 = 30.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "965 + 613 bằng bao nhiêu?",
-            options: [578, 1577, 1578, 1579],
-            answer: 1578,
-            mascotHint: "hàng đơn vị 5 + 3 = 8, viết 8. Kết quả 1578.",
-          },
+            "answer": "1 000 đồng",
+            "mascotHint": "500 + 500 = 1 000 đồng."
+          }
         },
         {
           type: "quiz",
@@ -587,59 +546,18 @@ export const g2c11 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đơn vị", "Bằng bao nhiêu đơn vị liền sau"],
-              rows: [
-                ["1 m", "10 dm"],
-                ["1 dm", "10 cm"],
-              ],
-            },
-            text: "Bậc thang đơn vị đo độ dài\n· m\n· dm\n· cm\nĐi xuống một bậc: đổi ra đơn vị nhỏ hơn (1 m = 10 dm). Đi lên một bậc: đổi ra đơn vị lớn hơn.",
-          },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "Cách đổi đơn vị đo độ dài",
-            explanation:
-              "Bé chỉ cần nhớ đúng BẬC THANG đơn vị rồi nhân hoặc chia theo hệ số của từng bậc.",
-            points: [
-              "1 m = 10 dm.",
-              "Đi xuống hai bậc thì nhân hai lần: 1 m = 10 × 10 = 100 cm.",
-              "Đổi số lớn ra số bé: NHÂN. Ví dụ 2 m = 20 dm.",
-              "Đổi số bé ra số lớn: CHIA. Ví dụ 30 dm = 3 m.",
+          "type": "quiz",
+          "content": {
+            "question": "Bé mua bút giá 2 000 đồng và tẩy giá 1 000 đồng. Bé phải trả tất cả bao nhiêu tiền?",
+            "options": [
+              "2 000 đồng",
+              "3 000 đồng",
+              "4 000 đồng",
+              "5 000 đồng"
             ],
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "1 m bằng bao nhiêu dm?",
-            options: [1, 10, 11, 100],
-            answer: 10,
-            mascotHint: "Hai đơn vị liền nhau: 1 m = 10 dm.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "3 m bằng bao nhiêu dm?",
-            options: [10, 30, 40, 300],
-            answer: 30,
-            mascotHint: "Đổi số lớn ra số bé thì nhân: 3 × 10 = 30.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "7847 − 7823 bằng bao nhiêu?",
-            options: [23, 24, 25, 26],
-            answer: 24,
-            mascotHint: "hàng đơn vị 7 − 3 = 4, viết 4. Kết quả 24.",
-          },
+            "answer": "3 000 đồng",
+            "mascotHint": "2 000 + 1 000 = 3 000 đồng."
+          }
         },
         {
           type: "quiz",

@@ -214,35 +214,6 @@ export const g5c11 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Số chấm", "Số lần xuất hiện", "Tỉ số so với 20 lần"],
-              rows: [
-                ["1 chấm", 3, "3/20"],
-                ["3 chấm", 5, "5/20 = 1/4"],
-                ["5 chấm", 4, "4/20 = 1/5"]
-              ],
-              label: "Tổng số lần ghi được của các mặt bằng 20"
-            },
-            text: "Bảng số liệu của bài — bé đọc theo HÀNG, không đọc theo cột\nMuốn biết “tất cả”, “nhiều nhất”, “ít nhất” thì phải cộng hoặc so các con số.\nVí dụ: 3 + 5 + 4 = 12."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "Cách đọc bảng số liệu",
-            explanation: "Bảng số liệu là một bức tranh bằng số: mỗi hàng là một đối tượng, mỗi cột là một thông tin.",
-            points: [
-              "Bước 1 — đọc tên hàng (hoặc cột đầu) để biết đang nói về cái gì.",
-              "Bước 2 — đọc con số ở cột tương ứng với đối tượng đó.",
-              "Bước 3 — muốn biết “tất cả”, “nhiều nhất”, “ít nhất” thì phải CỘNG hoặc SO các con số, không đọc lại một ô.",
-              "Kiểm tra lại: tổng vừa tính phải LỚN HƠN từng con số trong bảng."
-            ]
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Trong bảng trên, số lần xuất hiện LỚN NHẤT là mấy lần?",

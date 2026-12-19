@@ -322,9 +322,9 @@ function buildQuestion(grade = 1, topicId = null, depth = 0) {
         sai: ["ở phía dưới", "ở bên trái", "ở bên phải"],
       },
       {
-        q: "Bé giơ tay phải lên. Hỏi tay đó ở phía nào của cơ thể bé?",
-        a: "phía bên phải",
-        sai: ["phía bên trái", "phía trước", "phía sau"],
+        q: "Khi bé viết bài bằng tay phải, bàn tay còn lại giữ vở là tay nào?",
+        a: "tay trái",
+        sai: ["tay phải", "cả hai tay", "tay trên"],
       },
       {
         q: "Bé đứng quay mặt về phía cửa ra vào, ba lô đeo sau lưng. Hỏi ba lô ở phía nào của bé?",

@@ -54,45 +54,12 @@ export const g3c8 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            baseTen: {
-              tens: 0,
-              ones: 1
-            },
-            text: "1 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 1 ô rời\nVậy 1 = 0 chục và 1 đơn vị"
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "So sánh hai số cho đúng",
-            explanation: "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            points: [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 2475 có 4 chữ số, 1 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Số liền sau của số 1 là số nào?",
             options: [1, 2, 3, 11],
             answer: 2,
             mascotHint: "Số liền sau hơn số đã cho 1 đơn vị: 1 + 1 = 2."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Số nào LỚN NHẤT trong các số sau: 1, 2475, 2, 4?",
-            options: ["1", "2", "4", "2475"],
-            answer: "2475",
-            mascotHint: "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 2475."
           }
         },
         {
@@ -174,33 +141,6 @@ export const g3c8 = {
               "Ba dấu cần nhớ: “>” đọc là lớn hơn, “<” đọc là bé hơn, “=” đọc là bằng nhau.",
               "Với hai số của bài này: 2 < 10000, đọc là “2 bé hơn 10000”."
             ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đơn vị", "viết kết quả luôn kèm đơn vị"],
-                ["Bước 2 — Bậc thang", "đi xuống thì nhân, đi lên thì chia"],
-                ["Bước 3 — Kiểm lại", "lấy kết quả đổi ngược lại xem có về số ban đầu"]
-              ]
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
           }
         },
         {
@@ -411,33 +351,6 @@ export const g3c8 = {
               "Ba dấu cần nhớ: “>” đọc là lớn hơn, “<” đọc là bé hơn, “=” đọc là bằng nhau.",
               "Với hai số của bài này: 4 < 10000, đọc là “4 bé hơn 10000”."
             ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đơn vị", "viết kết quả luôn kèm đơn vị"],
-                ["Bước 2 — Bậc thang", "đi xuống thì nhân, đi lên thì chia"],
-                ["Bước 3 — Kiểm lại", "lấy kết quả đổi ngược lại xem có về số ban đầu"]
-              ]
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
           }
         },
         {
@@ -766,45 +679,12 @@ export const g3c8 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            baseTen: {
-              tens: 0,
-              ones: 7
-            },
-            text: "7 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 7 ô rời\nVậy 7 = 0 chục và 7 đơn vị"
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "So sánh hai số cho đúng",
-            explanation: "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            points: [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 24 có 2 chữ số, 7 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Số liền sau của số 7 là số nào?",
             options: [7, 8, 9, 17],
             answer: 8,
             mascotHint: "Số liền sau hơn số đã cho 1 đơn vị: 7 + 1 = 8."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Số nào LỚN NHẤT trong các số sau: 7, 24, 20, 30?",
-            options: ["7", "20", "24", "30"],
-            answer: "30",
-            mascotHint: "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 30."
           }
         },
         {

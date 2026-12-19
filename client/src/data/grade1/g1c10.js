@@ -64,12 +64,12 @@ export const g1c10 = {
           "type": "numberLineAnswer",
           "content": {
             "question": "Kéo con trỏ tới kết quả đúng",
-            "expression": "7 + 7 =",
-            "answer": 14,
-            "min": 11,
-            "max": 16,
+            "expression": "4 + 5 =",
+            "answer": 9,
+            "min": 5,
+            "max": 10,
             "step": 1,
-            "mascotHint": "7 thêm 3 được 10, thêm 4 nữa được 14."
+            "mascotHint": "Từ 4 đếm thêm 5 bước: 5, 6, 7, 8, 9."
           }
         },
         {
@@ -163,13 +163,18 @@ export const g1c10 = {
           },
         },
         {
-          type: "quiz",
-          content: {
-            question: "7 + 6 bằng bao nhiêu?",
-            options: [3, 12, 13, 14],
-            answer: 13,
-            mascotHint: "hàng đơn vị 7 + 6 = 13, viết 3 nhớ 1. Kết quả 13.",
-          },
+          "type": "quiz",
+          "content": {
+            "question": "6 + 4 bằng bao nhiêu?",
+            "options": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "answer": 10,
+            "mascotHint": "6 thêm 4 vừa đủ 10."
+          }
         },
         {
           "type": "typeAnswer",

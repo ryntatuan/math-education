@@ -151,9 +151,9 @@ describe("dữ liệu bài học — không có lỗi hỏng âm thầm", () => 
     // 🔴 Hạ ngưỡng 4987 → 4900 (2026-09-29): bỏ ~47 slide dạy kiến thức CHƯA HỌC (dấu so sánh,
     //    ê-ke, bậc thang đơn vị, nhân/chia sớm) là sửa nội dung ĐÚNG, không phải xoá nhầm.
     //    Ngưỡng vẫn đủ cao để bắt được việc xoá hàng loạt.
-    // 🔴 Hạ ngưỡng 4900 → 4500 (2026-12-19): gỡ 112 bộ 3 slide "Cách Học" lặp lại (336 slide)
-    //    và 2 slide "Bảng nhớ nhanh" thừa, chỉ giữ 1 lần ở bài đầu chương 1 mỗi lớp.
-    expect(slide).toBeGreaterThanOrEqual(4500);
+    // 🔴 Hạ ngưỡng 4500 → 4100 (2026-12-19): dọn thêm 400 slide khuôn lặp & lạc đề
+    //    ("Ba bước làm bài...", "Làm xong một bài...", và cụm slide lạc đề).
+    expect(slide).toBeGreaterThanOrEqual(4100);
   });
 
   it("mọi khoá trong slide đều là khoá đã biết (không gõ sai tên khoá hình)", () => {

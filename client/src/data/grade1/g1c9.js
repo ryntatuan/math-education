@@ -48,23 +48,6 @@ export const g1c9 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Nhìn kỹ", "xem đề hỏi giờ, ngày hay đồng tiền"],
-                [
-                  "Bước 2 — Đọc từng phần",
-                  "kim ngắn rồi kim dài · thứ rồi ngày · tờ tiền rồi số tiền",
-                ],
-                ["Bước 3 — Kiểm lại", "đọc lại một lần nữa rồi mới trả lời"],
-              ],
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "Trên mặt đồng hồ có bao nhiêu số?",
@@ -180,26 +163,6 @@ export const g1c9 = {
               minute: 0,
               timeText: "7 giờ",
             },
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                [
-                  "Bước 1 — Đặt thước",
-                  "đặt vạch 0 của thước trùng với một đầu vật",
-                ],
-                ["Bước 2 — Đọc số", "nhìn đầu kia của vật xem tới vạch nào"],
-                [
-                  "Bước 3 — Ghi kết quả",
-                  "viết số đo kèm đơn vị, rồi đo lại lần nữa",
-                ],
-              ],
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai.",
           },
         },
         {
@@ -566,20 +529,6 @@ export const g1c9 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều bé cần nhớ", "Nội dung"],
-              rows: [
-                ["1 tuần", "7 ngày"],
-                ["Các ngày trong tuần", "thứ Hai → Chủ nhật"],
-                ["Xem lịch", "đọc thứ, ngày, tháng"],
-              ],
-            },
-            text: "Ba bước xem lịch\n· Bước 1 — Đọc thứ trước (thứ Hai, thứ Ba, thứ Tư)\n· Bước 2 — Đọc ngày, rồi đọc tháng\n· Bước 3 — Đọc lại cả câu: thứ … ngày … tháng …",
-          },
-        },
-        {
           type: "concept",
           content: {
             badge: "Mẹo Nhớ",
@@ -665,20 +614,6 @@ export const g1c9 = {
               ],
               label: "Hôm nay thứ Ba → hôm qua thứ Hai → ngày mai thứ Tư",
             },
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều bé cần nhớ", "Nội dung"],
-              rows: [
-                ["1 tuần", "7 ngày"],
-                ["Các ngày trong tuần", "thứ Hai → Chủ nhật"],
-                ["Xem lịch", "đọc thứ, ngày, tháng"],
-              ],
-            },
-            text: "Ba bước xem lịch\n· Bước 1 — Đọc thứ trước (thứ Hai, thứ Ba, thứ Tư)\n· Bước 2 — Đọc ngày, rồi đọc tháng\n· Bước 3 — Đọc lại cả câu: thứ … ngày … tháng …",
           },
         },
         {
@@ -778,20 +713,6 @@ export const g1c9 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều bé cần nhớ", "Nội dung"],
-              rows: [
-                ["1 tuần", "7 ngày"],
-                ["Các ngày trong tuần", "thứ Hai → Chủ nhật"],
-                ["Xem lịch", "đọc thứ, ngày, tháng"],
-              ],
-            },
-            text: "Ba bước xem lịch\n· Bước 1 — Đọc thứ trước (thứ Hai, thứ Ba, thứ Tư)\n· Bước 2 — Đọc ngày, rồi đọc tháng\n· Bước 3 — Đọc lại cả câu: thứ … ngày … tháng …",
-          },
-        },
-        {
           type: "concept",
           content: {
             badge: "Mẹo Nhớ",
@@ -886,20 +807,6 @@ export const g1c9 = {
               rows: [[13, 14, 15, 16, 17, 18, 19]],
               label: "Ngày 15 nằm ở cột Thứ Tư → ngày 15 là thứ Tư",
             },
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều bé cần nhớ", "Nội dung"],
-              rows: [
-                ["1 tuần", "7 ngày"],
-                ["Các ngày trong tuần", "thứ Hai → Chủ nhật"],
-                ["Xem lịch", "đọc thứ, ngày, tháng"],
-              ],
-            },
-            text: "Ba bước xem lịch\n· Bước 1 — Đọc thứ trước (thứ Hai, thứ Ba, thứ Tư)\n· Bước 2 — Đọc ngày, rồi đọc tháng\n· Bước 3 — Đọc lại cả câu: thứ … ngày … tháng …",
           },
         },
         {
@@ -1053,20 +960,6 @@ export const g1c9 = {
               minute: 0,
               timeText: "11 giờ đúng",
             },
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Xem giờ", "đọc kim ngắn trước, rồi kim dài"],
-                ["Bước 2 — Xem ngày", "đọc thứ, rồi ngày, rồi tháng"],
-                ["Bước 3 — Đọc lại", "nói cả câu cho đủ ý"],
-              ],
-            },
-            text: "Ba bước xem lịch và xem giờ\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.",
           },
         },
         {

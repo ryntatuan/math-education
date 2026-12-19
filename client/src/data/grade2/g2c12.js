@@ -425,32 +425,6 @@ export const g2c12 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              "rows": [
-                [
-                  "Bước 1 — Đơn vị",
-                  "viết kết quả luôn kèm đơn vị"
-                ],
-                [
-                  "Bước 2 — Bậc thang",
-                  "đi xuống thì nhân, đi lên thì chia"
-                ],
-                [
-                  "Bước 3 — Kiểm lại",
-                  "lấy kết quả đổi ngược lại xem có về số ban đầu"
-                ]
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "6 − 5 bằng bao nhiêu?",

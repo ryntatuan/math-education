@@ -32,12 +32,13 @@ if (topic === "g4_add_sub_natural") {
   const a = randInt(23500, 84200);
   const b = randInt(12300, 95000 - a);
   const ans = a + b;
+  const fmt = (x) => x.toLocaleString("en-US").replaceAll(",", " ");
   return {
-    question: `Tính: ${a.toLocaleString("vi-VN")} + ${b.toLocaleString("vi-VN")} = ?`,
+    question: `Tính: ${fmt(a)} + ${fmt(b)} = ?`,
     options: generateOptions(ans, 2000),
     answer: ans,
     hint: "Đặt tính thẳng cột từ phải sang trái!",
-    explanation: `${a} + ${b} = ${ans}.`,
+    explanation: `${fmt(a)} + ${fmt(b)} = ${fmt(ans)}.`,
   };
 }
 if (topic === "g4_mul_div_natural") {
@@ -45,12 +46,16 @@ if (topic === "g4_mul_div_natural") {
   const n = randInt(21, 85);
   const d1 = Math.floor(n / 10);
   const d2 = n % 10;
+  const sum = d1 + d2;
   const ans = n * 11;
   return {
     question: `Tính nhanh: ${n} × 11 = ?`,
     options: generateOptions(ans, 20),
     answer: ans,
-    hint: `Cộng 2 chữ số: ${d1} + ${d2} = ${d1 + d2}. Chèn kết quả vào giữa!`,
+    hint:
+      sum < 10
+        ? `Cộng 2 chữ số: ${d1} + ${d2} = ${sum}, viết vào giữa ${d1} và ${d2}!`
+        : `Cộng 2 chữ số: ${d1} + ${d2} = ${sum}, viết ${sum % 10} ở giữa rồi nhớ 1 sang hàng trăm!`,
     explanation: `${n} × 11 = ${ans}.`,
   };
 }
@@ -72,41 +77,43 @@ if (topic === "g4_divisibility") {
   const base = randInt(12, 90) * 10;
   const addVal = [0, 2, 5, 8][randInt(0, 3)];
   const testNum = base + addVal;
-  const _isDiv2 = testNum % 2 === 0;
-  const _isDiv5 = testNum % 5 === 0;
+  const div5 = testNum % 5 === 0;
   return {
     question: `Số ${testNum} có chia hết cho 5 không?`,
-    options: shuffle([
-      testNum % 5 === 0
-        ? "Có, vì tận cùng là 0 hoặc 5"
-        : "Không, vì tận cùng không phải 0 hoặc 5",
-      testNum % 5 === 0 ? "Không" : "Có",
-    ]),
-    answer:
-      testNum % 5 === 0
-        ? "Có, vì tận cùng là 0 hoặc 5"
-        : "Không, vì tận cùng không phải 0 hoặc 5",
+    options: shuffle(["Có, chia hết cho 5", "Không chia hết cho 5"]),
+    answer: div5 ? "Có, chia hết cho 5" : "Không chia hết cho 5",
     hint: "Dấu hiệu chia hết cho 5: chữ số tận cùng là 0 hoặc 5!",
-    explanation: `Số ${testNum} có chữ số tận cùng là ${testNum % 10}.`,
+    explanation: `Số ${testNum} có chữ số tận cùng là ${testNum % 10} nên ${div5 ? "chia hết" : "không chia hết"} cho 5.`,
   };
 }
 if (topic === "g4_fractions_basic") {
-  const tu = randInt(2, 6);
-  const mau = randInt(tu + 1, 9);
+  const coprime = [
+    [1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5],
+    [1, 6], [5, 6], [2, 7], [3, 7], [4, 7], [3, 8], [5, 8],
+  ];
+  const [tu, mau] = coprime[randInt(0, coprime.length - 1)];
   const factor = randInt(2, 5);
   const tuL = tu * factor;
   const mauL = mau * factor;
+  const correct = `${tu}/${mau}`;
+  const candidates = [
+    `${tu + 1}/${mau}`,
+    `${tu}/${mau + 1}`,
+    `${tuL}/${mau}`,
+    `${tu}/${mau + 2}`,
+    `${tu + 2}/${mau + 1}`,
+  ];
+  const opts = [correct];
+  for (const c of candidates) {
+    if (!opts.includes(c)) opts.push(c);
+    if (opts.length === 4) break;
+  }
   return {
     question: `Rút gọn phân số ${tuL}/${mauL} về phân số tối giản ta được:`,
-    options: shuffle([
-      `${tu}/${mau}`,
-      `${tu + 1}/${mau}`,
-      `${tu}/${mau + 1}`,
-      `${tuL}/${mau}`,
-    ]),
-    answer: `${tu}/${mau}`,
-    hint: `Chia cả tử và mẫu cho ${factor}!`,
-    explanation: `${tuL}/${mauL} = (${tuL}:${factor}) / (${mauL}:${factor}) = ${tu}/${mau}.`,
+    options: shuffle(opts),
+    answer: correct,
+    hint: `Chia cả tử số và mẫu số cho ${factor}!`,
+    explanation: `${tuL}/${mauL} = (${tuL} : ${factor}) / (${mauL} : ${factor}) = ${correct}.`,
   };
 }
 if (topic === "g4_fractions_calc") {
@@ -118,34 +125,47 @@ if (topic === "g4_fractions_calc") {
     const d = randInt(4, 6);
     const tu = a * c;
     const mau = b * d;
+    const correct = `${tu}/${mau}`;
+    const opts = [correct];
+    for (const cand of [
+      `${a + c}/${b + d}`,
+      `${tu}/${b * c}`,
+      `${a * d}/${mau}`,
+      `${tu + 1}/${mau}`,
+      `${tu}/${mau + 1}`,
+    ]) {
+      if (!opts.includes(cand)) opts.push(cand);
+      if (opts.length === 4) break;
+    }
     return {
       question: `Tính: (${a}/${b}) × (${c}/${d}) = ?`,
-      options: shuffle([
-        `${tu}/${mau}`,
-        `${a + c}/${b + d}`,
-        `${tu}/${b * c}`,
-        `${a * d}/${mau}`,
-      ]),
-      answer: `${tu}/${mau}`,
+      options: shuffle(opts),
+      answer: correct,
       hint: "Nhân phân số: Tử nhân tử, mẫu nhân mẫu!",
-      explanation: `(${a}/${b}) × (${c}/${d}) = (${a}×${c})/(${b}×${d}) = ${tu}/${mau}.`,
+      explanation: `(${a}/${b}) × (${c}/${d}) = (${a}×${c})/(${b}×${d}) = ${correct}.`,
     };
   } else {
     const a = randInt(1, 5);
     const b = randInt(1, 5);
     const m = randInt(7, 12);
     const tu = a + b;
+    const correct = `${tu}/${m}`;
+    const opts = [correct];
+    for (const cand of [
+      `${tu}/${m * 2}`,
+      `${a * b}/${m}`,
+      `${tu - 1}/${m}`,
+      `${tu + 1}/${m}`,
+    ]) {
+      if (!opts.includes(cand)) opts.push(cand);
+      if (opts.length === 4) break;
+    }
     return {
       question: `Tính: ${a}/${m} + ${b}/${m} = ?`,
-      options: shuffle([
-        `${tu}/${m}`,
-        `${tu}/${m * 2}`,
-        `${a * b}/${m}`,
-        `${tu - 1}/${m}`,
-      ]),
-      answer: `${tu}/${m}`,
+      options: shuffle(opts),
+      answer: correct,
       hint: "Cộng hai phân số cùng mẫu: Cộng các tử số, giữ nguyên mẫu số!",
-      explanation: `${a}/${m} + ${b}/${m} = (${a}+${b})/${m} = ${tu}/${m}.`,
+      explanation: `${a}/${m} + ${b}/${m} = (${a}+${b})/${m} = ${correct}.`,
     };
   }
 }
@@ -179,7 +199,7 @@ if (topic === "g4_geometry") {
       explanation: `S = ${a} × ${h} = ${s} cm².`,
     };
   } else {
-    const m = randInt(6, 16);
+    const m = randInt(3, 8) * 2;
     const n = randInt(4, 12);
     const s = (m * n) / 2;
     return {

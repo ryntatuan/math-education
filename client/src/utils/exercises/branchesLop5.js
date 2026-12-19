@@ -16,48 +16,53 @@ export function nhanhLop5(topic, _gNum, _grade, _depth, _topicId, _pickFromGrade
 if (topic === "g5_decimals_basic") {
   const n = randInt(12, 98);
   const d = randInt(1, 9);
-  const val = parseFloat(`${n}.${d}`);
+  const valStr = `${n},${d}`;
   return {
-    question: `Trong số thập phân ${val}, phần thập phân là:`,
+    question: `Trong số thập phân ${valStr}, phần thập phân là:`,
     options: shuffle([`0,${d}`, `${d}`, `${n}`, `0,0${d}`]),
     answer: `0,${d}`,
     hint: "Phần thập phân là phần đứng sau dấu phẩy!",
-    explanation: `Số ${val} có phần nguyên là ${n} và phần thập phân là 0,${d}.`,
+    explanation: `Số ${valStr} có phần nguyên là ${n} và phần thập phân là 0,${d}.`,
   };
 }
 if (topic === "g5_decimals_calc") {
-  const a = (randInt(12, 85) / 10).toFixed(1);
-  const b = (randInt(11, 45) / 10).toFixed(1);
+  const fmtDec = (x) => x.toFixed(1).replace(".", ",");
+  const aNum = randInt(12, 85) / 10;
+  let bNum = randInt(11, 45) / 10;
   const isAdd = Math.random() > 0.5;
   if (isAdd) {
-    const ans = (parseFloat(a) + parseFloat(b)).toFixed(1);
+    const ansNum = Number((aNum + bNum).toFixed(1));
+    const ans = fmtDec(ansNum);
     return {
-      question: `Tính: ${a.replace(".", ",")} + ${b.replace(".", ",")} = ?`,
+      question: `Tính: ${fmtDec(aNum)} + ${fmtDec(bNum)} = ?`,
       options: shuffle([
-        ans.replace(".", ","),
-        (parseFloat(ans) + 0.2).toFixed(1).replace(".", ","),
-        (parseFloat(ans) - 0.2).toFixed(1).replace(".", ","),
-        (parseFloat(ans) + 1).toFixed(1).replace(".", ","),
+        ans,
+        fmtDec(ansNum + 0.2),
+        fmtDec(Math.max(0.1, ansNum - 0.2)),
+        fmtDec(ansNum + 1),
       ]),
-      answer: ans.replace(".", ","),
+      answer: ans,
       hint: "Đặt tính thẳng cột các dấu phẩy rồi cộng!",
-      explanation: `${a} + ${b} = ${ans}.`,
+      explanation: `${fmtDec(aNum)} + ${fmtDec(bNum)} = ${ans}.`,
     };
   } else {
-    const big = Math.max(parseFloat(a), parseFloat(b));
-    const small = Math.min(parseFloat(a), parseFloat(b));
-    const ans = (big - small).toFixed(1);
+    if (aNum === bNum) bNum = Number((bNum + 0.5).toFixed(1));
+    const big = Math.max(aNum, bNum);
+    const small = Math.min(aNum, bNum);
+    const ansNum = Number((big - small).toFixed(1));
+    const ans = fmtDec(ansNum);
+    const opts = [ans];
+    for (const d of [0.2, -0.2, 1, 0.5, 0.3]) {
+      const v = Number((ansNum + d).toFixed(1));
+      if (v > 0 && !opts.includes(fmtDec(v))) opts.push(fmtDec(v));
+      if (opts.length === 4) break;
+    }
     return {
-      question: `Tính: ${big.toFixed(1).replace(".", ",")} - ${small.toFixed(1).replace(".", ",")} = ?`,
-      options: shuffle([
-        ans.replace(".", ","),
-        (parseFloat(ans) + 0.2).toFixed(1).replace(".", ","),
-        (parseFloat(ans) - 0.2).toFixed(1).replace(".", ","),
-        (parseFloat(ans) + 1).toFixed(1).replace(".", ","),
-      ]),
-      answer: ans.replace(".", ","),
+      question: `Tính: ${fmtDec(big)} - ${fmtDec(small)} = ?`,
+      options: shuffle(opts),
+      answer: ans,
       hint: "Đặt tính thẳng cột các dấu phẩy rồi trừ!",
-      explanation: `${big} - ${small} = ${ans}.`,
+      explanation: `${fmtDec(big)} - ${fmtDec(small)} = ${ans}.`,
     };
   }
 }
@@ -94,7 +99,7 @@ if (topic === "g5_fractions_mixed") {
 if (topic === "g5_geometry_plane") {
   const shapePick = ["triangle", "trapezoid", "circle"][randInt(0, 2)];
   if (shapePick === "triangle") {
-    const a = randInt(6, 16);
+    const a = randInt(3, 8) * 2;
     const h = randInt(4, 10);
     const s = (a * h) / 2;
     return {
@@ -108,7 +113,7 @@ if (topic === "g5_geometry_plane") {
   } else if (shapePick === "trapezoid") {
     const a = randInt(10, 18);
     const b = randInt(4, 8);
-    const h = randInt(4, 8);
+    const h = randInt(2, 4) * 2;
     const s = ((a + b) * h) / 2;
     return {
       question: `Hình thang có đáy lớn ${a} cm, đáy bé ${b} cm và chiều cao ${h} cm. Diện tích là:`,
@@ -119,20 +124,22 @@ if (topic === "g5_geometry_plane") {
       explanation: `S = (${a} + ${b}) × ${h} : 2 = ${s} cm².`,
     };
   } else {
-    const r = randInt(2, 6);
-    const s = parseFloat((r * r * 3.14).toFixed(2));
+    const r = randInt(3, 6);
+    const fmt = (x) => x.toFixed(2).replace(".", ",");
+    const s = Number((r * r * 3.14).toFixed(2));
+    const ans = `${fmt(s)} cm²`;
     return {
       question: `Hình tròn có bán kính r = ${r} cm. Diện tích hình tròn đó là:`,
       visualDisplay: renderShapeVisual("circle_r"),
       options: shuffle([
-        `${s} cm²`,
-        `${(r * 2 * 3.14).toFixed(2)} cm²`,
-        `${(s + 3.14).toFixed(2)} cm²`,
-        `${(s - 3.14).toFixed(2)} cm²`,
+        ans,
+        `${fmt(r * 2 * 3.14)} cm²`,
+        `${fmt(s + 3.14)} cm²`,
+        `${fmt(s - 3.14)} cm²`,
       ]),
-      answer: `${s} cm²`,
+      answer: ans,
       hint: "Diện tích hình tròn S = r × r × 3,14!",
-      explanation: `S = ${r} × ${r} × 3,14 = ${s} cm².`,
+      explanation: `S = ${r} × ${r} × 3,14 = ${fmt(s)} cm².`,
     };
   }
 }
@@ -179,9 +186,9 @@ if (topic === "g5_time_units") {
 if (topic === "g5_motion_basic") {
   const type = ["v", "s", "t"][randInt(0, 2)];
   if (type === "v") {
-    const s = [90, 120, 150, 180, 240][randInt(0, 4)];
+    const v = [30, 40, 45, 50, 60][randInt(0, 4)];
     const t = [2, 3, 4][randInt(0, 2)];
-    const v = s / t;
+    const s = v * t;
     return {
       question: `Một ô tô đi được quãng đường ${s} km trong ${t} giờ. Vận tốc của ô tô là:`,
       options: generateOptions(v, 10).map((x) => `${x} km/h`),
@@ -227,17 +234,22 @@ if (topic === "g5_motion_advanced") {
   };
 }
 if (topic === "g5_charts_stats") {
-  const mauSac = randInt(2, 5);
-  const phanTram = [50, 25, 20, 40][randInt(0, 3)];
-  const rutGon = ["1/2", "1/4", "1/5", "2/5"][
-    [50, 25, 20, 40].indexOf(phanTram)
+  const ds = [
+    { pt: 50, ps: "1/2" },
+    { pt: 25, ps: "1/4" },
+    { pt: 20, ps: "1/5" },
+    { pt: 40, ps: "2/5" },
+    { pt: 60, ps: "3/5" },
+    { pt: 10, ps: "1/10" },
   ];
+  const chon = ds[randInt(0, ds.length - 1)];
+  const wrongs = shuffle(ds.filter((x) => x.ps !== chon.ps)).slice(0, 3).map((x) => x.ps);
   return {
-    question: `Biểu đồ hình quạt biểu thị 100% học sinh một trường. Nếu số học sinh thích môn Toán chiếm ${phanTram}% thì tương ứng với phân số nào?`,
-    options: shuffle(["1/2", "1/4", "1/5", "2/5", "3/5", "1/10"]).slice(0, 4),
-    answer: rutGon,
-    hint: `${phanTram}% = ${phanTram}/100, rồi rút gọn phân số đó!`,
-    explanation: `${phanTram}% = ${phanTram}/100 = ${rutGon}. (Biểu đồ có ${mauSac} phần.)`,
+    question: `Biểu đồ hình quạt biểu thị 100% học sinh một trường. Nếu số học sinh thích môn Toán chiếm ${chon.pt}% thì bằng phân số nào?`,
+    options: shuffle([chon.ps, ...wrongs]),
+    answer: chon.ps,
+    hint: `${chon.pt}% = ${chon.pt}/100, rồi rút gọn phân số đó!`,
+    explanation: `${chon.pt}% = ${chon.pt}/100 = ${chon.ps}.`,
   };
 }
 // ── Lớp 5 (tiếp) ────────────────────────────────────────────────────────

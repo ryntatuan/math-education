@@ -191,66 +191,6 @@ export const g2c13 = {
           }
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Màu", "Số bạn"],
-              rows: [
-                ["Màu đỏ", 7],
-                ["Màu xanh", 4]
-              ],
-              label: "Kiểm đếm bằng vạch: cứ 5 vạch thì gạch chéo một lần"
-            },
-            text: "Bảng số liệu của bài — bé đọc theo HÀNG, không đọc theo cột\nMuốn biết “tất cả”, “nhiều nhất”, “ít nhất” thì phải cộng hoặc so các con số.\nVí dụ: 7 + 4 = 11."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "Cách đọc bảng số liệu",
-            explanation: "Bảng số liệu là một bức tranh bằng số: mỗi hàng là một đối tượng, mỗi cột là một thông tin.",
-            points: [
-              "Bước 1 — đọc tên hàng (hoặc cột đầu) để biết đang nói về cái gì.",
-              "Bước 2 — đọc con số ở cột tương ứng với đối tượng đó.",
-              "Bước 3 — muốn biết “tất cả”, “nhiều nhất”, “ít nhất” thì phải CỘNG hoặc SO các con số, không đọc lại một ô.",
-              "Kiểm tra lại: tổng vừa tính phải LỚN HƠN từng con số trong bảng."
-            ]
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong bảng trên, số lượng nào LỚN NHẤT?",
-            options: [4, 7, 8, 11],
-            answer: 7,
-            mascotHint: "Bé so các con số 7, 4 — số lớn nhất là 7.",
-            table: {
-              headers: ["Màu", "Số bạn"],
-              rows: [
-                ["Màu đỏ", 7],
-                ["Màu xanh", 4],
-              ],
-            },
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Cộng các con số trong bảng lại thì được bao nhiêu?",
-            options: [7, 11, 12, 14],
-            answer: 11,
-            mascotHint: "Lấy các con số cộng lại: 7 + 4 = 11.",
-            table: {
-              headers: ["Màu", "Số bạn"],
-              rows: [
-                ["Màu đỏ", 7],
-                ["Màu xanh", 4],
-              ],
-            },
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "8 − 5 bằng bao nhiêu?",
@@ -642,69 +582,6 @@ export const g2c13 = {
               remember: true
             },
             text: "Bé tự đặt tính: 4 × 5\nhàng đơn vị 4 × 5 = 20, viết 0 nhớ 2\ncòn nhớ 2 ở hàng cao hơn, viết 2\nVậy 4 × 5 = 20."
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc làm"],
-              rows: [
-                ["1", "Thu thập số liệu"],
-                ["2", "Phân loại"],
-                ["3", "Kiểm đếm"],
-              ],
-              label: "Luyện tập chung: 3 bước đầu"
-            },
-            text: "Bảng số liệu của bài — bé đọc theo HÀNG, không đọc theo cột\nMuốn biết “tất cả”, “nhiều nhất”, “ít nhất” thì phải cộng hoặc so các con số.\nVí dụ: 1 + 2 + 3 = 6."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "Cách đọc bảng số liệu",
-            explanation: "Bảng số liệu là một bức tranh bằng số: mỗi hàng là một đối tượng, mỗi cột là một thông tin.",
-            points: [
-              "Bước 1 — đọc tên hàng (hoặc cột đầu) để biết đang nói về cái gì.",
-              "Bước 2 — đọc con số ở cột tương ứng với đối tượng đó.",
-              "Bước 3 — muốn biết “tất cả”, “nhiều nhất”, “ít nhất” thì phải CỘNG hoặc SO các con số, không đọc lại một ô.",
-              "Kiểm tra lại: tổng vừa tính phải LỚN HƠN từng con số trong bảng."
-            ]
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong bảng trên, số lượng nào LỚN NHẤT?",
-            options: [1, 3, 4, 6],
-            answer: 3,
-            mascotHint: "Bé so các con số 1, 2, 3 — số lớn nhất là 3.",
-            table: {
-              headers: ["Bước", "Việc làm"],
-              rows: [
-                ["1", "Thu thập số liệu"],
-                ["2", "Phân loại"],
-                ["3", "Kiểm đếm"],
-              ],
-            },
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Cộng các con số trong bảng lại thì được bao nhiêu?",
-            options: [3, 5, 6, 7],
-            answer: 6,
-            mascotHint: "Lấy các con số cộng lại: 1 + 2 + 3 = 6.",
-            table: {
-              headers: ["Bước", "Việc làm"],
-              rows: [
-                ["1", "Thu thập số liệu"],
-                ["2", "Phân loại"],
-                ["3", "Kiểm đếm"],
-              ],
-            },
           }
         },
         {

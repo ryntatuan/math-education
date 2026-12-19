@@ -635,12 +635,17 @@ export const g2c8 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "7 × 9 bằng bao nhiêu?",
-            options: [3, 62, 63, 64],
-            answer: 63,
-            mascotHint: "hàng đơn vị 7 × 9 = 63, viết 3 nhớ 6. Kết quả 63."
+          "type": "quiz",
+          "content": {
+            "question": "2 × 8 bằng bao nhiêu?",
+            "options": [
+              14,
+              15,
+              16,
+              18
+            ],
+            "answer": 16,
+            "mascotHint": "Trong bảng nhân 2: 2 × 8 = 16."
           }
         },
         {
@@ -1230,20 +1235,6 @@ export const g2c8 = {
               remember: true
             },
             text: "Bé tự đặt tính: 2 × 3\nhàng đơn vị 2 × 3 = 6, viết 6\nVậy 2 × 3 = 6."
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đơn vị", "viết kết quả luôn kèm đơn vị"],
-                ["Bước 2 — Bậc thang", "đi xuống thì nhân, đi lên thì chia"],
-                ["Bước 3 — Kiểm lại", "lấy kết quả đổi ngược lại xem có về số ban đầu"]
-              ]
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
           }
         },
         {

@@ -234,66 +234,6 @@ export const g4c9 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Phần mũi tên dừng lại", "Số lần"],
-              rows: [
-                ["Phần màu đỏ", 9],
-                ["Phần màu vàng", 11]
-              ],
-              label: "Cả hai sự kiện đều xảy ra; vàng xuất hiện nhiều hơn đỏ"
-            },
-            text: "Bảng số liệu của bài — bé đọc theo HÀNG, không đọc theo cột\nMuốn biết “tất cả”, “nhiều nhất”, “ít nhất” thì phải cộng hoặc so các con số.\nVí dụ: 9 + 11 = 20."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "Cách đọc bảng số liệu",
-            explanation: "Bảng số liệu là một bức tranh bằng số: mỗi hàng là một đối tượng, mỗi cột là một thông tin.",
-            points: [
-              "Bước 1 — đọc tên hàng (hoặc cột đầu) để biết đang nói về cái gì.",
-              "Bước 2 — đọc con số ở cột tương ứng với đối tượng đó.",
-              "Bước 3 — muốn biết “tất cả”, “nhiều nhất”, “ít nhất” thì phải CỘNG hoặc SO các con số, không đọc lại một ô.",
-              "Kiểm tra lại: tổng vừa tính phải LỚN HƠN từng con số trong bảng."
-            ]
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong bảng trên, số lượng nào LỚN NHẤT?",
-            options: [9, 11, 12, 20],
-            answer: 11,
-            mascotHint: "Bé so các con số 9, 11 — số lớn nhất là 11.",
-            table: {
-              headers: ["Phần mũi tên dừng lại", "Số lần"],
-              rows: [
-                ["Phần màu đỏ", 9],
-                ["Phần màu vàng", 11],
-              ],
-            },
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Cộng các con số trong bảng lại thì được bao nhiêu?",
-            options: [11, 20, 21, 22],
-            answer: 20,
-            mascotHint: "Lấy các con số cộng lại: 9 + 11 = 20.",
-            table: {
-              headers: ["Phần mũi tên dừng lại", "Số lần"],
-              rows: [
-                ["Phần màu đỏ", 9],
-                ["Phần màu vàng", 11],
-              ],
-            },
-          },
-        },
-        {
           type: "quiz",
           content: {
             question:

@@ -213,86 +213,6 @@ export const g4c6 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            planeShape: {
-              kind: "square",
-              vertices: true,
-              vertexLabel: "đỉnh"
-            },
-            text: "hình vuông bé học hôm nay có gì đặc biệt?\n· 4 cạnh dài bằng nhau\n· 4 góc vuông\nBé đếm cạnh, đếm đỉnh ngay trên hình vẽ rồi đọc lại hai đặc điểm trên nhé."
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Ghi Nhớ",
-            title: "Đặc điểm của hình vuông",
-            explanation: "Nhìn hình và gọi tên đúng là bước đầu; bước sau là nêu được đặc điểm của hình vuông.",
-            points: [
-              "hình vuông có 4 cạnh dài bằng nhau.",
-              "hình vuông có 4 góc vuông.",
-              "hình vuông có hai đường chéo bằng nhau.",
-              "Cách kiểm tra: bé đếm cạnh, đếm đỉnh; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đặt thước", "đặt vạch 0 của thước trùng với một đầu vật"],
-                ["Bước 2 — Đọc số", "nhìn đầu kia của vật xem tới vạch nào"],
-                ["Bước 3 — Ghi kết quả", "viết số đo kèm đơn vị, rồi đo lại lần nữa"],
-              ]
-            },
-            text: "Ba bước đo cho đúng — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Hình nào có 4 cạnh dài bằng nhau?",
-            options: [
-              "hình vuông",
-              "hình khối lập phương",
-              "hình khối hộp chữ nhật",
-              "hình khối trụ"
-            ],
-            answer: "hình vuông",
-            mascotHint: "hình vuông: 4 cạnh dài bằng nhau · 4 góc vuông · hai đường chéo bằng nhau."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Trong bài hôm nay có hình vuông và hình chữ nhật và hình đường thẳng. Hình nào có 4 góc vuông?",
-            options: [
-              "hình vuông",
-              "hình khối lập phương",
-              "hình khối hộp chữ nhật",
-              "hình khối trụ"
-            ],
-            answer: "hình vuông",
-            mascotHint: "Đáp án là hình vuông: 4 cạnh dài bằng nhau · 4 góc vuông · hai đường chéo bằng nhau."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Hai đường thẳng song song thì thế nào?",
@@ -308,15 +228,27 @@ export const g4c6 = {
           },
         },
         {
-          type: "quiz",
-          content: {
-            question:
-              "Trong hình chữ nhật ABCD, cặp cạnh nào song song với nhau?",
-            options: ["AB và DC", "AB và BC", "AD và DC", "BC và CD"],
-            answer: "AB và DC",
-            mascotHint:
-              "Hai cạnh đối diện của hình chữ nhật song song với nhau: AB // DC, AD // BC.",
-          },
+          "type": "quiz",
+          "content": {
+            "question": "Trong hình chữ nhật ABCD dưới đây, cặp cạnh nào song song với nhau?",
+            "planeShape": {
+              "kind": "rectangle",
+              "vertexLabels": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            },
+            "options": [
+              "AB và DC",
+              "AB và BC",
+              "AD và DC",
+              "BC và CD"
+            ],
+            "answer": "AB và DC",
+            "mascotHint": "Hai cạnh đối diện của hình chữ nhật song song với nhau: AB // DC, AD // BC."
+          }
         },
         {
           type: "summary",
@@ -748,33 +680,6 @@ export const g4c6 = {
               "hình vuông có hai đường chéo bằng nhau.",
               "Cách kiểm tra: bé đếm cạnh, đếm đỉnh; nếu đếm ra khác các đặc điểm trên thì đã nhìn nhầm hình."
             ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Gọi tên", "nhìn hình rồi nói đúng tên hình (hoặc khối)"],
-                ["Bước 2 — Đếm", "đếm cạnh, đếm đỉnh rồi đọc lại hai đặc điểm của hình"],
-                ["Bước 3 — Kiểm lại", "đếm lại lần nữa bằng mắt, không đoán"],
-              ]
-            },
-            text: "Ba bước làm bài hình — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
           }
         },
         {

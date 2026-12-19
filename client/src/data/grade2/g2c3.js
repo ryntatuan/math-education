@@ -677,20 +677,6 @@ export const g2c3 = {
             mascotMood: "celebrate",
           },
         },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước","Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đọc đề","xem đề hỏi về cân nặng hay lượng nước"],
-                ["Bước 2 — Ghi số đo","viết số đo kèm đơn vị kg hoặc l"],
-                ["Bước 3 — Kiểm lại","hai số so sánh được với nhau khi CÙNG đơn vị"],
-              ],
-            },
-            text: "Ba bước làm bài về khối lượng và dung tích\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.",
-          },
-        },
       ],
     },
   ],

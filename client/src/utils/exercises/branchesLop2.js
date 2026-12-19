@@ -107,7 +107,7 @@ if (topic === "g2_geometry") {
   const l3 = randInt(3, 8);
   const total = l1 + l2 + l3;
   return {
-    question: `Đường gấp khúc ABC gồm 3 đoạn có độ dài lần lượt là ${l1} cm, ${l2} cm và ${l3} cm. Độ dài đường gấp khúc là:`,
+    question: `Đường gấp khúc ABCD gồm 3 đoạn thẳng có độ dài lần lượt là ${l1} cm, ${l2} cm và ${l3} cm. Độ dài đường gấp khúc là:`,
     options: generateOptions(total, 5),
     answer: total,
     hint: "Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng cộng lại!",
@@ -125,31 +125,36 @@ if (topic === "g2_time_calendar") {
     }),
     () => {
       const hour = randInt(1, 12);
-      const minute = randInt(0, 11) * 5;
-      const read =
-        minute === 0 ? `${hour} giờ` : `${hour} giờ ${minute} phút`;
+      const so = randInt(1, 11);
+      const minute = so * 5;
+      const read = `${hour} giờ ${minute} phút`;
       return {
-        question: `Đồng hồ có kim ngắn qua số ${hour}, kim dài chỉ số ${minute / 5}. Hỏi lúc đó là mấy giờ?`,
+        question: `Đồng hồ có kim ngắn qua số ${hour}, kim dài chỉ số ${so}. Hỏi lúc đó là mấy giờ?`,
         options: shuffle([
           read,
           `${(hour % 12) + 1} giờ ${minute} phút`,
-          `${hour} giờ ${(minute + 5) % 60} phút`,
+          `${hour} giờ ${(minute + 5) % 60 === 0 ? 5 : (minute + 5) % 60} phút`,
           `${hour === 1 ? 12 : hour - 1} giờ ${minute} phút`,
         ]),
         answer: read,
         hint: "Kim dài chỉ số nào thì lấy số đó nhân với 5 để ra số phút!",
-        explanation: `Kim dài chỉ số ${minute / 5} ⇒ ${minute / 5} × 5 = ${minute} phút. Vậy là ${read}.`,
+        explanation: `Kim dài chỉ số ${so} ⇒ ${so} × 5 = ${minute} phút. Vậy là ${read}.`,
       };
     },
     () => {
-      const days = [28, 29, 30, 31][randInt(0, 3)];
       const month = randInt(1, 12);
+      const ans =
+        month === 2
+          ? "28 hoặc 29 ngày"
+          : [4, 6, 9, 11].includes(month)
+            ? "30 ngày"
+            : "31 ngày";
       return {
-        question: `Tháng ${month} có thể có bao nhiêu ngày? (chọn đáp án có thể đúng)`,
-        options: shuffle([28, 29, 30, 31]),
-        answer: days,
+        question: `Tháng ${month} có bao nhiêu ngày?`,
+        options: shuffle(["28 hoặc 29 ngày", "30 ngày", "31 ngày", "32 ngày"]),
+        answer: ans,
         hint: "Tháng 2 có 28 hoặc 29 ngày; tháng 4, 6, 9, 11 có 30 ngày; các tháng còn lại có 31 ngày.",
-        explanation: `Tháng ${month} có thể có ${days} ngày.`,
+        explanation: `Tháng ${month} có ${ans}.`,
       };
     },
   ];
@@ -196,8 +201,8 @@ if (topic === "g2_add_sub_20") {
       explanation: `${a} + ${b} = ${ans} (cộng qua 10).`,
     };
   }
-  const a = randInt(12, 18);
-  const b = randInt(3, 9);
+  const a = randInt(11, 18);
+  const b = randInt((a % 10) + 1, 9);
   const ans = a - b;
   return {
     question: `Tính nhẩm: ${a} - ${b} = ?`,
@@ -221,12 +226,14 @@ if (topic === "g2_measure_weight") {
   }
   if (kieu === 1) {
     const l = randInt(3, 9);
+    const them = randInt(1, 5);
+    const ans = l + them;
     return {
-      question: `Can có ${l} lít nước, rót thêm ${randInt(1, 3)} lít nữa. Can có tất cả bao nhiêu lít?`,
-      options: generateOptions(l + 2, 2),
-      answer: l + 2,
+      question: `Can có ${l} lít nước, rót thêm ${them} lít nữa. Can có tất cả bao nhiêu lít?`,
+      options: generateOptions(ans, 3),
+      answer: ans,
       hint: "Rót thêm thì làm phép cộng!",
-      explanation: `Đơn vị đo dung tích là lít.`,
+      explanation: `${l} + ${them} = ${ans} lít.`,
     };
   }
   return {

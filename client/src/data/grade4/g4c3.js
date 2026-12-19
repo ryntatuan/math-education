@@ -70,33 +70,6 @@ export const g4c3 = {
           }
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đơn vị", "viết kết quả luôn kèm đơn vị"],
-                ["Bước 2 — Bậc thang", "đi xuống thì nhân, đi lên thì chia"],
-                ["Bước 3 — Kiểm lại", "lấy kết quả đổi ngược lại xem có về số ban đầu"]
-              ]
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Số nào lớn hơn: 10 hay 1000000?",
@@ -184,45 +157,12 @@ export const g4c3 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            baseTen: {
-              tens: 1,
-              ones: 1
-            },
-            text: "11 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 1 thanh chục và 1 ô rời\nVậy 11 = 1 chục và 1 đơn vị"
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "So sánh hai số cho đúng",
-            explanation: "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            points: [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 514293 có 6 chữ số, 11 có 2 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Số liền sau của số 11 là số nào?",
             options: [11, 12, 13, 21],
             answer: 12,
             mascotHint: "Số liền sau hơn số đã cho 1 đơn vị: 11 + 1 = 12."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Số nào LỚN NHẤT trong các số sau: 11, 514293, 5, 1?",
-            options: ["1", "5", "11", "514293"],
-            answer: "514293",
-            mascotHint: "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 514293."
           }
         },
         {
@@ -438,45 +378,12 @@ export const g4c3 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            baseTen: {
-              tens: 1,
-              ones: 3
-            },
-            text: "13 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 1 thanh chục và 3 ô rời\nVậy 13 = 1 chục và 3 đơn vị"
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "So sánh hai số cho đúng",
-            explanation: "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            points: [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 2020 có 4 chữ số, 13 có 2 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Số liền sau của số 13 là số nào?",
             options: [13, 14, 15, 23],
             answer: 14,
             mascotHint: "Số liền sau hơn số đã cho 1 đơn vị: 13 + 1 = 14."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Số nào LỚN NHẤT trong các số sau: 13, 2020, 5, 1?",
-            options: ["1", "5", "13", "2020"],
-            answer: "2020",
-            mascotHint: "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 2020."
           }
         },
         {
@@ -733,33 +640,6 @@ export const g4c3 = {
           }
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước", "Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đơn vị", "viết kết quả luôn kèm đơn vị"],
-                ["Bước 2 — Bậc thang", "đi xuống thì nhân, đi lên thì chia"],
-                ["Bước 3 — Kiểm lại", "lấy kết quả đổi ngược lại xem có về số ban đầu"]
-              ]
-            },
-            text: "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Làm xong một bài, bé nên làm gì để chắc chắn kết quả đúng?",
-            options: [
-              "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-              "Nộp bài luôn cho nhanh",
-              "Đoán lại một lần nữa"
-            ],
-            answer: "Thử lại bằng phép tính ngược hoặc kiểm tra theo điều cần nhớ",
-            mascotHint: "Người tính giỏi luôn thử lại: cộng thì lấy kết quả trừ đi một số hạng."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Số nào lớn hơn: 15 hay 1?",
@@ -833,45 +713,12 @@ export const g4c3 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            baseTen: {
-              tens: 1,
-              ones: 6
-            },
-            text: "16 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 1 thanh chục và 6 ô rời\nVậy 16 = 1 chục và 6 đơn vị"
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Mẹo Nhớ",
-            title: "So sánh hai số cho đúng",
-            explanation: "Muốn biết số nào lớn hơn, bé làm hai bước sau — không cần đếm lại từ đầu.",
-            points: [
-              "Bước 1 — đếm số chữ số: số nào có ít chữ số hơn thì số đó BÉ hơn (ví dụ 9 < 10).",
-              "Bước 2 — hai số cùng số chữ số: so chữ số đầu tiên bên TRÁI trước; số nào có chữ số ấy lớn hơn thì số đó lớn hơn. Bằng nhau thì so chữ số tiếp theo.",
-              "Ví dụ: 16 có 2 chữ số, 3 có 1 chữ số — số nào có ít chữ số hơn thì bé hơn.",
-              "Số liền sau = số đó thêm 1; số liền trước = số đó bớt 1."
-            ]
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Số liền sau của số 16 là số nào?",
             options: [16, 17, 18, 26],
             answer: 17,
             mascotHint: "Số liền sau hơn số đã cho 1 đơn vị: 16 + 1 = 17."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Số nào LỚN NHẤT trong các số sau: 16, 3, 7, 2?",
-            options: ["2", "3", "7", "16"],
-            answer: "16",
-            mascotHint: "Bé so chữ số đầu tiên bên trái của các số, bằng nhau thì so chữ số tiếp theo — số lớn nhất là 16."
           }
         },
         {

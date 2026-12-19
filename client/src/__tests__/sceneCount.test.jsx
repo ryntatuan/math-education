@@ -5,9 +5,9 @@ describe("g1-c1-l4: Tranh cảnh và câu đố trực quan", () => {
   const g1c1 = grade1Data.chapters.find((c) => c.id === "g1-c1");
   const lesson = g1c1.lessons.find((l) => l.id === "g1-c1-l4");
 
-  it("bài học g1-c1-l4 tồn tại và đủ 20 slides theo lộ trình sư phạm gọn gàng, không dư thừa", () => {
+  it("bài học g1-c1-l4 tồn tại và đủ 18 slides theo lộ trình sư phạm gọn gàng, không dư thừa", () => {
     expect(lesson).toBeDefined();
-    expect(lesson.slides.length).toBe(20);
+    expect(lesson.slides.length).toBe(18);
   });
 
   it("các slide 2 đến 6 là từng slide riêng biệt to rõ cho từng số 6, 7, 8, 9, 10 (tenFrameNumber)", () => {
@@ -56,45 +56,45 @@ describe("g1-c1-l4: Tranh cảnh và câu đố trực quan", () => {
     expect(ns.options).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
-  it("slide 13 (câu hỏi về bò) có hình tranh nông trại để bé đếm trực tiếp", () => {
+  it("slide 11 (câu hỏi về bò) có hình tranh nông trại để bé đếm trực tiếp", () => {
+    const slide11 = lesson.slides[10];
+    expect(slide11.type).toBe("quiz");
+    expect(slide11.content.question).toContain("mấy con bò");
+    expect(slide11.content.numberScene).toBeDefined();
+    expect(slide11.content.numberScene.mode).toBe("sceneCount");
+    expect(slide11.content.numberScene.kind).toBe("farm");
+    expect(slide11.content.answer).toBe(2);
+  });
+
+  it("slide 12 (câu hỏi về hoa hướng dương) có hình tranh nông trại để bé đếm trực tiếp", () => {
+    const slide12 = lesson.slides[11];
+    expect(slide12.type).toBe("quiz");
+    expect(slide12.content.question).toContain("mấy bông hoa hướng dương");
+    expect(slide12.content.numberScene).toBeDefined();
+    expect(slide12.content.numberScene.mode).toBe("sceneCount");
+    expect(slide12.content.numberScene.kind).toBe("farm");
+    expect(slide12.content.answer).toBe(5);
+  });
+
+  it("slide 13 (câu hỏi về chân côn trùng) có hình các con vật trực quan và không bị lặp slide dư", () => {
     const slide13 = lesson.slides[12];
     expect(slide13.type).toBe("quiz");
-    expect(slide13.content.question).toContain("mấy con bò");
+    expect(slide13.content.question).toContain("mấy con vật có 6 chân");
     expect(slide13.content.numberScene).toBeDefined();
-    expect(slide13.content.numberScene.mode).toBe("sceneCount");
-    expect(slide13.content.numberScene.kind).toBe("farm");
-    expect(slide13.content.answer).toBe(2);
+    expect(slide13.content.numberScene.mode).toBe("countFiltered");
+    expect(slide13.content.numberScene.kind).toBe("legs");
+    expect(slide13.content.answer).toBe(4);
   });
 
-  it("slide 14 (câu hỏi về hoa hướng dương) có hình tranh nông trại để bé đếm trực tiếp", () => {
-    const slide14 = lesson.slides[13];
-    expect(slide14.type).toBe("quiz");
-    expect(slide14.content.question).toContain("mấy bông hoa hướng dương");
-    expect(slide14.content.numberScene).toBeDefined();
-    expect(slide14.content.numberScene.mode).toBe("sceneCount");
-    expect(slide14.content.numberScene.kind).toBe("farm");
-    expect(slide14.content.answer).toBe(5);
-  });
+  it("slide 16 (ao) có legend và answers, slide 17 (câu hỏi vịt) có hình ao", () => {
+    const slide16 = lesson.slides[15];
+    expect(slide16.type).toBe("visual");
+    expect(slide16.content.numberScene.answers).toEqual([4, 3, 5, 2, 6]);
 
-  it("slide 15 (câu hỏi về chân côn trùng) có hình các con vật trực quan và không bị lặp slide dư", () => {
-    const slide15 = lesson.slides[14];
-    expect(slide15.type).toBe("quiz");
-    expect(slide15.content.question).toContain("mấy con vật có 6 chân");
-    expect(slide15.content.numberScene).toBeDefined();
-    expect(slide15.content.numberScene.mode).toBe("countFiltered");
-    expect(slide15.content.numberScene.kind).toBe("legs");
-    expect(slide15.content.answer).toBe(4);
-  });
-
-  it("slide 18 (ao) có legend và answers, slide 19 (câu hỏi vịt) có hình ao", () => {
-    const slide18 = lesson.slides[17];
-    expect(slide18.type).toBe("visual");
-    expect(slide18.content.numberScene.answers).toEqual([4, 3, 5, 2, 6]);
-
-    const slide19 = lesson.slides[18];
-    expect(slide19.type).toBe("quiz");
-    expect(slide19.content.question).toContain("mấy con vịt");
-    expect(slide19.content.numberScene.kind).toBe("pond");
-    expect(slide19.content.answer).toBe(5);
+    const slide17 = lesson.slides[16];
+    expect(slide17.type).toBe("quiz");
+    expect(slide17.content.question).toContain("mấy con vịt");
+    expect(slide17.content.numberScene.kind).toBe("pond");
+    expect(slide17.content.answer).toBe(5);
   });
 });

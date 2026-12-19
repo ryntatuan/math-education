@@ -28,7 +28,8 @@ Trạng thái tính đến commit `c36d066` · Cập nhật rà soát: 2026-12-1
 | ✅ | Mục 7 (2026-12-19): hoist `TrainFill` và helper ra module scope (`Grade1NumberVisuals.jsx`), memoize `slides` và xoá `isQuizSlide` (`LessonPage.jsx`) — giảm oxlint `44 → 41` warnings, `0` errors | (chưa commit) |
 | ✅ | Mục 8 (2026-12-19): thêm `<MotionConfig reducedMotion="user">` (`App.jsx`) và `disableForReducedMotion: true` (`confettiHelper.js`) | (chưa commit) |
 | ✅ | Mục 9 (2026-12-19): thêm bước `npm run test:portal:static` vào `.github/workflows/build-mobile.yml` | (chưa commit) |
-| ✅ | Mục 10 (2026-12-19): nâng slide tương tác đa dạng từ `14 → 53` (`typeAnswer: 23`, `matchPairs: 8`, `multiQuiz: 7`, `numberLineAnswer: 8`, `buildExpression: 7`) trải đều Lớp 1–5; chuẩn hoá số vạch trục số ≤ 7 để dễ chạm trên mobile | (chưa commit) |
+| ✅ | Mục 10 (2026-12-19): nâng slide tương tác đa dạng từ `14 → 53` (`typeAnswer: 23`, `matchPairs: 8`, `multiQuiz: 7`, `numberLineAnswer: 8`, `buildExpression: 7`) trải đều Lớp 1–5; chuẩn hoá số vạch trục số ≤ 7 để dễ chạm trên mobile | `aa8af50` |
+| ✅ | Rà soát & sửa nội dung khó hiểu / sai đề (2026-12-19): sửa lỗi thật ở bộ sinh Luyện tập Lớp 1–5 (+ test bảo vệ); gỡ `400` slide nhồi khuôn/lạc đề (`58` quiz `"Làm xong một bài..."`, `101` bảng `"Ba bước..."`, các cụm lạc đề hình vuông/khối lập phương/độ dài/thời gian/phân số/so sánh/bảng số liệu); sửa `13` câu quiz vượt phạm vi/thiếu ngữ cảnh; tái sinh seed SQL (`488` bài / **`4 177`** slide) | (chưa commit) |
 
 ## 🔴 Việc đang chặn
 

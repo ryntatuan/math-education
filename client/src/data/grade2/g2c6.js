@@ -96,20 +96,6 @@ export const g2c6 = {
             mascotMood: "proud",
           },
         },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước","Việc bé làm"],
-              rows: [
-                ["Bước 1 — Nhớ quan hệ","1 ngày = 24 giờ; 1 tuần = 7 ngày"],
-                ["Bước 2 — Đọc đề","xem đề hỏi về ngày hay về giờ"],
-                ["Bước 3 — Kiểm lại","đọc lại một lần nữa rồi mới trả lời"],
-              ],
-            },
-            text: "Ba bước làm bài về ngày và giờ\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.",
-          },
-        },
       ],
     },
     {
@@ -218,20 +204,6 @@ export const g2c6 = {
             title: "Bé nhớ rất tốt:",
             points: ["1 giờ = 60 phút.", "Kim ngắn chỉ giờ, kim dài chỉ phút."],
             mascotMood: "proud",
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước","Việc bé làm"],
-              rows: [
-                ["Bước 1 — Nhớ quan hệ","1 giờ = 60 phút"],
-                ["Bước 2 — Đọc kim","kim ngắn chỉ giờ, kim dài chỉ phút"],
-                ["Bước 3 — Đọc lại","nói đủ câu: bấy nhiêu giờ, bấy nhiêu phút"],
-              ],
-            },
-            text: "Ba bước làm bài về giờ và phút\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.",
           },
         },
       ],
@@ -448,20 +420,6 @@ export const g2c6 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước","Việc bé làm"],
-              rows: [
-                ["Bước 1 — Xem tháng","một số tháng có 30 ngày, một số tháng có 31 ngày"],
-                ["Bước 2 — Đếm ngày","đếm từ ngày 1 đến ngày cần tìm"],
-                ["Bước 3 — Kiểm lại","đọc lại thứ, ngày, tháng cho đủ"],
-              ],
-            },
-            text: "Ba bước làm bài về ngày và tháng\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "Tháng 1 có bao nhiêu ngày?",
@@ -540,20 +498,6 @@ export const g2c6 = {
               "Một tuần có 7 ngày.",
             ],
             mascotMood: "proud",
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước","Việc bé làm"],
-              rows: [
-                ["Bước 1 — Xem cột thứ","tìm cột ghi thứ cần đọc trên tờ lịch"],
-                ["Bước 2 — Xem ngày","đọc con số ngày ở dòng đó"],
-                ["Bước 3 — Đọc lại","đọc đủ ba phần: thứ, ngày rồi tháng"],
-              ],
-            },
-            text: "Ba bước xem lịch\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.",
           },
         },
         {
@@ -803,20 +747,6 @@ export const g2c6 = {
               "Bé đã hoàn thành chủ đề 6.",
             ],
             mascotMood: "celebrate",
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Bước","Việc bé làm"],
-              rows: [
-                ["Bước 1 — Đọc đề","xem đề hỏi về giờ, về ngày hay về lịch"],
-                ["Bước 2 — Làm lần lượt","đọc giờ trước, rồi đến ngày và tháng"],
-                ["Bước 3 — Kiểm lại","đọc lại một lần nữa rồi mới trả lời"],
-              ],
-            },
-            text: "Ba bước làm bài luyện tập chung về thời gian\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.",
           },
         },
       ],

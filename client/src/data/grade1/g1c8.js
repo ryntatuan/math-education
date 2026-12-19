@@ -396,23 +396,6 @@ export const g1c8 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              rows: [
-                ["Bước 1 — Đặt tính", "viết các số thẳng cột với nhau"],
-                ["Bước 2 — Tính", "tính lần lượt từ phải sang trái"],
-                ["Bước 3 — Thử lại", "kiểm lại bằng cách tính ngược lại một lần nữa"],
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "6 + 8 bằng bao nhiêu?",
@@ -526,23 +509,6 @@ export const g1c8 = {
               ]
             },
             "text": "Cách 2 cho 9 − 5: đếm thêm từ số bé\nTừ 5 đếm thêm cho tới 9 là bao nhiêu bước?\nĐó chính là hiệu: 9 − 5 = 4."
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              rows: [
-                ["Bước 1 — Đặt tính", "viết các số thẳng cột với nhau"],
-                ["Bước 2 — Tính", "tính lần lượt từ phải sang trái"],
-                ["Bước 3 — Thử lại", "kiểm lại bằng cách tính ngược lại một lần nữa"],
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
           }
         },
         {
@@ -664,23 +630,6 @@ export const g1c8 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              rows: [
-                ["Bước 1 — Đặt tính", "viết các số thẳng cột với nhau"],
-                ["Bước 2 — Tính", "tính lần lượt từ phải sang trái"],
-                ["Bước 3 — Thử lại", "kiểm lại bằng cách tính ngược lại một lần nữa"],
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "7 − 2 bằng bao nhiêu?",
@@ -774,23 +723,6 @@ export const g1c8 = {
               "sign": "−"
             },
             "text": "Bé tự đặt tính: 7 − 3\nhàng đơn vị 7 − 3 = 4, viết 4\nVậy 7 − 3 = 4."
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              rows: [
-                ["Bước 1 — Đặt tính", "viết các số thẳng cột với nhau"],
-                ["Bước 2 — Tính", "tính lần lượt từ phải sang trái"],
-                ["Bước 3 — Thử lại", "kiểm lại bằng cách tính ngược lại một lần nữa"],
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
           }
         },
         {
@@ -919,23 +851,6 @@ export const g1c8 = {
               ]
             },
             "text": "Cách 2 cho 6 − 4: đếm thêm từ số bé\nTừ 4 đếm thêm cho tới 6 là bao nhiêu bước?\nĐó chính là hiệu: 6 − 4 = 2."
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              rows: [
-                ["Bước 1 — Đặt tính", "viết các số thẳng cột với nhau"],
-                ["Bước 2 — Tính", "tính lần lượt từ phải sang trái"],
-                ["Bước 3 — Thử lại", "kiểm lại bằng cách tính ngược lại một lần nữa"],
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
           }
         },
         {
@@ -1171,23 +1086,6 @@ export const g1c8 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              rows: [
-                ["Bước 1 — Đặt tính", "viết các số thẳng cột với nhau"],
-                ["Bước 2 — Tính", "tính lần lượt từ phải sang trái"],
-                ["Bước 3 — Thử lại", "kiểm lại bằng cách tính ngược lại một lần nữa"],
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "8 + 3 bằng bao nhiêu?",
@@ -1315,23 +1213,6 @@ export const g1c8 = {
               ]
             },
             "text": "Cách 2 cho 5 − 4: đếm thêm từ số bé\nTừ 4 đếm thêm cho tới 5 là bao nhiêu bước?\nĐó chính là hiệu: 5 − 4 = 1."
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Bước",
-                "Việc bé làm"
-              ],
-              rows: [
-                ["Bước 1 — Đặt tính", "viết các số thẳng cột với nhau"],
-                ["Bước 2 — Tính", "tính lần lượt từ phải sang trái"],
-                ["Bước 3 — Thử lại", "kiểm lại bằng cách tính ngược lại một lần nữa"],
-              ]
-            },
-            "text": "Ba bước làm bài — bé làm lần lượt\nBé đọc bảng này trước khi làm, và đọc lại sau khi làm xong.\nBỏ một bước là bài dễ sai."
           }
         },
         {
