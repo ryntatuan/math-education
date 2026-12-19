@@ -407,7 +407,7 @@
 }
 
 .next-quiz-btn:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.92);
 }
 
 .quiz-feedback.wrong .next-quiz-btn {

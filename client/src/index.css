@@ -497,8 +497,8 @@ ol {
 
 .btn-back:hover {
   background: #fff5f5;
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: var(--color-primary-dark, #3ba99f);
+  color: var(--color-primary-dark, #3ba99f);
   transform: translateX(-4px);
   box-shadow: 0 4px 12px rgba(255, 107, 107, 0.15);
 }
@@ -526,8 +526,8 @@ ol {
 
 .btn-back-circle:hover {
   background: #fff5f5;
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: var(--color-primary-dark, #3ba99f);
+  color: var(--color-primary-dark, #3ba99f);
   transform: translateX(-3px);
   box-shadow: 0 4px 10px rgba(255, 107, 107, 0.15);
 }

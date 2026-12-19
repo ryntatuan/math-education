@@ -232,6 +232,7 @@
 }
 
 .download-apk-action-btn:hover {
+  filter: brightness(0.94);
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(16, 185, 129, 0.45);
 }
@@ -322,7 +323,7 @@
 }
 
 .btn-copy-link:hover {
-  background: #f8fafc;
+  background: #f1f5f9;
   border-color: #94a3b8;
 }
 

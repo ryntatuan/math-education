@@ -1345,7 +1345,7 @@
 }
 
 .lesson-nav-btn-prev:hover:not(:disabled) {
-  background: #f8fafc;
+  background: #f1f5f9;
   border-color: #94a3b8;
   color: #1e293b;
   box-shadow: 0 2px 0 #94a3b8;
@@ -1515,6 +1515,7 @@
 }
 
 .btn-guest-result-login:hover {
+  filter: brightness(0.94);
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(66, 133, 244, 0.35);
 }

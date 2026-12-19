@@ -86,6 +86,7 @@
 }
 
 .open-app-btn:hover {
+  filter: brightness(0.94);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(78, 205, 196, 0.45);
 }

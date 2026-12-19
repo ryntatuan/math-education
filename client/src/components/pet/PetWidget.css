@@ -243,10 +243,10 @@
 }
 
 .btn-adopt-special:hover {
-  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  background: linear-gradient(135deg, #d97706 0%, #c2410c 100%);
   box-shadow:
-    0 8px 24px rgba(234, 88, 12, 0.45),
-    0 4px 0 #9a3412;
+    0 8px 24px rgba(194, 65, 12, 0.45),
+    0 4px 0 #7c2d12;
 }
 
 /* Compact Mode (Homepage Companion Column) */
