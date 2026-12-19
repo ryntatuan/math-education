@@ -1063,48 +1063,6 @@ export const g2c8 = {
           },
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài bảng nhân – bảng chia đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Xác định đề hỏi nhân hay chia (chia luôn tra ngược bảng nhân).",
-              "Bước 2 — Tách số thành hàng chục và hàng đơn vị rồi tính từng phần.",
-              "Bước 3 — Cộng các phần lại, nhớ cộng số nhớ khi có.",
-              "Bước 4 — Thử lại bằng phép ngược (nhân ↔ chia) hoặc bằng tổng."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Nhân với 10", "thêm một chữ số 0"],
-                ["Chia hết", "số dư bằng 0"],
-                ["Chia có dư", "số dư luôn nhỏ hơn số chia"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — bảng nhân – bảng chia\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Muốn tính 24 : 6, bé dựa vào đâu cho nhanh?",
-            options: [
-              "Tra ngược bảng nhân 6",
-              "Đếm lùi 24 lần",
-              "Cộng 6 vào 24",
-              "Bấm máy tính"
-            ],
-            answer: "Tra ngược bảng nhân 6",
-            mascotHint: "Vì 6 × 4 = 24 nên 24 : 6 = 4 — tra bảng nhân bao giờ cũng nhanh hơn đếm."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question:
@@ -1181,48 +1139,6 @@ export const g2c8 = {
               label: "Số bị chia – Số chia – Thương",
             },
           },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài so sánh số đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đếm số CHỮ SỐ của từng số trước.",
-              "Bước 2 — Số nào nhiều chữ số hơn thì lớn hơn — xong, không cần so tiếp.",
-              "Bước 3 — Cùng số chữ số thì so từng hàng từ TRÁI sang phải, gặp hàng khác nhau thì dừng.",
-              "Bước 4 — Đọc lại kết quả và đặt đúng dấu (>, <, =)."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Nhiều chữ số hơn", "thì số đó lớn hơn"],
-                ["So từ trái", "hàng nghìn rồi mới tới trăm, chục, đơn vị"],
-                ["Dấu lớn mở về phía", "số lớn hơn"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — so sánh số\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Muốn so sánh hai số, bé bắt đầu bằng việc gì?",
-            options: [
-              "Đếm xem số nào có nhiều chữ số hơn",
-              "So chữ số hàng đơn vị trước",
-              "Cộng hai số lại",
-              "Đọc từ phải sang trái"
-            ],
-            answer: "Đếm xem số nào có nhiều chữ số hơn",
-            mascotHint: "Số nhiều chữ số hơn chắc chắn lớn hơn, nên chỉ cần so từng hàng khi hai số bằng số chữ số."
-          }
         },
         {
           type: "quiz",
@@ -1440,48 +1356,6 @@ export const g2c8 = {
           },
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đơn vị", "đáp số luôn kèm đơn vị như con, quả, kg, cm"],
-                ["Kiểm tra", "cộng thì lấy kết quả trừ đi một số hạng"],
-                ["Câu trả lời", "viết đủ câu, không chỉ ghi số"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            options: [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
-            ],
-            answer: "Đọc kỹ đề và gạch dưới các số đã cho",
-            mascotHint: "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "12 : 2 bằng bao nhiêu?",
@@ -1584,48 +1458,6 @@ export const g2c8 = {
           },
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đơn vị", "đáp số luôn kèm đơn vị như con, quả, kg, cm"],
-                ["Kiểm tra", "cộng thì lấy kết quả trừ đi một số hạng"],
-                ["Câu trả lời", "viết đủ câu, không chỉ ghi số"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            options: [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
-            ],
-            answer: "Đọc kỹ đề và gạch dưới các số đã cho",
-            mascotHint: "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "30 : 5 bằng bao nhiêu?",
@@ -1710,43 +1542,6 @@ export const g2c8 = {
               label: "Ô ăn quan: 10 ô, mỗi ô 5 viên sỏi",
             },
           },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài đo lường và đổi đơn vị đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc đơn vị đang có và đơn vị cần đổi.",
-              "Bước 2 — Viết bậc thang đơn vị ra giấy để thấy phải đi mấy bậc.",
-              "Bước 3 — Đi xuống (ra đơn vị bé hơn) thì NHÂN; đi lên (ra đơn vị lớn hơn) thì CHIA.",
-              "Bước 4 — Viết kết quả kèm đơn vị và kiểm tra lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["1 m", "= 100 cm"],
-                ["1 dm", "= 10 cm"],
-                ["1 km", "= 1 000 m"],
-              ]
-            },
-            text: "Bảng nhớ nhanh — đo lường và đổi đơn vị\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Đổi số đo từ đơn vị lớn sang đơn vị bé hơn thì bé làm phép gì?",
-            options: ["Nhân", "Chia", "Cộng", "Trừ"],
-            answer: "Nhân",
-            mascotHint: "Đơn vị bé hơn thì số đo phải nhiều hơn: 1 m đổi ra cm được 100 cm — đó là phép nhân."
-          }
         },
         {
           type: "quiz",

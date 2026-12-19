@@ -241,17 +241,12 @@ export const g3c1 = {
           }
         },
         {
-          "type": "quiz",
+          "type": "typeAnswer",
           "content": {
-            "question": "415 + 285 bằng bao nhiêu?",
-            "options": [
-              690,
-              699,
-              700,
-              701
-            ],
+            "question": "Đặt tính rồi viết kết quả",
+            "expression": "415 + 285 =",
             "answer": 700,
-            "mascotHint": "hàng đơn vị 5 + 5 = 10, viết 0 nhớ 1. Kết quả 700."
+            "mascotHint": "5 + 5 = 10 nhớ 1; 1 + 8 + 1 = 10 nhớ 1; 4 + 2 + 1 = 7. Kết quả là 700."
           }
         },
         {
@@ -264,13 +259,13 @@ export const g3c1 = {
           },
         },
         {
-          type: "quiz",
-          content: {
-            question: "534 − 268 bằng bao nhiêu?",
-            options: [266, 276, 334, 256],
-            answer: 266,
-            mascotHint: "Mượn hai lần: 14−8=6; 12−6=6; 4−2=2. Kết quả 266.",
-          },
+          "type": "typeAnswer",
+          "content": {
+            "question": "Đặt tính rồi viết kết quả",
+            "expression": "534 − 268 =",
+            "answer": 266,
+            "mascotHint": "Thử lại: 266 + 268 = 534."
+          }
         },
         {
           type: "summary",
@@ -364,17 +359,12 @@ export const g3c1 = {
           }
         },
         {
-          "type": "quiz",
+          "type": "typeAnswer",
           "content": {
-            "question": "982 − 487 bằng bao nhiêu?",
-            "options": [
-              494,
-              495,
-              496,
-              505
-            ],
+            "question": "Đặt tính rồi viết kết quả",
+            "expression": "982 − 487 =",
             "answer": 495,
-            "mascotHint": "hàng đơn vị 2 < 7 nên mượn 1: 12 − 7 = 5, viết 5. Kết quả 495."
+            "mascotHint": "Thử lại: 495 + 487 = 982."
           }
         },
         {
@@ -463,17 +453,12 @@ export const g3c1 = {
           }
         },
         {
-          "type": "quiz",
+          "type": "typeAnswer",
           "content": {
-            "question": "838 − 475 bằng bao nhiêu?",
-            "options": [
-              362,
-              363,
-              364,
-              463
-            ],
+            "question": "Đặt tính rồi viết kết quả",
+            "expression": "838 − 475 =",
             "answer": 363,
-            "mascotHint": "hàng đơn vị 8 − 5 = 3, viết 3. Kết quả 363."
+            "mascotHint": "8 − 5 = 3; 13 − 7 = 6 nhớ 1; 8 − 4 − 1 = 3. Kết quả là 363."
           }
         },
         {
@@ -743,13 +728,25 @@ export const g3c1 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "18 : 2 bằng bao nhiêu?",
-            options: [6, 8, 9, 16],
-            answer: 9,
-            mascotHint: "Vì 2 × 9 = 18 nên 18 : 2 = 9.",
-          },
+          "type": "matchPairs",
+          "content": {
+            "question": "Nối mỗi phép tính với kết quả đúng",
+            "pairs": [
+              [
+                "5 × 3",
+                "15"
+              ],
+              [
+                "18 : 2",
+                "9"
+              ],
+              [
+                "35 : 5",
+                "7"
+              ]
+            ],
+            "mascotHint": "Dựa vào bảng nhân chia 2 và 5 để nối đúng cặp nhé!"
+          }
         },
         {
           type: "quiz",
@@ -865,22 +862,34 @@ export const g3c1 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "3 × 4 bằng bao nhiêu?",
-            options: [9, 12, 15, 7],
-            answer: 12,
-            mascotHint: "Đếm thêm 3 bốn lần: 3, 6, 9, 12.",
-          },
+          "type": "multiQuiz",
+          "content": {
+            "question": "Chọn TẤT CẢ các phép nhân có tích bằng 12",
+            "options": [
+              "3 × 4",
+              "2 × 6",
+              "3 × 5",
+              "1 × 12"
+            ],
+            "answers": [
+              "3 × 4",
+              "2 × 6",
+              "1 × 12"
+            ],
+            "mascotHint": "3 × 4 = 12, 2 × 6 = 12, 1 × 12 = 12. Còn 3 × 5 = 15."
+          }
         },
         {
-          type: "quiz",
-          content: {
-            question: "3 × 9 bằng bao nhiêu?",
-            options: [24, 27, 30, 12],
-            answer: 27,
-            mascotHint: "3 × 10 = 30, bớt 3 được 27.",
-          },
+          "type": "numberLineAnswer",
+          "content": {
+            "question": "Kéo con trỏ tới kết quả đúng",
+            "expression": "3 × 9 =",
+            "answer": 27,
+            "min": 18,
+            "max": 33,
+            "step": 3,
+            "mascotHint": "Mỗi vạch cách nhau 3 đơn vị: 18, 21, 24, 27, 30, 33."
+          }
         },
         {
           type: "summary",
@@ -959,67 +968,33 @@ export const g3c1 = {
           },
         },
         {
-          "type": "concept",
+          "type": "buildExpression",
           "content": {
-            "badge": "Cách Học",
-            "title": "Bốn bước làm một bài toán",
-            "explanation": "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            "points": [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Điều cần nhớ",
-                "Nội dung"
-              ],
-              "rows": [
-                [
-                  "Đơn vị",
-                  "đáp số luôn kèm đơn vị như con, quả, kg, cm"
-                ],
-                [
-                  "Kiểm tra",
-                  "cộng thì lấy kết quả trừ đi một số hạng"
-                ],
-                [
-                  "Câu trả lời",
-                  "viết đủ câu, không chỉ ghi số"
-                ]
-              ]
-            },
-            "text": "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            "options": [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
+            "question": "Ghép phép chia có thương bằng 4",
+            "target": "4",
+            "slots": 3,
+            "tiles": [
+              "12",
+              ":",
+              "3",
+              "20",
+              "5",
+              "×"
             ],
-            "answer": "Đọc kỹ đề và gạch dưới các số đã cho",
-            "mascotHint": "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
+            "solutions": [
+              [
+                "12",
+                ":",
+                "3"
+              ],
+              [
+                "20",
+                ":",
+                "5"
+              ]
+            ],
+            "mascotHint": "12 : 3 = 4 và 20 : 5 = 4."
           }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "12 : 3 bằng bao nhiêu?",
-            options: [3, 4, 5, 9],
-            answer: 4,
-            mascotHint: "Vì 3 × 4 = 12 nên 12 : 3 = 4.",
-          },
         },
         {
           type: "quiz",
@@ -1240,60 +1215,6 @@ export const g3c1 = {
           },
         },
         {
-          "type": "concept",
-          "content": {
-            "badge": "Cách Học",
-            "title": "Bốn bước làm một bài toán",
-            "explanation": "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            "points": [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Điều cần nhớ",
-                "Nội dung"
-              ],
-              "rows": [
-                [
-                  "Đơn vị",
-                  "đáp số luôn kèm đơn vị như con, quả, kg, cm"
-                ],
-                [
-                  "Kiểm tra",
-                  "cộng thì lấy kết quả trừ đi một số hạng"
-                ],
-                [
-                  "Câu trả lời",
-                  "viết đủ câu, không chỉ ghi số"
-                ]
-              ]
-            },
-            "text": "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            "options": [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
-            ],
-            "answer": "Đọc kỹ đề và gạch dưới các số đã cho",
-            "mascotHint": "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "24 : 4 bằng bao nhiêu?",
@@ -1387,60 +1308,6 @@ export const g3c1 = {
               formula: "▢ hình vuông · 🔺 hình tam giác · ▭ hình chữ nhật",
             },
           },
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Cách Học",
-            "title": "Bốn bước làm một bài toán",
-            "explanation": "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            "points": [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Điều cần nhớ",
-                "Nội dung"
-              ],
-              "rows": [
-                [
-                  "Đơn vị",
-                  "đáp số luôn kèm đơn vị như con, quả, kg, cm"
-                ],
-                [
-                  "Kiểm tra",
-                  "cộng thì lấy kết quả trừ đi một số hạng"
-                ],
-                [
-                  "Câu trả lời",
-                  "viết đủ câu, không chỉ ghi số"
-                ]
-              ]
-            },
-            "text": "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            "options": [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
-            ],
-            "answer": "Đọc kỹ đề và gạch dưới các số đã cho",
-            "mascotHint": "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
-          }
         },
         {
           type: "quiz",

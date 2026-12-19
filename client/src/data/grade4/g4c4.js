@@ -129,12 +129,12 @@ export const g4c4 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "126 − 72 bằng bao nhiêu?",
-            options: [53, 54, 55, 154],
-            answer: 54,
-            mascotHint: "hàng đơn vị 6 − 2 = 4, viết 4. Kết quả 54."
+          "type": "typeAnswer",
+          "content": {
+            "question": "Tính rồi viết kết quả",
+            "expression": "126 − 72 =",
+            "answer": 54,
+            "mascotHint": "6 − 2 = 4; 12 − 7 = 5. Kết quả là 54."
           }
         },
         {
@@ -431,12 +431,32 @@ export const g4c4 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "9068 − 513 bằng bao nhiêu?",
-            options: [8554, 8555, 8556, 9555],
-            answer: 8555,
-            mascotHint: "hàng đơn vị 8 − 3 = 5, viết 5. Kết quả 8555."
+          "type": "buildExpression",
+          "content": {
+            "question": "Ghép phép tính có kết quả bằng 60 (số giây trong 1 phút)",
+            "target": "60",
+            "slots": 3,
+            "tiles": [
+              "120",
+              ":",
+              "2",
+              "1",
+              "60",
+              "×"
+            ],
+            "solutions": [
+              [
+                "120",
+                ":",
+                "2"
+              ],
+              [
+                "1",
+                "×",
+                "60"
+              ]
+            ],
+            "mascotHint": "1 phút = 60 giây. Cả 120 : 2 và 1 × 60 đều bằng 60!"
           }
         },
         {

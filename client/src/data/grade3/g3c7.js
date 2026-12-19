@@ -478,60 +478,6 @@ export const g3c7 = {
           }
         },
         {
-          "type": "concept",
-          "content": {
-            "badge": "Cách Học",
-            "title": "Bốn bước làm một bài toán",
-            "explanation": "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            "points": [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Điều cần nhớ",
-                "Nội dung"
-              ],
-              "rows": [
-                [
-                  "Đơn vị",
-                  "đáp số luôn kèm đơn vị như con, quả, kg, cm"
-                ],
-                [
-                  "Kiểm tra",
-                  "cộng thì lấy kết quả trừ đi một số hạng"
-                ],
-                [
-                  "Câu trả lời",
-                  "viết đủ câu, không chỉ ghi số"
-                ]
-              ]
-            },
-            "text": "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            "options": [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
-            ],
-            "answer": "Đọc kỹ đề và gạch dưới các số đã cho",
-            "mascotHint": "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
-          }
-        },
-        {
           "type": "quiz",
           "content": {
             "question": "4 kg bằng bao nhiêu gam?",
@@ -632,60 +578,6 @@ export const g3c7 = {
               ],
               "label": "Ôn tập chung học kì 1"
             }
-          }
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Cách Học",
-            "title": "Bốn bước làm một bài toán",
-            "explanation": "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            "points": [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Điều cần nhớ",
-                "Nội dung"
-              ],
-              "rows": [
-                [
-                  "Đơn vị",
-                  "đáp số luôn kèm đơn vị như con, quả, kg, cm"
-                ],
-                [
-                  "Kiểm tra",
-                  "cộng thì lấy kết quả trừ đi một số hạng"
-                ],
-                [
-                  "Câu trả lời",
-                  "viết đủ câu, không chỉ ghi số"
-                ]
-              ]
-            },
-            "text": "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            "options": [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
-            ],
-            "answer": "Đọc kỹ đề và gạch dưới các số đã cho",
-            "mascotHint": "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
           }
         },
         {

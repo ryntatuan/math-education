@@ -412,50 +412,6 @@ export const g1c5 = {
           },
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation:
-              "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, gộp, bớt, cho đi).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược.",
-            ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đơn vị", "đáp số luôn kèm đơn vị như con, quả, kg, cm"],
-                ["Kiểm tra", "cộng thì lấy kết quả trừ đi một số hạng"],
-                ["Câu trả lời", "viết đủ câu, không chỉ ghi số"],
-              ],
-            },
-            text: "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            options: [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề",
-            ],
-            answer: "Đọc kỹ đề và gạch dưới các số đã cho",
-            mascotHint:
-              "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "Hình nào có 4 cạnh dài bằng nhau?",
@@ -582,44 +538,6 @@ export const g1c5 = {
               ],
               label: "Ôn tập vị trí trong không gian",
             },
-          },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Ba bước quan sát vị trí",
-            explanation:
-              "Mọi bài về vị trí đều đi theo cùng một đường. Bé làm đúng thứ tự thì không nói sai.",
-            points: [
-              "Bước 1 — Xác định vật nào được hỏi trong tranh.",
-              "Bước 2 — Nói vị trí của vật đó so với vật mốc: trên / dưới, trái / phải, trước / sau.",
-              "Bước 3 — Nói lại cả câu cho đủ ý rồi mới trả lời.",
-            ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Trên – dưới", "nói vật nào ở phía trên, vật nào ở phía dưới"],
-                ["Trái – phải", "nói theo hướng bé đang nhìn"],
-                ["Trước – sau", "nói vật nào ở phía trước mặt bé"],
-              ],
-            },
-            text: "Bảng nhớ nhanh — vị trí\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question:
-              "Cặp sách đặt dưới mặt bàn. Cặp sách ở đâu so với mặt bàn?",
-            options: ["Ở dưới", "Ở trên", "Bên trái", "Ở trước"],
-            answer: "Ở dưới",
-            mascotHint: "Đặt dưới mặt bàn nghĩa là ở phía dưới.",
           },
         },
         {

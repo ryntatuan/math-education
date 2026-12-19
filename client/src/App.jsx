@@ -1,4 +1,5 @@
 import { useEffect, useState, lazy, Suspense } from "react";
+import { MotionConfig } from "framer-motion";
 import {
   BrowserRouter,
   Routes,
@@ -182,11 +183,13 @@ export default function App() {
   }, []);
 
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <ErrorBoundary>
-        <AppLayout />
-      </ErrorBoundary>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToTop />
+        <ErrorBoundary>
+          <AppLayout />
+        </ErrorBoundary>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

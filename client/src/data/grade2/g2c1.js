@@ -186,60 +186,6 @@ export const g2c1 = {
           },
         },
         {
-          "type": "concept",
-          "content": {
-            "badge": "Cách Học",
-            "title": "Bốn bước làm một bài toán",
-            "explanation": "Mọi bài so sánh số đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            "points": [
-              "Bước 1 — Đếm số CHỮ SỐ của từng số trước.",
-              "Bước 2 — Số nào nhiều chữ số hơn thì lớn hơn — xong, không cần so tiếp.",
-              "Bước 3 — Cùng số chữ số thì so từng hàng từ TRÁI sang phải, gặp hàng khác nhau thì dừng.",
-              "Bước 4 — Đọc lại kết quả và đặt đúng dấu (>, <, =)."
-            ]
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Điều cần nhớ",
-                "Nội dung"
-              ],
-              "rows": [
-                [
-                  "Nhiều chữ số hơn",
-                  "thì số đó lớn hơn"
-                ],
-                [
-                  "So từ trái",
-                  "hàng nghìn rồi mới tới trăm, chục, đơn vị"
-                ],
-                [
-                  "Dấu lớn mở về phía",
-                  "số lớn hơn"
-                ]
-              ]
-            },
-            "text": "Bảng nhớ nhanh — so sánh số\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Muốn so sánh hai số, bé bắt đầu bằng việc gì?",
-            "options": [
-              "Đếm xem số nào có nhiều chữ số hơn",
-              "So chữ số hàng đơn vị trước",
-              "Cộng hai số lại",
-              "Đọc từ phải sang trái"
-            ],
-            "answer": "Đếm xem số nào có nhiều chữ số hơn",
-            "mascotHint": "Số nhiều chữ số hơn chắc chắn lớn hơn, nên chỉ cần so từng hàng khi hai số bằng số chữ số."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Trong hai số 72 và 27, số nào lớn hơn?",
@@ -354,17 +300,15 @@ export const g2c1 = {
           }
         },
         {
-          "type": "quiz",
+          "type": "numberLineAnswer",
           "content": {
-            "question": "41 + 1 bằng bao nhiêu?",
-            "options": [
-              41,
-              42,
-              43,
-              44
-            ],
+            "question": "Kéo con trỏ tới số liền sau của 41",
+            "expression": "41 + 1 =",
             "answer": 42,
-            "mascotHint": "hàng đơn vị 1 + 1 = 2, viết 2. Kết quả 42."
+            "min": 40,
+            "max": 45,
+            "step": 1,
+            "mascotHint": "Số liền sau của 41 là 41 + 1 = 42."
           }
         },
         {
@@ -446,60 +390,6 @@ export const g2c1 = {
               label: "Số liền sau của một số là số đứng ngay sau nó.",
             },
           },
-        },
-        {
-          "type": "concept",
-          "content": {
-            "badge": "Cách Học",
-            "title": "Bốn bước làm một bài toán",
-            "explanation": "Mọi bài so sánh số đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            "points": [
-              "Bước 1 — Đếm số CHỮ SỐ của từng số trước.",
-              "Bước 2 — Số nào nhiều chữ số hơn thì lớn hơn — xong, không cần so tiếp.",
-              "Bước 3 — Cùng số chữ số thì so từng hàng từ TRÁI sang phải, gặp hàng khác nhau thì dừng.",
-              "Bước 4 — Đọc lại kết quả và đặt đúng dấu (>, <, =)."
-            ]
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "table": {
-              "headers": [
-                "Điều cần nhớ",
-                "Nội dung"
-              ],
-              "rows": [
-                [
-                  "Nhiều chữ số hơn",
-                  "thì số đó lớn hơn"
-                ],
-                [
-                  "So từ trái",
-                  "hàng nghìn rồi mới tới trăm, chục, đơn vị"
-                ],
-                [
-                  "Dấu lớn mở về phía",
-                  "số lớn hơn"
-                ]
-              ]
-            },
-            "text": "Bảng nhớ nhanh — so sánh số\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "Muốn so sánh hai số, bé bắt đầu bằng việc gì?",
-            "options": [
-              "Đếm xem số nào có nhiều chữ số hơn",
-              "So chữ số hàng đơn vị trước",
-              "Cộng hai số lại",
-              "Đọc từ phải sang trái"
-            ],
-            "answer": "Đếm xem số nào có nhiều chữ số hơn",
-            "mascotHint": "Số nhiều chữ số hơn chắc chắn lớn hơn, nên chỉ cần so từng hàng khi hai số bằng số chữ số."
-          }
         },
         {
           type: "quiz",
@@ -613,31 +503,41 @@ export const g2c1 = {
           }
         },
         {
-          "type": "quiz",
+          "type": "typeAnswer",
           "content": {
-            "question": "48 + 42 bằng bao nhiêu?",
-            "options": [
-              89,
-              90,
-              91,
-              100
-            ],
+            "question": "Đặt tính rồi viết kết quả",
+            "expression": "48 + 42 =",
             "answer": 90,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 90."
+            "mascotHint": "8 + 2 = 10 viết 0 nhớ 1; 4 + 4 + 1 = 9. Kết quả là 90."
           }
         },
         {
-          "type": "quiz",
+          "type": "buildExpression",
           "content": {
-            "question": "72 + 27 bằng bao nhiêu?",
-            "options": [
-              98,
-              99,
-              100,
-              101
+            "question": "Ghép phép cộng có tổng bằng 99",
+            "target": "99",
+            "slots": 3,
+            "tiles": [
+              "72",
+              "+",
+              "27",
+              "50",
+              "49",
+              "−"
             ],
-            "answer": 99,
-            "mascotHint": "hàng đơn vị 2 + 7 = 9, viết 9. Kết quả 99."
+            "solutions": [
+              [
+                "72",
+                "+",
+                "27"
+              ],
+              [
+                "50",
+                "+",
+                "49"
+              ]
+            ],
+            "mascotHint": "72 + 27 = 99 và 50 + 49 = 99."
           }
         },
         {
@@ -719,17 +619,12 @@ export const g2c1 = {
           }
         },
         {
-          "type": "quiz",
+          "type": "typeAnswer",
           "content": {
-            "question": "47 − 31 bằng bao nhiêu?",
-            "options": [
-              15,
-              16,
-              17,
-              18
-            ],
+            "question": "Đặt tính rồi viết kết quả",
+            "expression": "47 − 31 =",
             "answer": 16,
-            "mascotHint": "hàng đơn vị 7 − 1 = 6, viết 6. Kết quả 16."
+            "mascotHint": "7 − 1 = 6; 4 − 3 = 1. Vậy 47 − 31 = 16."
           }
         },
         {
@@ -1021,22 +916,43 @@ export const g2c1 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "32 + 14 bằng bao nhiêu?",
-            options: [36, 44, 46, 56],
-            answer: 46,
-            mascotHint: "2 + 4 = 6, 3 + 1 = 4, nên 32 + 14 = 46.",
-          },
+          "type": "matchPairs",
+          "content": {
+            "question": "Nối mỗi phép tính với kết quả đúng",
+            "pairs": [
+              [
+                "32 + 14",
+                "46"
+              ],
+              [
+                "57 − 23",
+                "34"
+              ],
+              [
+                "2 + 7",
+                "9"
+              ]
+            ],
+            "mascotHint": "Bé tính từng phép cộng, trừ rồi nối đúng kết quả nhé!"
+          }
         },
         {
-          type: "quiz",
-          content: {
-            question: "57 − 23 bằng bao nhiêu?",
-            options: [24, 30, 34, 44],
-            answer: 34,
-            mascotHint: "7 − 3 = 4, 5 − 2 = 3, nên 57 − 23 = 34.",
-          },
+          "type": "multiQuiz",
+          "content": {
+            "question": "Chọn TẤT CẢ các phép tính có kết quả bằng 34",
+            "options": [
+              "57 − 23",
+              "20 + 14",
+              "40 − 5",
+              "17 + 17"
+            ],
+            "answers": [
+              "57 − 23",
+              "20 + 14",
+              "17 + 17"
+            ],
+            "mascotHint": "57 − 23 = 34, 20 + 14 = 34, 17 + 17 = 34. Còn 40 − 5 = 35."
+          }
         },
         {
           type: "summary",
@@ -1118,17 +1034,15 @@ export const g2c1 = {
           }
         },
         {
-          "type": "quiz",
+          "type": "numberLineAnswer",
           "content": {
-            "question": "23 − 18 bằng bao nhiêu?",
-            "options": [
-              4,
-              5,
-              6,
-              15
-            ],
+            "question": "Kéo con trỏ tới kết quả đúng",
+            "expression": "23 − 18 =",
             "answer": 5,
-            "mascotHint": "hàng đơn vị 3 < 8 nên mượn 1: 13 − 8 = 5, viết 5. Kết quả 5."
+            "min": 2,
+            "max": 7,
+            "step": 1,
+            "mascotHint": "Từ 18 đếm thêm tới 23 được 5 bước, vậy 23 − 18 = 5."
           }
         },
         {

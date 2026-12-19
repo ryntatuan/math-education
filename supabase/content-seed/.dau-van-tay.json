@@ -1,7 +1,7 @@
 {
-  "dauVanTay": "ae746f55e660b273",
+  "dauVanTay": "53e3e1d1da7b5e12",
   "bai": 488,
-  "slide": 4915,
-  "ghiLuc": "2026-10-30T16:18:35.106Z",
+  "slide": 4577,
+  "ghiLuc": "2026-12-19T11:20:21.937Z",
   "cachTinh": "sha256(JSON.stringify(lessons.map(l => [l.id, l.payload]))).slice(0,16)"
 }

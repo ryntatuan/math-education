@@ -656,43 +656,6 @@ export const g1c4 = {
           },
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Ba bước quan sát vị trí",
-            explanation:
-              "Mọi bài về vị trí đều đi theo cùng một đường. Bé làm đúng thứ tự thì không nói sai.",
-            points: [
-              "Bước 1 — Xác định vật nào được hỏi trong tranh.",
-              "Bước 2 — Nói vị trí của vật đó so với vật mốc: trên / dưới, trái / phải, trước / sau.",
-              "Bước 3 — Nói lại cả câu cho đủ ý rồi mới trả lời.",
-            ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Trên – dưới", "nói vật nào ở phía trên, vật nào ở phía dưới"],
-                ["Trái – phải", "nói theo hướng bé đang nhìn"],
-                ["Trước – sau", "nói vật nào ở phía trước mặt bé"],
-              ],
-            },
-            text: "Bảng nhớ nhanh — vị trí\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Búp bê ở đâu so với mặt bàn?",
-            options: ["Ở trên", "Ở dưới", "Ở trước", "Ở sau"],
-            answer: "Ở trên",
-            mascotHint: "Ngồi trên mặt bàn nghĩa là ở phía trên.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "Ba chú thỏ chạy về phía củ cà rốt. Thỏ nào ở giữa?",

@@ -248,20 +248,6 @@ export const g1c9 = {
         {
           type: "visual",
           content: {
-            table: {
-              headers: ["Giờ đúng", "Kim ngắn chỉ số"],
-              rows: [
-                ["4 giờ", "4"],
-                ["7 giờ", "7"],
-                ["12 giờ", "12"],
-              ],
-            },
-            text: "Bảng nhớ nhanh\nBé nhìn bảng rồi đọc lại từng dòng cho cô nghe nhé!",
-          },
-        },
-        {
-          type: "visual",
-          content: {
             text: "🕓  Kim ngắn chỉ số 4, kim dài chỉ số 12\nBây giờ là 4 giờ đúng",
             clock: {
               hour: 4,

@@ -287,3 +287,14 @@ export function xaoOnDinh(danhSach) {
   if (a.length < 3) return a;
   return [...a.slice(1), a[0]];
 }
+
+/**
+ * TÍNH SAO CUỐI BÀI — gộp cả slide `quiz` lẫn 5 dạng slide tương tác mới & `dialogue`.
+ * Không có câu hỏi nào ⇒ 3 sao. Đúng hết ⇒ 3 sao. Đúng >= 60% ⇒ 2 sao. Còn lại ⇒ 1 sao.
+ */
+export function calculateLessonStars(totalQuizzes, correctAnswers) {
+  if (!totalQuizzes || totalQuizzes <= 0) return 3;
+  if (correctAnswers >= totalQuizzes) return 3;
+  if (correctAnswers >= totalQuizzes * 0.6) return 2;
+  return 1;
+}

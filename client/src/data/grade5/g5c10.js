@@ -254,12 +254,12 @@ export const g5c10 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "65 − 27 bằng bao nhiêu?",
-            options: [37, 38, 39, 48],
-            answer: 38,
-            mascotHint: "hàng đơn vị 5 < 7 nên mượn 1: 15 − 7 = 8, viết 8. Kết quả 38."
+          "type": "typeAnswer",
+          "content": {
+            "question": "Tính rồi viết kết quả",
+            "expression": "65 − 27 =",
+            "answer": 38,
+            "mascotHint": "65 − 20 = 45, 45 − 7 = 38."
           }
         },
         {
@@ -680,12 +680,12 @@ export const g5c10 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "82 × 5 bằng bao nhiêu?",
-            options: [409, 410, 411, 412],
-            answer: 410,
-            mascotHint: "hàng đơn vị 2 × 5 = 10, viết 0 nhớ 1. Kết quả 410."
+          "type": "typeAnswer",
+          "content": {
+            "question": "Tính nhẩm rồi viết kết quả",
+            "expression": "82 × 5 =",
+            "answer": 410,
+            "mascotHint": "Nhân với 5 bằng chia 2 rồi nhân 10: 82 : 2 = 41 → 410."
           }
         },
         {

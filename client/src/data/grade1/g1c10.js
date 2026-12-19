@@ -61,13 +61,16 @@ export const g1c10 = {
           },
         },
         {
-          type: "quiz",
-          content: {
-            question: "7 + 7 bằng bao nhiêu?",
-            options: [4, 13, 14, 15],
-            answer: 14,
-            mascotHint: "hàng đơn vị 7 + 7 = 14, viết 4 nhớ 1. Kết quả 14.",
-          },
+          "type": "numberLineAnswer",
+          "content": {
+            "question": "Kéo con trỏ tới kết quả đúng",
+            "expression": "7 + 7 =",
+            "answer": 14,
+            "min": 11,
+            "max": 16,
+            "step": 1,
+            "mascotHint": "7 thêm 3 được 10, thêm 4 nữa được 14."
+          }
         },
         {
           type: "quiz",
@@ -169,22 +172,42 @@ export const g1c10 = {
           },
         },
         {
-          type: "quiz",
-          content: {
-            question: "9 − 4 bằng bao nhiêu?",
-            options: [4, 5, 6, 13],
-            answer: 5,
-            mascotHint: "Vì 4 + 5 = 9 nên 9 − 4 = 5.",
-          },
+          "type": "typeAnswer",
+          "content": {
+            "question": "Tính rồi viết kết quả",
+            "expression": "9 − 4 =",
+            "answer": 5,
+            "mascotHint": "Từ 9 đếm lùi 4 bước: 8, 7, 6, 5. Vậy 9 − 4 = 5."
+          }
         },
         {
-          type: "quiz",
-          content: {
-            question: "3 + 7 bằng bao nhiêu?",
-            options: [9, 10, 11, 4],
-            answer: 10,
-            mascotHint: "3 + 7 = 10.",
-          },
+          "type": "buildExpression",
+          "content": {
+            "question": "Ghép phép cộng có kết quả bằng 10",
+            "target": "10",
+            "slots": 3,
+            "tiles": [
+              "3",
+              "+",
+              "7",
+              "4",
+              "6",
+              "−"
+            ],
+            "solutions": [
+              [
+                "3",
+                "+",
+                "7"
+              ],
+              [
+                "4",
+                "+",
+                "6"
+              ]
+            ],
+            "mascotHint": "3 + 7 = 10 và 4 + 6 = 10 — đổi chỗ hai số hạng thì tổng không đổi!"
+          }
         },
         {
           type: "summary",
@@ -241,50 +264,6 @@ export const g1c10 = {
               sign: "<",
               right: 53,
             },
-          },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation:
-              "Mọi bài so sánh số đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đếm số CHỮ SỐ của từng số trước.",
-              "Bước 2 — Số nào nhiều chữ số hơn thì lớn hơn — xong, không cần so tiếp.",
-              "Bước 3 — Cùng số chữ số thì so từng hàng từ TRÁI sang phải, gặp hàng khác nhau thì dừng.",
-              "Bước 4 — Đọc lại kết quả và đặt đúng dấu (>, <, =).",
-            ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Nhiều chữ số hơn", "thì số đó lớn hơn"],
-                ["So từ trái", "hàng nghìn rồi mới tới trăm, chục, đơn vị"],
-                ["Dấu lớn mở về phía", "số lớn hơn"],
-              ],
-            },
-            text: "Bảng nhớ nhanh — so sánh số\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Muốn so sánh hai số, bé bắt đầu bằng việc gì?",
-            options: [
-              "Đếm xem số nào có nhiều chữ số hơn",
-              "So chữ số hàng đơn vị trước",
-              "Cộng hai số lại",
-              "Đọc từ phải sang trái",
-            ],
-            answer: "Đếm xem số nào có nhiều chữ số hơn",
-            mascotHint:
-              "Số nhiều chữ số hơn chắc chắn lớn hơn, nên chỉ cần so từng hàng khi hai số bằng số chữ số.",
           },
         },
         {
@@ -428,22 +407,34 @@ export const g1c10 = {
           },
         },
         {
-          type: "quiz",
-          content: {
-            question: "43 + 25 bằng bao nhiêu?",
-            options: [58, 68, 65, 78],
-            answer: 68,
-            mascotHint: "3 + 5 = 8; 4 + 2 = 6. Kết quả 68.",
-          },
+          "type": "typeAnswer",
+          "content": {
+            "question": "Đặt tính rồi viết kết quả",
+            "expression": "43 + 25 =",
+            "answer": 68,
+            "mascotHint": "Cộng hàng đơn vị: 3 + 5 = 8; cộng hàng chục: 4 + 2 = 6. Kết quả là 68."
+          }
         },
         {
-          type: "quiz",
-          content: {
-            question: "86 − 31 bằng bao nhiêu?",
-            options: [45, 55, 65, 117],
-            answer: 55,
-            mascotHint: "6 − 1 = 5; 8 − 3 = 5. Kết quả 55.",
-          },
+          "type": "matchPairs",
+          "content": {
+            "question": "Nối mỗi phép tính với kết quả đúng",
+            "pairs": [
+              [
+                "55 + 4",
+                "59"
+              ],
+              [
+                "43 + 25",
+                "68"
+              ],
+              [
+                "86 − 31",
+                "55"
+              ]
+            ],
+            "mascotHint": "Tính hàng đơn vị trước rồi đến hàng chục, sau đó nối với số đúng nhé!"
+          }
         },
         {
           type: "summary",
@@ -510,50 +501,6 @@ export const g1c10 = {
               label: "Khối lập phương",
               formula: "6 mặt đều là hình vuông bằng nhau",
             },
-          },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation:
-              "Mọi bài hình học đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Gọi đúng tên hình trước (hình gì, khối gì).",
-              "Bước 2 — Kể các đặc điểm: số cạnh, số đỉnh, số mặt, cạnh nào bằng nhau.",
-              "Bước 3 — Đếm lại cạnh, đếm lại đỉnh rồi so lại với đặc điểm vừa kể.",
-              "Bước 4 — Nếu đề hỏi độ dài các cạnh thì cộng lại đúng theo số cạnh rồi mới trả lời.",
-            ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đếm cạnh", "đếm đủ số cạnh của hình rồi mới gọi tên hình"],
-                ["Hình tam giác", "3 cạnh, 3 đỉnh"],
-                ["Hình vuông", "4 cạnh dài bằng nhau, 4 đỉnh"],
-              ],
-            },
-            text: "Bảng nhớ nhanh — hình học\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Nhìn một hình, bé làm gì để biết đó là hình gì?",
-            options: [
-              "Đếm cạnh và đếm đỉnh rồi so với đặc điểm từng hình",
-              "Đoán bằng mắt",
-              "Đo độ dài các cạnh",
-              "Đếm số cạnh trước",
-            ],
-            answer: "Đếm cạnh và đếm đỉnh rồi so với đặc điểm từng hình",
-            mascotHint:
-              "Số cạnh và số đỉnh là đặc điểm phân biệt các hình — đoán bằng mắt thì dễ nhầm hình chữ nhật với hình vuông.",
           },
         },
         {
@@ -647,50 +594,6 @@ export const g1c10 = {
           },
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation:
-              "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, gộp, bớt, cho đi).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược.",
-            ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đơn vị", "đáp số luôn kèm đơn vị như con, quả, kg, cm"],
-                ["Kiểm tra", "cộng thì lấy kết quả trừ đi một số hạng"],
-                ["Câu trả lời", "viết đủ câu, không chỉ ghi số"],
-              ],
-            },
-            text: "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            options: [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề",
-            ],
-            answer: "Đọc kỹ đề và gạch dưới các số đã cho",
-            mascotHint:
-              "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai.",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question:
@@ -758,50 +661,6 @@ export const g1c10 = {
               ],
               label: "Ôn tập thời gian — giờ và lịch",
             },
-          },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation:
-              "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, gộp, bớt, cho đi).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược.",
-            ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đơn vị", "đáp số luôn kèm đơn vị như con, quả, kg, cm"],
-                ["Kiểm tra", "cộng thì lấy kết quả trừ đi một số hạng"],
-                ["Câu trả lời", "viết đủ câu, không chỉ ghi số"],
-              ],
-            },
-            text: "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            options: [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề",
-            ],
-            answer: "Đọc kỹ đề và gạch dưới các số đã cho",
-            mascotHint:
-              "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai.",
           },
         },
         {
@@ -964,50 +823,6 @@ export const g1c10 = {
               ],
               label: "Luyện đề cuối năm Lớp 1",
             },
-          },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation:
-              "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, gộp, bớt, cho đi).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược.",
-            ],
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đơn vị", "đáp số luôn kèm đơn vị như con, quả, kg, cm"],
-                ["Kiểm tra", "cộng thì lấy kết quả trừ đi một số hạng"],
-                ["Câu trả lời", "viết đủ câu, không chỉ ghi số"],
-              ],
-            },
-            text: "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            options: [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề",
-            ],
-            answer: "Đọc kỹ đề và gạch dưới các số đã cho",
-            mascotHint:
-              "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai.",
           },
         },
         {

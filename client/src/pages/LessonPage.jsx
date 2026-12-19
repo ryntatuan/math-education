@@ -1,5 +1,5 @@
 // File này là PHẦN KHUNG (shell) — các slide/hình đã tách sang thư mục cùng tên.
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -46,6 +46,7 @@ import { TypeAnswerSlide } from "./lesson/typeAnswerSlide.jsx";
 import { NumberLineAnswerSlide } from "./lesson/numberLineAnswerSlide.jsx";
 // Chữ để đọc khi vào slide — hàm thuần, lấy CÙNG luật với phần vẽ (xem đầu file đó).
 import { planSlideSpeech } from "../utils/slideSpeech.js";
+import { calculateLessonStars } from "./lesson/answerLogic.js";
 
 // Chín kiểu slide mà màn hình này ĐỌC ĐƯỢC — khớp đúng các nhánh vẽ bên dưới và danh
 // sách `SLIDE_TYPES` của Admin. Dùng để nhận ra slide lạ thay vì vẽ ra thẻ trống.
@@ -180,18 +181,24 @@ export default function LessonPage() {
   useEffect(() => {
     logLessonOpen(lessonId, found?.grade?.id);
   }, [lessonId, found?.grade?.id]);
-  const slides = lesson?.slides || [];
+  const slides = useMemo(() => lesson?.slides ?? [], [lesson]);
   const slide = slides[currentSlide];
   const totalSlides = slides.length;
   const isLastSlide = currentSlide === totalSlides - 1;
-  const isQuizSlide = slide?.type === "quiz";
 
-  // Count quiz slides and correct answers
-  const quizSlides = slides.filter((s) => s.type === "quiz");
+  // Count all required question slides (including interactive types & dialogue) and correct answers
+  const quizSlides = slides.filter((s) => PHAI_TRA_LOI.has(s.type));
   const totalQuizzes = quizSlides.length;
   const correctAnswers = Object.values(quizAnswers).filter(
     (a) => a.correct,
   ).length;
+  const alreadyAnsweredCurrent = Boolean(quizAnswers[currentSlide]);
+  const isInteractiveSlide =
+    slide?.type === "multiQuiz" ||
+    slide?.type === "buildExpression" ||
+    slide?.type === "matchPairs" ||
+    slide?.type === "typeAnswer" ||
+    slide?.type === "numberLineAnswer";
 
   // Clean up speech on unmount
   useEffect(() => {
@@ -309,19 +316,29 @@ export default function LessonPage() {
     );
   }
 
+  const goToSlide = (targetIdx) => {
+    setCurrentSlide(targetIdx);
+    const saved = quizAnswers[targetIdx];
+    if (saved) {
+      setSelectedAnswer(saved.answer ?? null);
+      setAnswerFeedback(saved.correct ? "correct" : "wrong");
+      setInteractiveDone(true);
+    } else {
+      setSelectedAnswer(null);
+      setAnswerFeedback(null);
+      setInteractiveDone(false);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  };
+
   const handleNext = () => {
     if (document.activeElement?.blur) document.activeElement.blur();
     speechHelper.stop();
     if (isLastSlide) {
       // Finish lesson
-      const stars =
-        totalQuizzes === 0
-          ? 3
-          : correctAnswers === totalQuizzes
-            ? 3
-            : correctAnswers >= totalQuizzes * 0.6
-              ? 2
-              : 1;
+      const stars = calculateLessonStars(totalQuizzes, correctAnswers);
 
       completeLesson(lessonId, stars);
       progressQuest("quest_lesson", 1);
@@ -333,13 +350,7 @@ export default function LessonPage() {
       soundManager.playFanfare();
       setShowResult(true);
     } else {
-      setCurrentSlide((prev) => prev + 1);
-      setSelectedAnswer(null);
-      setAnswerFeedback(null);
-      setInteractiveDone(false);
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      if (document.documentElement) document.documentElement.scrollTop = 0;
-      if (document.body) document.body.scrollTop = 0;
+      goToSlide(currentSlide + 1);
     }
   };
 
@@ -347,19 +358,13 @@ export default function LessonPage() {
     if (document.activeElement?.blur) document.activeElement.blur();
     speechHelper.stop();
     if (currentSlide > 0) {
-      setCurrentSlide((prev) => prev - 1);
-      setSelectedAnswer(null);
-      setAnswerFeedback(null);
-      setInteractiveDone(false);
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      if (document.documentElement) document.documentElement.scrollTop = 0;
-      if (document.body) document.body.scrollTop = 0;
+      goToSlide(currentSlide - 1);
     }
   };
 
   const handleQuizAnswer = (answer) => {
     if (document.activeElement?.blur) document.activeElement.blur();
-    if (answerFeedback) return; // Already answered
+    if (answerFeedback || quizAnswers[currentSlide]) return; // Already answered
 
     setSelectedAnswer(answer);
     const isCorrect = answer === slide.content.answer;
@@ -416,6 +421,14 @@ export default function LessonPage() {
   const handleInteractiveAnswer = ({ isCorrect, dapAn }) => {
     setInteractiveDone(true);
 
+    // Chặn quay lại slide cũ để nhận thưởng / ghi trùng recordAttempt nhiều lần.
+    if (quizAnswers[currentSlide]) return;
+
+    setQuizAnswers((prev) => ({
+      ...prev,
+      [currentSlide]: { answer: dapAn ?? null, correct: isCorrect },
+    }));
+
     const questionRef = `lesson:${lessonId}:${currentSlide}`;
     recordAttempt({
       ref: questionRef,
@@ -462,14 +475,7 @@ export default function LessonPage() {
     earnedReward ?? getReward(rewardKey);
 
   if (showResult) {
-    const stars =
-      totalQuizzes === 0
-        ? 3
-        : correctAnswers === totalQuizzes
-          ? 3
-          : correctAnswers >= totalQuizzes * 0.6
-            ? 2
-            : 1;
+    const stars = calculateLessonStars(totalQuizzes, correctAnswers);
 
     return (
       <motion.div
@@ -577,6 +583,8 @@ export default function LessonPage() {
                 setShowResult(false);
                 setSelectedAnswer(null);
                 setAnswerFeedback(null);
+                setInteractiveDone(false);
+                setEarnedReward(null);
               }}
               className="result-action-btn"
             >
@@ -663,6 +671,12 @@ export default function LessonPage() {
             <DialogueSlide
               content={slide.content}
               onAnswerRecorded={(isCorrect) => {
+                setInteractiveDone(true);
+                if (quizAnswers[currentSlide]) return;
+                setQuizAnswers((prev) => ({
+                  ...prev,
+                  [currentSlide]: { answer: null, correct: isCorrect },
+                }));
                 // GĐ 2b — hội thoại cũng có câu hỏi, ghi lại như slide quiz
                 recordAttempt({
                   ref: `lesson:${lessonId}:${currentSlide}`,
@@ -676,9 +690,6 @@ export default function LessonPage() {
                   soundManager.playCorrect();
                   grantReward("lesson.quiz_correct", lessonId);
                 }
-                // 🔴 MỞ KHOÁ NÚT “TIẾP TỤC”: `dialogue` nằm trong `PHAI_TRA_LOI`, mà trước đây
-                // nhánh này không báo gì ⇒ trả lời xong bé vẫn bị kẹt. Báo đúng như năm kiểu mới.
-                setInteractiveDone(true);
               }}
             />
           )}
@@ -699,6 +710,11 @@ export default function LessonPage() {
           {/* ── Ba dạng bài mới (2026-09-28), lấy ý từ Duolingo Math ──
               Mỗi dạng tự quản trạng thái của nó rồi báo kết quả qua `onDone`;
               phần ghi sổ câu sai / thưởng / combo do `handleInteractiveAnswer` lo. */}
+          {isInteractiveSlide && alreadyAnsweredCurrent && (
+            <div className="lesson-answered-banner" role="status">
+              ✅ Bé đã trả lời câu này rồi — bấm <strong>Tiếp tục</strong> để đi tiếp nhé!
+            </div>
+          )}
           {slide.type === "multiQuiz" && (
             <MultiQuizSlide
               key={currentSlide}

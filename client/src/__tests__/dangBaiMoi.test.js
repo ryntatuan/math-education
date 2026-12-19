@@ -13,6 +13,7 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  calculateLessonStars,
   chuanHoa,
   daNoiHet,
   demODaDien,
@@ -404,5 +405,26 @@ describe("nearestTick / matchesNumberLine — kéo con trỏ trên trục số (
     expect(matchesNumberLine(4, 6)).toBe(false);
     expect(matchesNumberLine(null, 6)).toBe(false);
     expect(matchesNumberLine(6, undefined)).toBe(false);
+  });
+});
+
+describe("calculateLessonStars — tính sao gộp cả slide tương tác", () => {
+  it("không có câu hỏi nào ⇒ 3 sao", () => {
+    expect(calculateLessonStars(0, 0)).toBe(3);
+  });
+
+  it("đúng toàn bộ (kể cả câu tương tác) ⇒ 3 sao", () => {
+    expect(calculateLessonStars(5, 5)).toBe(3);
+  });
+
+  it("đúng >= 60% nhưng chưa đủ hết ⇒ 2 sao", () => {
+    expect(calculateLessonStars(5, 3)).toBe(2);
+    expect(calculateLessonStars(5, 4)).toBe(2);
+  });
+
+  it("đúng < 60% ⇒ 1 sao (kể cả khi làm sai slide tương tác)", () => {
+    expect(calculateLessonStars(5, 2)).toBe(1);
+    expect(calculateLessonStars(4, 2)).toBe(1);
+    expect(calculateLessonStars(3, 0)).toBe(1);
   });
 });

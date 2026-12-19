@@ -226,48 +226,6 @@ export const g4c1 = {
           },
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đơn vị", "đáp số luôn kèm đơn vị như con, quả, kg, cm"],
-                ["Kiểm tra", "cộng thì lấy kết quả trừ đi một số hạng"],
-                ["Câu trả lời", "viết đủ câu, không chỉ ghi số"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            options: [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
-            ],
-            answer: "Đọc kỹ đề và gạch dưới các số đã cho",
-            mascotHint: "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Tích của 29 073 và 3 là bao nhiêu?",
@@ -405,12 +363,20 @@ export const g4c1 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "298 − 293 bằng bao nhiêu?",
-            options: [4, 5, 6, 7],
-            answer: 5,
-            mascotHint: "hàng đơn vị 8 − 3 = 5, viết 5. Kết quả 5."
+          "type": "multiQuiz",
+          "content": {
+            "question": "Chọn TẤT CẢ các số CHẴN",
+            "options": [
+              "298",
+              "293",
+              "410",
+              "507"
+            ],
+            "answers": [
+              "298",
+              "410"
+            ],
+            "mascotHint": "Số chẵn có chữ số tận cùng là 0, 2, 4, 6 hoặc 8."
           }
         },
         {
@@ -545,12 +511,12 @@ export const g4c1 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "6 × 5 bằng bao nhiêu?",
-            options: [29, 30, 31, 32],
-            answer: 30,
-            mascotHint: "hàng đơn vị 6 × 5 = 30, viết 0 nhớ 3. Kết quả 30."
+          "type": "typeAnswer",
+          "content": {
+            "question": "Tính rồi viết kết quả",
+            "expression": "6 × 5 =",
+            "answer": 30,
+            "mascotHint": "6 × 5 = 30."
           }
         },
         {
@@ -676,12 +642,12 @@ export const g4c1 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "35 + 81 bằng bao nhiêu?",
-            options: [16, 115, 116, 117],
-            answer: 116,
-            mascotHint: "hàng đơn vị 5 + 1 = 6, viết 6. Kết quả 116."
+          "type": "typeAnswer",
+          "content": {
+            "question": "Tính rồi viết kết quả",
+            "expression": "35 + 81 =",
+            "answer": 116,
+            "mascotHint": "5 + 1 = 6; 3 + 8 = 11. Kết quả là 116."
           }
         },
         {
@@ -773,48 +739,6 @@ export const g4c1 = {
               label: "Thứ tự từ bé đến lớn: 59 872 · 63 794 · 65 237 · 66 053",
             },
           },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đơn vị", "đáp số luôn kèm đơn vị như con, quả, kg, cm"],
-                ["Kiểm tra", "cộng thì lấy kết quả trừ đi một số hạng"],
-                ["Câu trả lời", "viết đủ câu, không chỉ ghi số"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            options: [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
-            ],
-            answer: "Đọc kỹ đề và gạch dưới các số đã cho",
-            mascotHint: "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
-          }
         },
         {
           type: "quiz",

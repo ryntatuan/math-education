@@ -16,7 +16,7 @@ export function fireConfetti(options = {}) {
       particleCount: 70,
       spread: 70,
       origin: { y: 0.6 },
-      disableForReducedMotion: false,
+      disableForReducedMotion: true,
       ...options,
     })
   } catch (err) {

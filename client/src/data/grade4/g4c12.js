@@ -512,12 +512,12 @@ export const g4c12 = {
           }
         },
         {
-          type: "quiz",
-          content: {
-            question: "71 × 2 bằng bao nhiêu?",
-            options: [141, 142, 143, 152],
-            answer: 142,
-            mascotHint: "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 142."
+          "type": "typeAnswer",
+          "content": {
+            "question": "Tính rồi viết kết quả",
+            "expression": "71 × 2 =",
+            "answer": 142,
+            "mascotHint": "70 × 2 = 140, thêm 1 × 2 = 2 được 142."
           }
         },
         {

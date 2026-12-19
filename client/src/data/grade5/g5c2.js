@@ -91,48 +91,6 @@ export const g5c2 = {
           }
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài so sánh số đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đếm số CHỮ SỐ của từng số trước.",
-              "Bước 2 — Số nào nhiều chữ số hơn thì lớn hơn — xong, không cần so tiếp.",
-              "Bước 3 — Cùng số chữ số thì so từng hàng từ TRÁI sang phải, gặp hàng khác nhau thì dừng.",
-              "Bước 4 — Đọc lại kết quả và đặt đúng dấu (>, <, =)."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Nhiều chữ số hơn", "thì số đó lớn hơn"],
-                ["So từ trái", "hàng nghìn rồi mới tới trăm, chục, đơn vị"],
-                ["Dấu lớn mở về phía", "số lớn hơn"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — so sánh số\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Muốn so sánh hai số, bé bắt đầu bằng việc gì?",
-            options: [
-              "Đếm xem số nào có nhiều chữ số hơn",
-              "So chữ số hàng đơn vị trước",
-              "Cộng hai số lại",
-              "Đọc từ phải sang trái"
-            ],
-            answer: "Đếm xem số nào có nhiều chữ số hơn",
-            mascotHint: "Số nhiều chữ số hơn chắc chắn lớn hơn, nên chỉ cần so từng hàng khi hai số bằng số chữ số."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Trong số 0,1, phần nguyên là số nào?",
@@ -255,48 +213,6 @@ export const g5c2 = {
               "Hai số thập phân bằng nhau nếu viết thêm (hoặc bỏ) chữ số 0 tận cùng bên phải phần thập phân.",
               "So sánh số thập phân: so phần nguyên trước, bằng nhau thì so từng hàng sau dấu phẩy."
             ]
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài so sánh số đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đếm số CHỮ SỐ của từng số trước.",
-              "Bước 2 — Số nào nhiều chữ số hơn thì lớn hơn — xong, không cần so tiếp.",
-              "Bước 3 — Cùng số chữ số thì so từng hàng từ TRÁI sang phải, gặp hàng khác nhau thì dừng.",
-              "Bước 4 — Đọc lại kết quả và đặt đúng dấu (>, <, =)."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Nhiều chữ số hơn", "thì số đó lớn hơn"],
-                ["So từ trái", "hàng nghìn rồi mới tới trăm, chục, đơn vị"],
-                ["Dấu lớn mở về phía", "số lớn hơn"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — so sánh số\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Muốn so sánh hai số, bé bắt đầu bằng việc gì?",
-            options: [
-              "Đếm xem số nào có nhiều chữ số hơn",
-              "So chữ số hàng đơn vị trước",
-              "Cộng hai số lại",
-              "Đọc từ phải sang trái"
-            ],
-            answer: "Đếm xem số nào có nhiều chữ số hơn",
-            mascotHint: "Số nhiều chữ số hơn chắc chắn lớn hơn, nên chỉ cần so từng hàng khi hai số bằng số chữ số."
           }
         },
         {
@@ -426,48 +342,6 @@ export const g5c2 = {
           }
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài so sánh số đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đếm số CHỮ SỐ của từng số trước.",
-              "Bước 2 — Số nào nhiều chữ số hơn thì lớn hơn — xong, không cần so tiếp.",
-              "Bước 3 — Cùng số chữ số thì so từng hàng từ TRÁI sang phải, gặp hàng khác nhau thì dừng.",
-              "Bước 4 — Đọc lại kết quả và đặt đúng dấu (>, <, =)."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Nhiều chữ số hơn", "thì số đó lớn hơn"],
-                ["So từ trái", "hàng nghìn rồi mới tới trăm, chục, đơn vị"],
-                ["Dấu lớn mở về phía", "số lớn hơn"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — so sánh số\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Muốn so sánh hai số, bé bắt đầu bằng việc gì?",
-            options: [
-              "Đếm xem số nào có nhiều chữ số hơn",
-              "So chữ số hàng đơn vị trước",
-              "Cộng hai số lại",
-              "Đọc từ phải sang trái"
-            ],
-            answer: "Đếm xem số nào có nhiều chữ số hơn",
-            mascotHint: "Số nhiều chữ số hơn chắc chắn lớn hơn, nên chỉ cần so từng hàng khi hai số bằng số chữ số."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Trong số 1,45, phần nguyên là số nào?",
@@ -583,48 +457,6 @@ export const g5c2 = {
           }
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài so sánh số đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đếm số CHỮ SỐ của từng số trước.",
-              "Bước 2 — Số nào nhiều chữ số hơn thì lớn hơn — xong, không cần so tiếp.",
-              "Bước 3 — Cùng số chữ số thì so từng hàng từ TRÁI sang phải, gặp hàng khác nhau thì dừng.",
-              "Bước 4 — Đọc lại kết quả và đặt đúng dấu (>, <, =)."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Nhiều chữ số hơn", "thì số đó lớn hơn"],
-                ["So từ trái", "hàng nghìn rồi mới tới trăm, chục, đơn vị"],
-                ["Dấu lớn mở về phía", "số lớn hơn"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — so sánh số\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Muốn so sánh hai số, bé bắt đầu bằng việc gì?",
-            options: [
-              "Đếm xem số nào có nhiều chữ số hơn",
-              "So chữ số hàng đơn vị trước",
-              "Cộng hai số lại",
-              "Đọc từ phải sang trái"
-            ],
-            answer: "Đếm xem số nào có nhiều chữ số hơn",
-            mascotHint: "Số nhiều chữ số hơn chắc chắn lớn hơn, nên chỉ cần so từng hàng khi hai số bằng số chữ số."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Trong số 3,46, phần nguyên là số nào?",
@@ -722,48 +554,6 @@ export const g5c2 = {
               "Hai số thập phân bằng nhau nếu viết thêm (hoặc bỏ) chữ số 0 tận cùng bên phải phần thập phân.",
               "So sánh số thập phân: so phần nguyên trước, bằng nhau thì so từng hàng sau dấu phẩy."
             ]
-          }
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài so sánh số đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đếm số CHỮ SỐ của từng số trước.",
-              "Bước 2 — Số nào nhiều chữ số hơn thì lớn hơn — xong, không cần so tiếp.",
-              "Bước 3 — Cùng số chữ số thì so từng hàng từ TRÁI sang phải, gặp hàng khác nhau thì dừng.",
-              "Bước 4 — Đọc lại kết quả và đặt đúng dấu (>, <, =)."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Nhiều chữ số hơn", "thì số đó lớn hơn"],
-                ["So từ trái", "hàng nghìn rồi mới tới trăm, chục, đơn vị"],
-                ["Dấu lớn mở về phía", "số lớn hơn"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — so sánh số\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Muốn so sánh hai số, bé bắt đầu bằng việc gì?",
-            options: [
-              "Đếm xem số nào có nhiều chữ số hơn",
-              "So chữ số hàng đơn vị trước",
-              "Cộng hai số lại",
-              "Đọc từ phải sang trái"
-            ],
-            answer: "Đếm xem số nào có nhiều chữ số hơn",
-            mascotHint: "Số nhiều chữ số hơn chắc chắn lớn hơn, nên chỉ cần so từng hàng khi hai số bằng số chữ số."
           }
         },
         {

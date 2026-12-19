@@ -530,48 +530,6 @@ export const g3c8 = {
           },
         },
         {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài bài toán có lời văn đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc kỹ đề, gạch dưới các SỐ và từ khoá (thêm, bớt, gấp, chia đều).",
-              "Bước 2 — Tóm tắt đề bằng hình hoặc bằng câu ngắn: đã có gì, cần tìm gì.",
-              "Bước 3 — Chọn phép tính: “thêm, gộp, tất cả” → cộng; “bớt, cho đi, còn lại” → trừ; “gấp mấy lần” → nhân.",
-              "Bước 4 — Đặt tính rồi tính, rồi VIẾT ĐÁP SỐ kèm đơn vị và thử lại bằng phép ngược."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Đơn vị", "đáp số luôn kèm đơn vị như con, quả, kg, cm"],
-                ["Kiểm tra", "cộng thì lấy kết quả trừ đi một số hạng"],
-                ["Câu trả lời", "viết đủ câu, không chỉ ghi số"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — bài toán có lời văn\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Giải một bài toán có lời văn, bé làm gì TRƯỚC TIÊN?",
-            options: [
-              "Đọc kỹ đề và gạch dưới các số đã cho",
-              "Viết ngay đáp số",
-              "Đoán kết quả",
-              "Đặt tính trước khi đọc đề"
-            ],
-            answer: "Đọc kỹ đề và gạch dưới các số đã cho",
-            mascotHint: "Chưa đọc kỹ đề thì chưa biết đề cho gì, hỏi gì — mọi bước sau đều dễ sai."
-          }
-        },
-        {
           type: "quiz",
           content: {
             question: "Chữ số La Mã V có giá trị là bao nhiêu?",
@@ -944,48 +902,6 @@ export const g3c8 = {
               label: "Luyện tập chung chủ đề 8",
             },
           },
-        },
-        {
-          type: "concept",
-          content: {
-            badge: "Cách Học",
-            title: "Bốn bước làm một bài toán",
-            explanation: "Mọi bài tính toán đều đi theo cùng một đường. Bé làm đúng thứ tự thì không bỏ sót bước nào.",
-            points: [
-              "Bước 1 — Đọc đề và xác định phép tính cần làm.",
-              "Bước 2 — Đặt tính thẳng cột: hàng đơn vị dưới hàng đơn vị, hàng chục dưới hàng chục.",
-              "Bước 3 — Tính từ PHẢI sang TRÁI; nhớ ghi hoặc xoá số nhớ ngay khi làm xong một hàng.",
-              "Bước 4 — Thử lại bằng phép ngược hoặc bằng ước lượng xem kết quả có hợp lý không."
-            ]
-          }
-        },
-        {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Điều cần nhớ", "Nội dung"],
-              rows: [
-                ["Cộng", "lấy kết quả trừ đi một số hạng để kiểm tra"],
-                ["Trừ", "lấy hiệu cộng số trừ phải được số bị trừ"],
-                ["Thứ tự", "luôn làm từ hàng đơn vị trước"]
-              ]
-            },
-            text: "Bảng nhớ nhanh — tính toán\nBa điều dưới đây bé đọc lại mỗi khi làm bài.\nTrước khi nộp bài, bé tự hỏi: đã đủ ba điều này chưa?"
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "Khi đặt tính rồi tính, bé bắt đầu từ hàng nào?",
-            options: [
-              "Hàng đơn vị (từ phải sang trái)",
-              "Hàng cao nhất (trái sang phải)",
-              "Hàng nào cũng được",
-              "Hàng chục trước"
-            ],
-            answer: "Hàng đơn vị (từ phải sang trái)",
-            mascotHint: "Tính từ phải sang trái thì số nhớ mới kịp cộng vào hàng bên trái."
-          }
         },
         {
           type: "quiz",

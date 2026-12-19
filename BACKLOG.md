@@ -3,7 +3,7 @@
 Nguồn gốc: `docs/feedback/project-review.md` (nguồn chi tiết, **bị gitignore** — giữ trên máy).
 File này là bản **được commit** để không bị mất khi đổi máy.
 
-Trạng thái tính đến commit `9542f54`.
+Trạng thái tính đến commit `c36d066` · Cập nhật rà soát: 2026-12-19.
 
 ## ⛔ Quyết định sản phẩm — KHÔNG báo cáo lại
 
@@ -21,6 +21,14 @@ Trạng thái tính đến commit `9542f54`.
 | 3 | TTS trong APK gọi proxy tuyệt đối + báo lỗi rõ ràng | `b25358e` |
 | 4 | Bỏ PIN phụ huynh (quyết định sản phẩm) | `bd6660a` |
 | 🟡 | `/api/tts`: chặn method lạ, giới hạn 200 ký tự, rate-limit 40/phút/IP, bỏ CORS `*` | `9542f54` |
+| 🟡 | README đã cập nhật đủ Lớp 1–5, tính năng & kiến trúc v1.1.9 | `c36d066` |
+| ✅ | Mục 1–2 (2026-12-19): gỡ 112 bộ 3 slide "Cách Học" lặp (336 slide + 2 bảng thừa, chỉ giữ `g1-c1-l1`→`g5-c1-l1`), sửa câu trùng ở `g3-c2-l6` & `g3-c2-l7` | (chưa commit) |
+| ✅ | Mục 3 (2026-12-19): tái sinh seed SQL (`supabase/content-seed/*.sql`, `.dau-van-tay.json`), đồng bộ số slide `4577` ở `migrate-content.mjs`, `test-admin-portal.mjs`, `duLieuBaiHoc.test.js` (`35/35 PASS`) | (chưa commit) |
+| ✅ | Mục 4–6 (2026-12-19): `LessonPage.jsx` tính sao gộp đủ 5 dạng tương tác + `dialogue` (`calculateLessonStars`), giữ trạng thái khi bấm "Trước" chống nhận thưởng/ghi trùng `recordAttempt`, reset `interactiveDone` & `earnedReward` khi "Học lại bài này" | (chưa commit) |
+| ✅ | Mục 7 (2026-12-19): hoist `TrainFill` và helper ra module scope (`Grade1NumberVisuals.jsx`), memoize `slides` và xoá `isQuizSlide` (`LessonPage.jsx`) — giảm oxlint `44 → 41` warnings, `0` errors | (chưa commit) |
+| ✅ | Mục 8 (2026-12-19): thêm `<MotionConfig reducedMotion="user">` (`App.jsx`) và `disableForReducedMotion: true` (`confettiHelper.js`) | (chưa commit) |
+| ✅ | Mục 9 (2026-12-19): thêm bước `npm run test:portal:static` vào `.github/workflows/build-mobile.yml` | (chưa commit) |
+| ✅ | Mục 10 (2026-12-19): nâng slide tương tác đa dạng từ `14 → 53` (`typeAnswer: 23`, `matchPairs: 8`, `multiQuiz: 7`, `numberLineAnswer: 8`, `buildExpression: 7`) trải đều Lớp 1–5; chuẩn hoá số vạch trục số ≤ 7 để dễ chạm trên mobile | (chưa commit) |
 
 ## 🔴 Việc đang chặn
 
@@ -33,6 +41,13 @@ git push origin main      # cửa sổ GCM hiện ra -> "Sign in with your brows
 
 Sau khi push xanh, bật branch protection cho `main` và chọn check `Build & Release Android APK` là required
 (repo → Settings → Branches). **Chỉ bật required status check**, đừng bật "Require PR" vì quy trình hiện tại là push thẳng `main` để phát hành.
+
+## ✅ Phát hiện đợt rà soát 2026-12-19 — ĐÃ XỬ LÝ XONG 1–10
+
+Toàn bộ mục 1–10 đã được triển khai, kiểm chứng xanh sạch và chuyển vào bảng **Đã xong** ở trên.
+- Số liệu cuối: **5 lớp · 65 chương · 488 bài · 4 577 slide** (`5` slide `Cách Học`, `0` lỗi `"bài bài"`, `0` bài mất quiz, **`53` slide tương tác đa dạng**).
+- Kiểm tra: `vitest` **15/15 (192 tests PASS)** · `test:portal:static` **35/35 PASS** · `content:check` **PASS** · `oxlint` **0 errors (41 warnings, giảm từ 44)** · `client` build (`index-*.js` **2 218 kB**, giảm từ ~2 390 kB) & `admin` build **PASS**.
+- **Lưu ý triển khai DB:** đã sinh lại toàn bộ `supabase/content-seed/*.sql`; khi muốn đẩy nội dung mới lên Supabase cần chạy theo thứ tự `00 → 01 … 06 → 99 → 100` trong SQL Editor.
 
 ## 🟠 Chưa làm — cần quyết định
 
@@ -49,8 +64,7 @@ Sau khi push xanh, bật branch protection cho `main` và chọn check `Build & 
 
 | Việc | Ghi chú |
 |---|---|
-| README lỗi thời | Ghi "Lớp 1–3", React 18, Framer Motion 11, Zustand 4.5; thực tế Lớp 1–5, React 19.2, framer-motion 13, zustand 5. |
-| Giảm chuyển động (a11y) | Chỉ `PetWidget.css` có `prefers-reduced-motion`. Animation framer-motion và confetti (28 chỗ) luôn chạy → thêm `<MotionConfig reducedMotion="user">` và tôn trọng cờ này ở confetti. |
+| Giảm chuyển động (a11y) | ✅ Đã xong (2026-12-19) — `<MotionConfig reducedMotion="user">` ở `App.jsx` + `disableForReducedMotion: true` ở `confettiHelper.js`. |
 | 44 cảnh báo oxlint | `--quiet` đang ẩn; không chặn CI. Dọn dần theo file (`GamesPage.jsx`, `Grade1NumberVisuals.jsx` nhiều nhất). |
 | Gộp nhầm câu sai | `recordMistake` so theo `m.question` ⇒ hai câu khác nhau nhưng cùng lời hỏi bị gộp. Nên so theo `ref` trước, `question` chỉ là fallback cho dữ liệu cũ. |
 | Dữ liệu trẻ em (NĐ13/2023) | Có đăng nhập Google + hồ sơ bé nhưng chỉ 1 dòng `auth-privacy-note`; chưa có chính sách bảo mật/đồng ý của phụ huynh. Bắt buộc phải có nếu phát hành công khai. |

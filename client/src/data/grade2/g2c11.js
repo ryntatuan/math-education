@@ -348,20 +348,6 @@ export const g2c11 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            table: {
-              headers: ["Đổi", "Được"],
-              rows: [
-                ["1 km", "1 000 m"],
-                ["1 m", "10 dm"],
-                ["1 dm", "10 cm"],
-              ],
-            },
-            text: "Bảng nhớ nhanh\nBé nhìn bảng rồi đọc lại từng dòng cho cô nghe nhé!",
-          },
-        },
-        {
           type: "quiz",
           content: {
             question: "1 km bằng bao nhiêu mét?",

@@ -3138,3 +3138,17 @@
     min-height: 46px !important;
   }
 }
+
+.lesson-answered-banner {
+  margin: 0 auto 12px;
+  max-width: 680px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #ecfdf5;
+  border: 1.5px solid #6ee7b7;
+  color: #065f46;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
+}

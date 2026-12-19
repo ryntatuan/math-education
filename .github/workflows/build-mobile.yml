@@ -37,6 +37,9 @@ jobs:
         working-directory: ./client
         run: npm test
 
+      - name: Run admin portal static checks
+        run: npm run test:portal:static
+
       - name: Build web dist
         working-directory: ./client
         env:
