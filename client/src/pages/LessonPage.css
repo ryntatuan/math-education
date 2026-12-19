@@ -541,8 +541,14 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* Số đáp án LẺ (3, 5, 7…) mà đáp án dài thì ô cuối cùng được canh giữa thay vì lệch trái. */
-.quiz-options:not(.quiz-options-3) > .quiz-option:last-child:nth-child(odd) {
+/* Câu có 3 đáp án chữ/dài (không phải ký hiệu >, <, =): xếp thành 3 hàng bằng nhau
+   cho cân đối và dễ đọc, thay vì 2 ô hàng trên + 1 ô lẻ ở hàng dưới. */
+.quiz-options-stack {
+  grid-template-columns: 1fr;
+}
+
+/* Số đáp án LẺ (5, 7…) mà đáp án dài thì ô cuối cùng được canh giữa thay vì lệch trái. */
+.quiz-options:not(.quiz-options-3):not(.quiz-options-stack) > .quiz-option:last-child:nth-child(odd) {
   grid-column: 1 / -1;
   width: min(100%, 420px);
   justify-self: center;

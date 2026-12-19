@@ -135,9 +135,10 @@ export function QuizSlide({
 
       <div
         className={`quiz-options${
-          content.options.length === 3 &&
-          content.options.every((o) => String(o).length <= 2)
-            ? " quiz-options-3"
+          content.options.length === 3
+            ? content.options.every((o) => String(o).length <= 2)
+              ? " quiz-options-3"
+              : " quiz-options-stack"
             : ""
         }`}
       >
