@@ -66,7 +66,7 @@ export const g1c5 = {
             question: "2 + 8 bằng bao nhiêu?",
             options: [9, 10, 11, 12],
             answer: 10,
-            mascotHint: "hàng đơn vị 2 + 8 = 10, viết 0 nhớ 1. Kết quả 10.",
+            mascotHint: "Ta tính: 2 + 8 = 10.",
           },
         },
         {
@@ -216,7 +216,7 @@ export const g1c5 = {
             question: "8 − 1 bằng bao nhiêu?",
             options: [6, 7, 8, 9],
             answer: 7,
-            mascotHint: "hàng đơn vị 8 − 1 = 7, viết 7. Kết quả 7.",
+            mascotHint: "Ta tính: 8 − 1 = 7.",
           },
         },
         {
@@ -333,7 +333,7 @@ export const g1c5 = {
             question: "1 + 7 bằng bao nhiêu?",
             options: [7, 8, 9, 10],
             answer: 8,
-            mascotHint: "hàng đơn vị 1 + 7 = 8, viết 8. Kết quả 8.",
+            mascotHint: "Ta tính: 1 + 7 = 8.",
           },
         },
         {
@@ -624,7 +624,7 @@ export const g1c5 = {
             question: "1 + 8 bằng bao nhiêu?",
             options: [8, 9, 10, 11],
             answer: 9,
-            mascotHint: "hàng đơn vị 1 + 8 = 9, viết 9. Kết quả 9.",
+            mascotHint: "Ta tính: 1 + 8 = 9.",
           },
         },
         {

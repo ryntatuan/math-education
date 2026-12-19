@@ -1187,7 +1187,7 @@ function TenFrameDuoCard({ duo = [], note = "" }) {
 }
 
 /* ── Component Khung 10 ô đặc biệt cho Số 10 (Ten-Frame Full) ──────── */
-function TenFrameFullCard({ n = 10, word = "mười", emoji = "🐞", item = "con bọ rùa", note = "" }) {
+function TenFrameFullCard({ n = 10, word = "mười", emoji = "🐞", item: _item = "con bọ rùa", note = "" }) {
   const [tapped, setTapped] = useState([]);
   const countTapped = tapped.length;
 
@@ -1289,7 +1289,7 @@ function TenFrameFullCard({ n = 10, word = "mười", emoji = "🐞", item = "co
 }
 
 /* ── Component Tháp Bậc thang số 1 đến 10 (Number Stairs) ─────────── */
-function NumberStairsCard({ max = 10, note = "" }) {
+function NumberStairsCard({ max: _max = 10, note = "" }) {
   const [activeCol, setActiveCol] = useState(10);
 
   return (

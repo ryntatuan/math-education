@@ -114,20 +114,6 @@ export const g3c9 = {
         {
           "type": "quiz",
           "content": {
-            "question": "8 + 4 bằng bao nhiêu?",
-            "options": [
-              2,
-              11,
-              12,
-              13
-            ],
-            "answer": 12,
-            "mascotHint": "hàng đơn vị 8 + 4 = 12, viết 2 nhớ 1. Kết quả 12."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
             "question": "Hình tam giác có ba cạnh dài 3 cm, 4 cm, 5 cm. Chu vi là bao nhiêu?",
             "options": [
               "9 cm",
@@ -291,20 +277,6 @@ export const g3c9 = {
         {
           "type": "quiz",
           "content": {
-            "question": "8 × 2 bằng bao nhiêu?",
-            "options": [
-              6,
-              15,
-              16,
-              17
-            ],
-            "answer": 16,
-            "mascotHint": "hàng đơn vị 8 × 2 = 16, viết 6 nhớ 1. Kết quả 16."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
             "question": "Hình chữ nhật dài 5 cm, rộng 3 cm. Chu vi là bao nhiêu?",
             "options": [
               "8 cm",
@@ -462,20 +434,6 @@ export const g3c9 = {
             ],
             "answer": "hình vuông",
             "mascotHint": "hình vuông: 4 cạnh dài bằng nhau · 4 góc vuông · hai đường chéo bằng nhau."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "5 × 3 bằng bao nhiêu?",
-            "options": [
-              5,
-              14,
-              15,
-              16
-            ],
-            "answer": 15,
-            "mascotHint": "hàng đơn vị 5 × 3 = 15, viết 5 nhớ 1. Kết quả 15."
           }
         },
         {
@@ -874,20 +832,6 @@ export const g3c9 = {
         {
           "type": "quiz",
           "content": {
-            "question": "2 × 5 bằng bao nhiêu?",
-            "options": [
-              9,
-              10,
-              11,
-              12
-            ],
-            "answer": 10,
-            "mascotHint": "hàng đơn vị 2 × 5 = 10, viết 0 nhớ 1. Kết quả 10."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
             "question": "Hình chữ nhật dài 5 cm, rộng 3 cm. Diện tích là bao nhiêu?",
             "options": [
               "8 cm²",
@@ -1045,20 +989,6 @@ export const g3c9 = {
             ],
             "answer": "hình vuông",
             "mascotHint": "hình vuông: 4 cạnh dài bằng nhau · 4 góc vuông · hai đường chéo bằng nhau."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "8 × 2 bằng bao nhiêu?",
-            "options": [
-              6,
-              15,
-              16,
-              17
-            ],
-            "answer": 16,
-            "mascotHint": "hàng đơn vị 8 × 2 = 16, viết 6 nhớ 1. Kết quả 16."
           }
         },
         {
@@ -1244,20 +1174,6 @@ export const g3c9 = {
             ],
             "answer": "hình vuông",
             "mascotHint": "Đáp án là hình vuông: 4 cạnh dài bằng nhau · 4 góc vuông · hai đường chéo bằng nhau."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "6 × 4 bằng bao nhiêu?",
-            "options": [
-              4,
-              23,
-              24,
-              25
-            ],
-            "answer": 24,
-            "mascotHint": "hàng đơn vị 6 × 4 = 24, viết 4 nhớ 2. Kết quả 24."
           }
         },
         {

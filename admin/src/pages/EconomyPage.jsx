@@ -62,7 +62,9 @@ export default function EconomyPage() {
   const [rows, setRows] = useState([]);
   const [draft, setDraft] = useState({});
   const [multiplier, setMultiplier] = useState(1);
+  const [origMultiplier, setOrigMultiplier] = useState(1);
   const [curve, setCurve] = useState({ base: 100, growth: 1.3 });
+  const [origCurve, setOrigCurve] = useState({ base: 100, growth: 1.3 });
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -73,7 +75,10 @@ export default function EconomyPage() {
     let cancelled = false;
 
     (async () => {
-      const [{ data: rewards }, { data: cfg }] = await Promise.all([
+      const [
+        { data: rewards, error: rewardsErr },
+        { data: cfg, error: cfgErr },
+      ] = await Promise.all([
         supabase
           .from("reward_configs")
           .select("key, label, group_name, coins, coins_max, xp, enabled")
@@ -86,6 +91,13 @@ export default function EconomyPage() {
       ]);
 
       if (cancelled) return;
+
+      if (rewardsErr || cfgErr) {
+        setMessage({
+          type: "error",
+          text: `Không tải được cấu hình: ${rewardsErr?.message || cfgErr?.message}`,
+        });
+      }
 
       if (Array.isArray(rewards)) {
         const normalized = rewards.map(fromDb);
@@ -100,13 +112,18 @@ export default function EconomyPage() {
       const mv = Number(
         typeof m === "object" && m !== null && "value" in m ? m.value : m,
       );
-      if (Number.isFinite(mv) && mv > 0) setMultiplier(mv);
+      if (Number.isFinite(mv) && mv > 0) {
+        setMultiplier(mv);
+        setOrigMultiplier(mv);
+      }
 
       if (byKey.level_curve && typeof byKey.level_curve === "object") {
-        setCurve({
+        const nextCurve = {
           base: Number(byKey.level_curve.base) || 100,
           growth: Number(byKey.level_curve.growth) || 1.3,
-        });
+        };
+        setCurve(nextCurve);
+        setOrigCurve(nextCurve);
       }
 
       setLoading(false);
@@ -130,6 +147,11 @@ export default function EconomyPage() {
     () => rows.filter((r) => !same(pick(r), draft[r.key])).map((r) => r.key),
     [rows, draft],
   );
+  const globalDirty =
+    Number(multiplier) !== Number(origMultiplier) ||
+    Number(curve.base) !== Number(origCurve.base) ||
+    Number(curve.growth) !== Number(origCurve.growth);
+  const hasChanges = dirtyKeys.length > 0 || globalDirty;
 
   const setField = (key, field, value) => {
     setDraft((d) => ({ ...d, [key]: { ...d[key], [field]: value } }));
@@ -143,6 +165,30 @@ export default function EconomyPage() {
       const row = rows.find((r) => r.key === key);
       const err = validate(row, draft[key]);
       if (err) bad[key] = err;
+    }
+    const multNum = Number(multiplier);
+    const baseNum = Number(curve.base);
+    const growthNum = Number(curve.growth);
+    if (!Number.isFinite(multNum) || multNum <= 0) {
+      setMessage({
+        type: "error",
+        text: "Hệ số nhân toàn cục phải là số lớn hơn 0.",
+      });
+      return;
+    }
+    if (!Number.isFinite(baseNum) || baseNum <= 0) {
+      setMessage({
+        type: "error",
+        text: "XP cơ bản lên cấp (base) phải lớn hơn 0.",
+      });
+      return;
+    }
+    if (!Number.isFinite(growthNum) || growthNum <= 1) {
+      setMessage({
+        type: "error",
+        text: "Hệ số tăng cấp (growth) phải lớn hơn 1 để tránh vòng lặp vô hạn.",
+      });
+      return;
     }
     if (Object.keys(bad).length > 0) {
       setErrors(bad);
@@ -187,22 +233,25 @@ export default function EconomyPage() {
       const { error: mErr } = await supabase
         .from("app_config")
         .update({
-          value: { value: multiplier },
+          value: { value: multNum },
           updated_by: user.id,
           updated_at: new Date().toISOString(),
         })
         .eq("key", "reward_multiplier");
       if (mErr) throw new Error(`reward_multiplier: ${mErr.message}`);
+      setOrigMultiplier(multNum);
 
+      const safeCurve = { base: baseNum, growth: growthNum };
       const { error: cErr } = await supabase
         .from("app_config")
         .update({
-          value: curve,
+          value: safeCurve,
           updated_by: user.id,
           updated_at: new Date().toISOString(),
         })
         .eq("key", "level_curve");
       if (cErr) throw new Error(`level_curve: ${cErr.message}`);
+      setOrigCurve(safeCurve);
 
       await logAudit({
         action: "app_config.update",
@@ -418,9 +467,15 @@ export default function EconomyPage() {
       {/* Thanh lưu */}
       <div className="sticky bottom-0 flex items-center justify-between rounded-xl border border-slate-200 bg-white/95 px-6 py-4 backdrop-blur">
         <span className="text-sm text-slate-600">
-          {dirtyKeys.length > 0 ? (
+          {hasChanges ? (
             <>
-              <strong>{dirtyKeys.length}</strong> dòng có thay đổi chưa lưu
+              {dirtyKeys.length > 0 && (
+                <>
+                  <strong>{dirtyKeys.length}</strong> dòng thưởng
+                </>
+              )}
+              {dirtyKeys.length > 0 && globalDirty && " & "}
+              {globalDirty && <strong>cấu hình chung</strong>} chưa lưu
             </>
           ) : (
             "Không có thay đổi nào"
@@ -428,7 +483,7 @@ export default function EconomyPage() {
         </span>
         <button
           onClick={saveAll}
-          disabled={saving || dirtyKeys.length === 0}
+          disabled={saving || !hasChanges}
           className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
           {saving ? "Đang lưu…" : "Lưu thay đổi"}

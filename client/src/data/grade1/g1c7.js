@@ -698,9 +698,9 @@ export const g1c7 = {
           type: "quiz",
           content: {
             question: "Bút chì dài khoảng bao nhiêu?",
-            options: ["1 gang tay", "30 cm", "4 cm", "25 cm"],
-            answer: "1 gang tay",
-            mascotHint: "Bút chì chỉ dài bằng khoảng một gang tay của bé.",
+            options: ["15 cm", "30 cm", "4 cm", "40 cm"],
+            answer: "15 cm",
+            mascotHint: "Bút chì dài khoảng 15 cm — xấp xỉ 1 gang tay của bé.",
           },
         },
         {
@@ -1004,15 +1004,6 @@ export const g1c7 = {
               "Đọc số ở đầu kia của vật — đó là độ dài.",
               "Ghi kết quả kèm đơn vị: cm.",
             ],
-          },
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "3 + 7 bằng bao nhiêu?",
-            options: [9, 10, 11, 12],
-            answer: 10,
-            mascotHint: "hàng đơn vị 3 + 7 = 10, viết 0 nhớ 1. Kết quả 10.",
           },
         },
         {

@@ -25,6 +25,7 @@ import {
   generateQuestion,
 } from "../utils/exerciseGenerator";
 import { recordAttempt } from "../services/attemptService";
+import { getReward } from "../services/rewardService";
 import { TEXT_ANSWER_CLASS, isTextAnswer } from "../utils/answerAlignment";
 import soundManager from "../utils/soundManager";
 import speechHelper from "../utils/speechHelper";
@@ -145,6 +146,33 @@ export default function PracticePage() {
 
   // Practice state
   const [selectedGrade, setSelectedGrade] = useState(userGrade || 1);
+  const [prevUserGrade, setPrevUserGrade] = useState(userGrade);
+  if (userGrade && userGrade !== prevUserGrade) {
+    setPrevUserGrade(userGrade);
+    if (!sessionActive) {
+      setSelectedGrade(userGrade);
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      speechHelper.stop();
+    };
+  }, []);
+
+  useEffect(() => {
+    speechHelper.stop();
+  }, [mainTab]);
+
+  const getOptionGridClass = (opts = []) => {
+    if (opts.length === 3) {
+      return opts.every((o) => String(o).length <= 2)
+        ? "opts-3-row"
+        : "opts-3-stack";
+    }
+    if (opts.length === 2) return "opts-2-row";
+    return "";
+  };
   const [selectedTopic, setSelectedTopic] = useState(null);
   const [sessionActive, setSessionActive] = useState(false);
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -172,7 +200,7 @@ export default function PracticePage() {
 
   // GĐ 2b — mốc bắt đầu câu hỏi, dùng để tính `ms`. Đặt lại mỗi khi câu hỏi đổi,
   // kể cả khi vào/ra tab Ôn Câu Sai.
-  const questionStartedAt = useRef(Date.now());
+  const questionStartedAt = useRef(0);
   useEffect(() => {
     questionStartedAt.current = Date.now();
   }, [currentQuestion, mistakeIndex, mainTab]);
@@ -254,7 +282,7 @@ export default function PracticePage() {
     } else {
       soundManager.playWrong();
       setStreak(0);
-      // Record mistake into spaced repetition queue (preserve visualDisplay)
+      // Record mistake into spaced repetition queue (preserve visualDisplay & dots/type)
       recordMistake({
         ref: currentQuestion.ref ?? null,
         question: currentQuestion.question,
@@ -262,16 +290,20 @@ export default function PracticePage() {
         answer: currentQuestion.answer,
         hint: currentQuestion.hint,
         explanation:
-          currentQuestion.hint || `Đáp án đúng là: ${currentQuestion.answer}`,
+          currentQuestion.explanation ||
+          currentQuestion.hint ||
+          `Đáp án đúng là: ${currentQuestion.answer}`,
         grade: selectedGrade,
         topic: selectedTopic,
         visualDisplay: currentQuestion.visualDisplay,
-        type: currentQuestion.type,
+        dots: currentQuestion.dots || null,
+        type: currentQuestion.type || null,
       });
     }
   };
 
   const nextQuestion = () => {
+    speechHelper.stop();
     if (document.activeElement?.blur) document.activeElement.blur();
     if (questionIndex + 1 >= TOTAL_QUESTIONS) {
       setIsFinished(true);
@@ -326,6 +358,7 @@ export default function PracticePage() {
   };
 
   const handleNextMistake = () => {
+    speechHelper.stop();
     if (mistakeIndex + 1 >= reviewQueue.length) {
       setReviewFinished(true);
       soundManager.playFanfare();
@@ -346,6 +379,7 @@ export default function PracticePage() {
           <button
             className="btn-back"
             onClick={() => {
+              speechHelper.stop();
               setSessionActive(false);
               soundManager.playClick();
             }}
@@ -434,7 +468,7 @@ export default function PracticePage() {
                       </h2>
                       <button
                         type="button"
-                        className="practice-speak-mini-btn"
+                        className="practice-speak-mini-btn with-label"
                         onClick={() => speechHelper.speak(parsed.content)}
                         title="Nghe đọc câu hỏi"
                       >
@@ -504,8 +538,10 @@ export default function PracticePage() {
                   )}
                 </div>
 
-                {/* Right Column: 2x2 Fixed Chunky 3D Answer Buttons */}
-                <div className="practice-answers-column">
+                {/* Right Column: 2x2 hoặc tự động căn theo số đáp án */}
+                <div
+                  className={`practice-answers-column ${getOptionGridClass(currentQuestion?.options)}`}
+                >
                   {currentQuestion?.options.map((option, idx) => {
                     let optClass = `practice-opt-btn opt-pos-${idx}`;
                     // Đáp án dạng CHỮ (“3 nghìn, 5 trăm…”) phải căn TRÁI — xem
@@ -889,8 +925,36 @@ export default function PracticePage() {
                         </span>
                       </div>
 
-                      {/* Interaction Area: 2-Column Responsive Layout for Mistake Review */}
-                      {(() => {
+                      {/* Interaction Area: 2-Column Responsive Layout for Mistake Review (hoặc dạng tự làm như dotCards) */}
+                      {DANG_TU_LAM.includes(currentMistake.type) &&
+                      currentMistake.type === "dotCards" &&
+                      currentMistake.dots ? (
+                        <>
+                          <div className="practice-q-header">
+                            <h2 className="practice-q-text">
+                              {currentMistake.question}
+                            </h2>
+                            <button
+                              type="button"
+                              className="practice-speak-mini-btn"
+                              onClick={() =>
+                                speechHelper.speak(currentMistake.question)
+                              }
+                              title="Nghe đọc câu hỏi"
+                            >
+                              <Volume2 size={16} />
+                            </button>
+                          </div>
+                          <DotCardsFill
+                            key={`mistake-tu-lam-${currentMistake.id}-${mistakeIndex}`}
+                            left={currentMistake.dots?.left}
+                            right={currentMistake.dots?.right}
+                            onDone={(sign) =>
+                              handleMistakeAnswer(sign, currentMistake)
+                            }
+                          />
+                        </>
+                      ) : (() => {
                         const parsed = parsePracticeQuestion(currentMistake);
                         return (
                           <div className="practice-interaction-grid">
@@ -905,7 +969,7 @@ export default function PracticePage() {
                                   </h2>
                                   <button
                                     type="button"
-                                    className="practice-speak-mini-btn"
+                                    className="practice-speak-mini-btn with-label"
                                     onClick={() =>
                                       speechHelper.speak(parsed.content)
                                     }
@@ -981,8 +1045,10 @@ export default function PracticePage() {
                               )}
                             </div>
 
-                            {/* Right column: 2x2 Chunky 3D buttons */}
-                            <div className="practice-answers-column">
+                            {/* Right column: 2x2 hoặc tự động căn theo số đáp án */}
+                            <div
+                              className={`practice-answers-column ${getOptionGridClass(currentMistake.options)}`}
+                            >
                               {(currentMistake.options || []).map(
                                 (opt, idx) => {
                                   let optCls = `practice-opt-btn opt-pos-${idx}`;
@@ -1054,7 +1120,7 @@ export default function PracticePage() {
                               {mistakeIsCorrect
                                 ? isGuest
                                   ? "🎉 Giỏi quá! Bé đã nhớ bài rồi!"
-                                  : "🎉 Giỏi quá! Bé đã nhớ bài rồi (+15 xu)!"
+                                  : `🎉 Giỏi quá! Bé đã nhớ bài rồi (+${getReward("practice.mistake_review").coins} xu)!`
                                 : "💡 Nhớ kỹ lời giải này nhé:"}
                             </strong>
                             <p>{currentMistake.explanation}</p>

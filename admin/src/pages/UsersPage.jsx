@@ -128,14 +128,22 @@ export default function UsersPage() {
     try {
       // Tìm theo email phụ huynh cần tra bảng profiles trước — PostgREST
       // không lọc được trên bảng nhúng qua .or() một cách đáng tin cậy.
+      const safeTerm = debounced.replace(/[,()*]/g, " ").trim();
       let parentIds = [];
-      if (debounced) {
-        const { data: parents } = await supabase
+      if (safeTerm) {
+        const { data: parents, error: parentErr } = await supabase
           .from("profiles")
           .select("id")
-          .ilike("email", `%${debounced}%`)
+          .ilike("email", `%${safeTerm}%`)
           .limit(500);
-        parentIds = (parents || []).map((p) => p.id);
+        if (parentErr) {
+          setMessage({
+            type: "error",
+            text: `Lỗi tra cứu email phụ huynh: ${parentErr.message}`,
+          });
+        } else {
+          parentIds = (parents || []).map((p) => p.id);
+        }
       }
 
       const from = (page - 1) * PAGE_SIZE;
@@ -145,8 +153,8 @@ export default function UsersPage() {
         .order("created_at", { ascending: false })
         .range(from, from + PAGE_SIZE - 1);
 
-      if (debounced) {
-        const clauses = [`nickname.ilike.%${debounced}%`];
+      if (safeTerm) {
+        const clauses = [`nickname.ilike.%${safeTerm}%`];
         if (parentIds.length > 0) {
           clauses.push(`parent_id.in.(${parentIds.join(",")})`);
         }
@@ -177,10 +185,13 @@ export default function UsersPage() {
     let cancelled = false;
 
     (async () => {
+      const pageIds = rows.map((r) => r.id).filter(Boolean);
+      if (pageIds.length === 0) return;
       const since = new Date(Date.now() - 86400000).toISOString();
       const { data, error } = await supabase
         .from("coin_transactions")
         .select("child_id, amount")
+        .in("child_id", pageIds)
         .gte("created_at", since)
         .gt("amount", 0)
         .limit(5000);

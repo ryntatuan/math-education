@@ -40,6 +40,9 @@ export function ConceptSlide({ content }) {
       // Đọc đúng những gì ĐANG HIỆN — không đọc khối đã bị bỏ vì trùng nội dung.
       if (showExplanation) parts.push(content.explanation);
       if (showRule) parts.push(ruleText);
+      if (Array.isArray(content.steps) && content.steps.length > 0) {
+        parts.push(content.steps.join(". "));
+      }
       if (content.points) parts.push(content.points.join(". "));
       if (content.activityGrid) {
         content.activityGrid.forEach((item) => {

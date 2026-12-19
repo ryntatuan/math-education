@@ -296,7 +296,7 @@ export const g2c1 = {
               62
             ],
             "answer": 52,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 52."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 52."
           }
         },
         {
@@ -760,7 +760,7 @@ export const g2c1 = {
               19
             ],
             "answer": 9,
-            "mascotHint": "hàng đơn vị 1 < 2 nên mượn 1: 11 − 2 = 9, viết 9. Kết quả 9."
+            "mascotHint": "Tính hàng đơn vị: 1 < 2 nên mượn 1: 11 − 2 = 9, viết 9. Kết quả là 9."
           }
         },
         {
@@ -912,7 +912,7 @@ export const g2c1 = {
               11
             ],
             "answer": 9,
-            "mascotHint": "hàng đơn vị 2 + 7 = 9, viết 9. Kết quả 9."
+            "mascotHint": "Ta tính: 2 + 7 = 9."
           }
         },
         {

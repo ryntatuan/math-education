@@ -170,7 +170,7 @@ export default function MazeRaceGame({
           <StarBands />
           {question && (
             <MazePath
-              key={roundId}
+              key={`${lop}-${roundId}`}
               grid={question.maze?.grid}
               rule={question.maze?.rule}
               note={question.note}

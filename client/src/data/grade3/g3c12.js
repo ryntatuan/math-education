@@ -91,7 +91,7 @@ export const g3c12 = {
               18
             ],
             "answer": 8,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 8."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 8."
           }
         },
         {
@@ -105,7 +105,7 @@ export const g3c12 = {
               13
             ],
             "answer": 12,
-            "mascotHint": "hàng đơn vị 8 + 4 = 12, viết 2 nhớ 1. Kết quả 12."
+            "mascotHint": "Ta tính: 8 + 4 = 12."
           }
         },
         {
@@ -214,7 +214,7 @@ export const g3c12 = {
               15
             ],
             "answer": 5,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 5."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 5."
           }
         },
         {
@@ -228,7 +228,7 @@ export const g3c12 = {
               9
             ],
             "answer": 7,
-            "mascotHint": "hàng đơn vị 8 − 1 = 7, viết 7. Kết quả 7."
+            "mascotHint": "Ta tính: 8 − 1 = 7."
           }
         },
         {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Coins, Utensils, Shirt } from "lucide-react";
 import Button from "../components/ui/Button";
@@ -50,6 +50,13 @@ export default function ShopPage() {
 
   const [purchaseMsg, setPurchaseMsg] = useState(null);
   const [activeTab, setActiveTab] = useState("pets"); // 'pets' | 'avatars'
+  const toastTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   if (isGuest) {
     return (
@@ -85,7 +92,11 @@ export default function ShopPage() {
       soundManager.playWrong();
     }
     setPurchaseMsg({ text: msg, isSuccess });
-    setTimeout(() => setPurchaseMsg(null), 3000);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      toastTimerRef.current = null;
+      setPurchaseMsg(null);
+    }, 3000);
   };
 
   const handleBuyOrEquipAvatar = (item) => {
@@ -96,7 +107,11 @@ export default function ShopPage() {
         text: `Đã đổi hình đại diện thành ${item.name}!`,
         isSuccess: true,
       });
-      setTimeout(() => setPurchaseMsg(null), 2500);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = setTimeout(() => {
+        toastTimerRef.current = null;
+        setPurchaseMsg(null);
+      }, 2500);
     } else {
       if (coins >= item.price) {
         spendCoins(item.price, "shop.avatar");
@@ -114,14 +129,18 @@ export default function ShopPage() {
 
   const handleBuyPet = (pet) => {
     if (ownedPets.includes(pet.id)) {
-      if (petType !== pet.id) {
+      if (!hasPet || petType !== pet.id) {
         switchPet(pet.id);
         soundManager.playClick();
         setPurchaseMsg({
-          text: `Đã đổi thú cưng thành ${pet.name}!`,
+          text: `Đã chọn thú cưng ${pet.name}!`,
           isSuccess: true,
         });
-        setTimeout(() => setPurchaseMsg(null), 2500);
+        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        toastTimerRef.current = setTimeout(() => {
+          toastTimerRef.current = null;
+          setPurchaseMsg(null);
+        }, 2500);
       }
     } else {
       if (coins >= pet.price) {
@@ -148,7 +167,11 @@ export default function ShopPage() {
       }
       soundManager.playCoin();
       setPurchaseMsg({ text: `Đã mua 1 ${item.name}!`, isSuccess: true });
-      setTimeout(() => setPurchaseMsg(null), 2000);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = setTimeout(() => {
+        toastTimerRef.current = null;
+        setPurchaseMsg(null);
+      }, 2000);
     } else {
       showMessage(`❌ Không đủ xu để mua ${item.name}!`, false);
     }

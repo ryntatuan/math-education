@@ -196,20 +196,6 @@ export const g3c15 = {
         {
           "type": "quiz",
           "content": {
-            "question": "16 − 7 bằng bao nhiêu?",
-            "options": [
-              8,
-              9,
-              10,
-              19
-            ],
-            "answer": 9,
-            "mascotHint": "hàng đơn vị 6 < 7 nên mượn 1: 16 − 7 = 9, viết 9. Kết quả 9."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
             "question": "Trong bảng trên (bóng đá 12, cầu lông 8, bơi 5), số bạn thích bóng đá hơn số bạn thích cầu lông là bao nhiêu?",
             "options": [
               "4 bạn",
@@ -335,20 +321,6 @@ export const g3c15 = {
               "remember": true
             },
             "text": "Bé tự đặt tính: 4 × 5\nhàng đơn vị 4 × 5 = 20, viết 0 nhớ 2\ncòn nhớ 2 ở hàng cao hơn, viết 2\nVậy 4 × 5 = 20."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "5 × 5 bằng bao nhiêu?",
-            "options": [
-              5,
-              24,
-              25,
-              26
-            ],
-            "answer": 25,
-            "mascotHint": "hàng đơn vị 5 × 5 = 25, viết 5 nhớ 2. Kết quả 25."
           }
         },
         {
@@ -581,20 +553,6 @@ export const g3c15 = {
               "remember": true
             },
             "text": "Bé tự đặt tính: 4 × 5\nhàng đơn vị 4 × 5 = 20, viết 0 nhớ 2\ncòn nhớ 2 ở hàng cao hơn, viết 2\nVậy 4 × 5 = 20."
-          }
-        },
-        {
-          "type": "quiz",
-          "content": {
-            "question": "2 × 5 bằng bao nhiêu?",
-            "options": [
-              9,
-              10,
-              11,
-              12
-            ],
-            "answer": 10,
-            "mascotHint": "hàng đơn vị 2 × 5 = 10, viết 0 nhớ 1. Kết quả 10."
           }
         },
         {

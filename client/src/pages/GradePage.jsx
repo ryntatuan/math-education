@@ -16,12 +16,11 @@ export default function GradePage() {
   const navigate = useNavigate();
   const { grade, setGrade } = useUserStore();
   const [selectedGrade, setSelectedGrade] = useState(grade || 1);
-
-  useEffect(() => {
-    if (grade && grade !== selectedGrade) {
-      setSelectedGrade(grade);
-    }
-  }, [grade]);
+  const [prevGrade, setPrevGrade] = useState(grade);
+  if (grade && grade !== prevGrade) {
+    setPrevGrade(grade);
+    setSelectedGrade(grade);
+  }
 
   const gradeData = getGrade(selectedGrade) || curriculum.grades[0];
 
@@ -269,7 +268,7 @@ export function ChapterPage() {
         <div className="chapter-detail-title">
           <span
             className="chapter-detail-icon"
-            style={{ background: chapter.color + "22" }}
+            style={{ background: (chapter.color || "#0284c7") + "22" }}
           >
             {chapter.icon}
           </span>
@@ -319,8 +318,8 @@ export function ChapterPage() {
                       style={{
                         background: completed
                           ? "var(--color-success)"
-                          : chapter.color + "22",
-                        color: completed ? "white" : chapter.color,
+                          : (chapter.color || "#0284c7") + "22",
+                        color: completed ? "white" : chapter.color || "#0284c7",
                       }}
                     >
                       {completed ? "✓" : index + 1}

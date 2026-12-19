@@ -15,7 +15,7 @@
  * Dùng chung cho cả SLIDE BÀI HỌC (`Grade1NumberVisuals` → `numberMaze`) và phần LUYỆN TẬP.
  */
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import fireConfetti from "../../utils/confettiHelper";
 import soundManager from "../../utils/soundManager";
@@ -84,6 +84,7 @@ export function MazePath({
     "Bé bấm ô NGAY CẠNH 🏫 để bắt đầu nối đường về nhà. Bấm lại một ô xanh để bỏ từ ô đó về sau.",
   );
   const [solved, setSolved] = useState(false);
+  const reportedRef = useRef(false);
 
   if (!rows || !cols) return null;
 
@@ -113,6 +114,7 @@ export function MazePath({
      */
     const daNoi = path.findIndex(([r, c]) => r === ri && c === ci);
     if (daNoi >= 0) {
+      if (solved) return;
       if (daNoi === 0) {
         setMsg("Đây là ô xuất phát 🏫 — bé bấm ô ngay cạnh để nối tiếp.");
         return;
@@ -156,7 +158,10 @@ export function MazePath({
        */
       soundManager.playFanfare();
       fireConfetti({ particleCount: 120, spread: 85, origin: { y: 0.6 } });
-      if (typeof onDone === "function") onDone(next.length);
+      if (!reportedRef.current && typeof onDone === "function") {
+        reportedRef.current = true;
+        onDone(next.length);
+      }
     } else {
       setMsg("Đúng rồi! Bé nối tiếp ô kế bên.");
     }

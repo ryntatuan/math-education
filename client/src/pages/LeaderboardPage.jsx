@@ -296,7 +296,9 @@ export default function LeaderboardPage() {
                   </span>
                   <span className="zone-subtag">
                     {isPromotion
-                      ? "Vùng Thăng Hạng 🟢"
+                      ? isFinal
+                        ? "Đoạt Cúp Vô Địch 🏆"
+                        : "Vùng Thăng Hạng 🟢"
                       : isRelegation
                         ? "Vùng Nguy Hiểm 🔴"
                         : "Vùng An Toàn ⚪"}

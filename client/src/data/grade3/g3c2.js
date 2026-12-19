@@ -170,7 +170,7 @@ export const g3c2 = {
               10
             ],
             "answer": 8,
-            "mascotHint": "hàng đơn vị 2 × 4 = 8, viết 8. Kết quả 8."
+            "mascotHint": "Tính hàng đơn vị: 2 × 4 = 8, viết 8. Kết quả là 8."
           }
         },
         {
@@ -319,7 +319,7 @@ export const g3c2 = {
               74
             ],
             "answer": 64,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 64."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 64."
           }
         },
         {
@@ -536,7 +536,7 @@ export const g3c2 = {
               8
             ],
             "answer": 6,
-            "mascotHint": "hàng đơn vị 2 × 3 = 6, viết 6. Kết quả 6."
+            "mascotHint": "Tính hàng đơn vị: 2 × 3 = 6, viết 6. Kết quả là 6."
           }
         },
         {
@@ -694,7 +694,7 @@ export const g3c2 = {
               58
             ],
             "answer": 48,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 48."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 48."
           }
         },
         {
@@ -911,7 +911,7 @@ export const g3c2 = {
               7
             ],
             "answer": 5,
-            "mascotHint": "hàng đơn vị 1 × 5 = 5, viết 5. Kết quả 5."
+            "mascotHint": "Tính hàng đơn vị: 1 × 5 = 5, viết 5. Kết quả là 5."
           }
         },
         {
@@ -1069,7 +1069,7 @@ export const g3c2 = {
               26
             ],
             "answer": 16,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 16."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 16."
           }
         },
         {
@@ -1287,7 +1287,7 @@ export const g3c2 = {
               11
             ],
             "answer": 9,
-            "mascotHint": "hàng đơn vị 1 × 9 = 9, viết 9. Kết quả 9."
+            "mascotHint": "Tính hàng đơn vị: 1 × 9 = 9, viết 9. Kết quả là 9."
           }
         },
         {
@@ -1442,7 +1442,7 @@ export const g3c2 = {
               18
             ],
             "answer": 8,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 8."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 8."
           }
         },
         {
@@ -1850,7 +1850,7 @@ export const g3c2 = {
               17
             ],
             "answer": 16,
-            "mascotHint": "hàng đơn vị 4 × 4 = 16, viết 6 nhớ 1. Kết quả 16."
+            "mascotHint": "Tính hàng đơn vị: 4 × 4 = 16, viết 6 nhớ 1. Kết quả là 16."
           }
         },
         {

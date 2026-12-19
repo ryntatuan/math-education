@@ -87,7 +87,13 @@ function readCache() {
     if (Number.isFinite(m) && m > 0) multiplier = m;
 
     const c = JSON.parse(localStorage.getItem(CURVE_KEY) || "null");
-    if (c && Number.isFinite(c.base) && Number.isFinite(c.growth))
+    if (
+      c &&
+      Number.isFinite(c.base) &&
+      c.base > 0 &&
+      Number.isFinite(c.growth) &&
+      c.growth > 1
+    )
       levelCurve = c;
   } catch {
     // Cache hỏng -> dùng REWARD_DEFAULTS, không cần làm gì thêm

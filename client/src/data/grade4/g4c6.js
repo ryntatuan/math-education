@@ -491,7 +491,7 @@ export const g4c6 = {
               "Một hình bình hành có một cạnh dài 3 dm. Cạnh đối diện với cạnh đó dài bao nhiêu đề-xi-mét?",
             planeShape: {
               kind: "parallelogram",
-              labels: ["3 dm", "?", "3 dm", "?"],
+              labels: ["3 dm", "", "?", ""],
             },
             options: ["3 dm", "6 dm", "1,5 dm", "9 dm"],
             mascotHint:

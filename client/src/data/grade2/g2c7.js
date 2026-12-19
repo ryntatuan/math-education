@@ -89,7 +89,7 @@ export const g2c7 = {
               16
             ],
             "answer": 15,
-            "mascotHint": "hàng đơn vị 7 + 8 = 15, viết 5 nhớ 1. Kết quả 15."
+            "mascotHint": "Ta tính: 7 + 8 = 15."
           }
         },
         {
@@ -225,7 +225,7 @@ export const g2c7 = {
               91
             ],
             "answer": 90,
-            "mascotHint": "hàng đơn vị 4 + 6 = 10, viết 0 nhớ 1. Kết quả 90."
+            "mascotHint": "Tính hàng đơn vị: 4 + 6 = 10, viết 0 nhớ 1. Kết quả là 90."
           }
         },
         {
@@ -239,7 +239,7 @@ export const g2c7 = {
               76
             ],
             "answer": 84,
-            "mascotHint": "6 + 8 = 14 viết 4 nhớ 1; 4 + 3 + 1 = 8. Kết quả 84."
+            "mascotHint": "6 + 8 = 14 viết 4 nhớ 1; 4 + 3 + 1 = 8. Kết quả là 84."
           }
         },
         {
@@ -253,7 +253,7 @@ export const g2c7 = {
               130
             ],
             "answer": 36,
-            "mascotHint": "13 − 7 = 6; 8 bớt 1 còn 7, 7 − 4 = 3. Kết quả 36."
+            "mascotHint": "13 − 7 = 6; 8 bớt 1 còn 7, 7 − 4 = 3. Kết quả là 36."
           }
         },
         {
@@ -656,7 +656,7 @@ export const g2c7 = {
               75
             ],
             "answer": 65,
-            "mascotHint": "hàng đơn vị 2 < 7 nên mượn 1: 12 − 7 = 5, viết 5. Kết quả 65."
+            "mascotHint": "Tính hàng đơn vị: 2 < 7 nên mượn 1: 12 − 7 = 5, viết 5. Kết quả là 65."
           }
         },
         {

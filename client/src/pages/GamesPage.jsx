@@ -12,6 +12,7 @@ import {
   generateCalculation,
 } from "../utils/exerciseGenerator";
 import { recordAttempt } from "../services/attemptService";
+import { TEXT_ANSWER_CLASS, isTextAnswer } from "../utils/answerAlignment";
 import soundManager from "../utils/soundManager";
 import fireConfetti from "../utils/confettiHelper";
 import StoriesPage from "./StoriesPage";
@@ -105,7 +106,7 @@ const GAME_LIST = [
     title: "Bắn Thiên Thạch Vũ Trụ",
     subtitle: "Space Defense",
     description:
-      "Điều khiển tàu không gian bắn phá các khối thiên thạch chứa phép tính sai!",
+      "Điều khiển tàu không gian, chọn đáp án đúng để bắn hạ các khối thiên thạch đang lao tới!",
     color: "#845EF7",
     bgGradient: "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)",
     icon: "🚀",
@@ -179,7 +180,7 @@ export default function GamesPage() {
               {
                 icon: "🏎️",
                 title: `Trọn Bộ ${GAME_LIST.length} Mini Game Toán Học`,
-                desc: "Đua xe toán học, Bắn bóng bay, Lật thẻ trí nhớ, Cán cân thần kỳ và Bắn thiên thạch.",
+                desc: "Đua xe toán học, Bắn bóng bay, Lật thẻ trí nhớ, Cán cân thần kỳ, Bắn thiên thạch, Câu cá toán học và Mê cung về nhà.",
               },
               {
                 icon: "📖",
@@ -743,13 +744,21 @@ function MathRaceGame({
   const [bot3Pos, setBot3Pos] = useState(0); // Cat
   const [question, setQuestion] = useState(null);
   const [feedback, setFeedback] = useState(null);
+  const [selectedOpt, setSelectedOpt] = useState(null);
+  const raceTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (raceTimeoutRef.current) clearTimeout(raceTimeoutRef.current);
+    };
+  }, []);
   const [gameOver, setGameOver] = useState(false);
   const [rank, setRank] = useState(1);
   const [score, setScore] = useState(0);
   const rewardClaimedRef = useRef(false);
   const [tierReward, setTierReward] = useState(null);
   // Mốc thời gian của câu đang hiện — GĐ 2b-2. Đặt lại mỗi khi câu đổi.
-  const questionStartedAtRef = useRef(Date.now());
+  const questionStartedAtRef = useRef(0);
 
   const FINISH_LINE = 100;
 
@@ -867,10 +876,14 @@ function MathRaceGame({
         soundManager.playWrong();
         setFeedback("wrong");
       }
+      setSelectedOpt(option);
 
-      setTimeout(() => {
+      if (raceTimeoutRef.current) clearTimeout(raceTimeoutRef.current);
+      raceTimeoutRef.current = setTimeout(() => {
+        raceTimeoutRef.current = null;
         if (document.activeElement?.blur) document.activeElement.blur();
         setFeedback(null);
+        setSelectedOpt(null);
         setQuestion(generateQuestion(grade));
       }, 600);
     },
@@ -878,6 +891,10 @@ function MathRaceGame({
   );
 
   const restart = useCallback(() => {
+    if (raceTimeoutRef.current) {
+      clearTimeout(raceTimeoutRef.current);
+      raceTimeoutRef.current = null;
+    }
     rewardClaimedRef.current = false;
     setPlayerPos(0);
     setBot1Pos(0);
@@ -886,6 +903,7 @@ function MathRaceGame({
     setScore(0);
     setGameOver(false);
     setFeedback(null);
+    setSelectedOpt(null);
     setQuestion(generateQuestion(grade));
     soundManager.playClick();
   }, [grade]);
@@ -1013,26 +1031,39 @@ function MathRaceGame({
                 )}
               </div>
 
-              {/* Cột Phải: Lưới 2x2 Cố Định Tuyệt Đối - Không Xê Dịch */}
-              <div className="race-answers-column">
-                {question.options.map((opt, i) => (
-                  <button
-                    key={`${question.question || "race"}-${i}`}
-                    className={`race-opt-btn opt-pos-${i} ${
-                      feedback === "correct" && opt === question.answer
-                        ? "correct"
-                        : feedback === "wrong" && opt === question.answer
-                          ? "correct"
-                          : ""
-                    }`}
-                    onClick={() => handleAnswer(opt)}
-                  >
-                    <span className="opt-letter-badge">
-                      {["A", "B", "C", "D"][i]}
-                    </span>
-                    <span className="opt-val-text">{opt}</span>
-                  </button>
-                ))}
+              {/* Cột Phải: Lưới 2x2 hoặc theo số lượng đáp án */}
+              <div
+                className={`race-answers-column ${
+                  question.options.length === 3
+                    ? question.options.every((o) => String(o).length <= 2)
+                      ? "opts-3-row"
+                      : "opts-3-stack"
+                    : question.options.length === 2
+                      ? "opts-2-row"
+                      : ""
+                }`}
+              >
+                {question.options.map((opt, i) => {
+                  const stateCls =
+                    feedback && opt === question.answer
+                      ? "correct"
+                      : feedback === "wrong" && opt === selectedOpt
+                        ? "wrong"
+                        : "";
+                  const textCls = isTextAnswer(opt) ? TEXT_ANSWER_CLASS : "";
+                  return (
+                    <button
+                      key={`${question.question || "race"}-${i}`}
+                      className={`race-opt-btn opt-pos-${i} ${textCls} ${stateCls}`}
+                      onClick={() => handleAnswer(opt)}
+                    >
+                      <span className="opt-letter-badge">
+                        {["A", "B", "C", "D"][i]}
+                      </span>
+                      <span className="opt-val-text">{opt}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           );
@@ -1112,9 +1143,14 @@ function NumberPopGame({ onBack, grade, grantReward, recordGamePlayed }) {
   const [balloons, setBalloons] = useState([]);
   const gameOverTriggeredRef = useRef(false);
   const gameRecordedRef = useRef(false);
+  const scoreRef = useRef(0);
   const [tierReward, setTierReward] = useState(null);
   // Mốc thời gian của câu đang hiện — GĐ 2b-2.
-  const questionStartedAtRef = useRef(Date.now());
+  const questionStartedAtRef = useRef(0);
+
+  useEffect(() => {
+    scoreRef.current = score;
+  }, [score]);
 
   const BALLOON_COLORS = [
     "#ff6b6b",
@@ -1148,8 +1184,10 @@ function NumberPopGame({ onBack, grade, grantReward, recordGamePlayed }) {
     questionStartedAtRef.current = Date.now();
   }, [currentQ]);
 
+  const isTimeUp = timeLeft <= 0;
   useEffect(() => {
-    if (timeLeft <= 0) {
+    if (gameOver) return;
+    if (isTimeUp) {
       if (!gameOverTriggeredRef.current) {
         gameOverTriggeredRef.current = true;
         setGameOver(true);
@@ -1159,16 +1197,17 @@ function NumberPopGame({ onBack, grade, grantReward, recordGamePlayed }) {
             recordGamePlayed();
           }
         }
-        if (score > 0) {
+        const finalScore = scoreRef.current;
+        if (finalScore > 0) {
           soundManager.playFanfare();
           fireConfetti({ particleCount: 80, spread: 70 });
           // Ngưỡng điểm -> bậc thưởng. Con số nằm trong reward_configs.
           const tier =
-            score >= 150
+            finalScore >= 150
               ? "gold"
-              : score >= 100
+              : finalScore >= 100
                 ? "silver"
-                : score >= 50
+                : finalScore >= 50
                   ? "bronze"
                   : "participation";
           setTierReward(grantReward(`game.tier_${tier}`));
@@ -1180,11 +1219,11 @@ function NumberPopGame({ onBack, grade, grantReward, recordGamePlayed }) {
     }
 
     const timer = setInterval(() => {
-      setTimeLeft((t) => t - 1);
+      setTimeLeft((t) => Math.max(0, t - 1));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft, score, grantReward, recordGamePlayed]);
+  }, [isTimeUp, gameOver, grantReward, recordGamePlayed]);
 
   const handlePop = useCallback(
     (balloon) => {
@@ -1300,6 +1339,8 @@ function NumberPopGame({ onBack, grade, grantReward, recordGamePlayed }) {
               onClick={() => {
                 gameOverTriggeredRef.current = false;
                 gameRecordedRef.current = false;
+                scoreRef.current = 0;
+                setTierReward(null);
                 setTimeLeft(45);
                 setScore(0);
                 setGameOver(false);
@@ -1329,12 +1370,23 @@ function MemoryMatchGame({ onBack, grade, grantReward, recordGamePlayed }) {
   const [turns, setTurns] = useState(0);
   const [gameWon, setGameWon] = useState(false);
   const gameRecordedRef = useRef(false);
+  const memoryTimerRef = useRef(null);
   const [tierReward, setTierReward] = useState(null);
   // Đơn vị của game này là CẶP thẻ, không phải một câu hỏi. Tính giờ từ lúc lật
   // thẻ đầu của cặp — GĐ 2b-2.
-  const pairStartedAtRef = useRef(Date.now());
+  const pairStartedAtRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (memoryTimerRef.current) clearTimeout(memoryTimerRef.current);
+    };
+  }, []);
 
   const initDeck = useCallback(() => {
+    if (memoryTimerRef.current) {
+      clearTimeout(memoryTimerRef.current);
+      memoryTimerRef.current = null;
+    }
     gameRecordedRef.current = false;
     // Generate 4 unique math pairs
     const pairs = [];
@@ -1450,7 +1502,9 @@ function MemoryMatchGame({ onBack, grade, grantReward, recordGamePlayed }) {
             isCorrect: false,
             startedAt: pairStartedAtRef.current,
           });
-          setTimeout(() => {
+          if (memoryTimerRef.current) clearTimeout(memoryTimerRef.current);
+          memoryTimerRef.current = setTimeout(() => {
+            memoryTimerRef.current = null;
             soundManager.playWrong();
             setFlipped([]);
           }, 1000);
@@ -1548,9 +1602,15 @@ function MathBalanceGame({ onBack, grade = 1, grantReward, recordGamePlayed }) {
 
   const TOTAL_ROUNDS = 8;
   const gameRecordedRef = useRef(false);
+  const balanceTimersRef = useRef([]);
+  const clearBalanceTimers = useCallback(() => {
+    balanceTimersRef.current.forEach((id) => clearTimeout(id));
+    balanceTimersRef.current = [];
+  }, []);
+  useEffect(() => () => clearBalanceTimers(), [clearBalanceTimers]);
   // Game này cho bé THỬ LẠI cùng một câu → mốc thời gian đặt lại sau mỗi lượt
   // thử, để `ms` đo "từ lần thử trước" chứ không phải từ lúc câu xuất hiện.
-  const attemptStartedAtRef = useRef(Date.now());
+  const attemptStartedAtRef = useRef(0);
   const [tierReward, setTierReward] = useState(null);
 
   const generatePuzzle = useCallback(() => {
@@ -1650,7 +1710,7 @@ function MathBalanceGame({ onBack, grade = 1, grantReward, recordGamePlayed }) {
       fireConfetti({ particleCount: 30, spread: 50 });
       setScore((s) => s + 10);
 
-      setTimeout(() => {
+      const tBal = setTimeout(() => {
         if (round >= TOTAL_ROUNDS) {
           setGameWon(true);
           soundManager.playFanfare();
@@ -1667,10 +1727,12 @@ function MathBalanceGame({ onBack, grade = 1, grantReward, recordGamePlayed }) {
           generatePuzzle();
         }
       }, 1200);
+      balanceTimersRef.current.push(tBal);
     } else {
       soundManager.playWrong();
       setWrongOption(weight);
-      setTimeout(() => setWrongOption(null), 800);
+      const tWrong = setTimeout(() => setWrongOption(null), 800);
+      balanceTimersRef.current.push(tWrong);
     }
   };
 
@@ -1685,6 +1747,9 @@ function MathBalanceGame({ onBack, grade = 1, grantReward, recordGamePlayed }) {
   };
 
   const handleRestart = () => {
+    clearBalanceTimers();
+    gameRecordedRef.current = false;
+    setTierReward(null);
     setRound(1);
     setScore(0);
     setGameWon(false);
@@ -1845,9 +1910,26 @@ function SpaceDefenseGame({
 
   const gameRecordedRef = useRef(false);
   const gameOverTriggeredRef = useRef(false);
+  const scoreRef = useRef(0);
+  const destroyedCountRef = useRef(0);
+  const spaceTimersRef = useRef([]);
   // Mốc thời gian của câu đang hiện — GĐ 2b-2.
-  const questionStartedAtRef = useRef(Date.now());
+  const questionStartedAtRef = useRef(0);
   const [tierReward, setTierReward] = useState(null);
+
+  useEffect(() => {
+    scoreRef.current = score;
+  }, [score]);
+  useEffect(() => {
+    destroyedCountRef.current = destroyedCount;
+  }, [destroyedCount]);
+
+  const clearSpaceTimers = useCallback(() => {
+    spaceTimersRef.current.forEach((id) => clearTimeout(id));
+    spaceTimersRef.current = [];
+  }, []);
+
+  useEffect(() => () => clearSpaceTimers(), [clearSpaceTimers]);
 
   const loadNewAsteroid = useCallback(() => {
     const q = generateCalculation(grade);
@@ -1865,10 +1947,13 @@ function SpaceDefenseGame({
     questionStartedAtRef.current = Date.now();
   }, [currentQ]);
 
+  const isSpaceOver = timeLeft <= 0 || shieldHp <= 0;
   useEffect(() => {
-    if (timeLeft <= 0 || shieldHp <= 0) {
+    if (gameOver) return;
+    if (isSpaceOver) {
       if (!gameOverTriggeredRef.current) {
         gameOverTriggeredRef.current = true;
+        clearSpaceTimers();
         setGameOver(true);
         if (!gameRecordedRef.current) {
           gameRecordedRef.current = true;
@@ -1876,15 +1961,17 @@ function SpaceDefenseGame({
             recordGamePlayed();
           }
         }
-        if (score > 0) {
+        const finalScore = scoreRef.current;
+        const finalDestroyed = destroyedCountRef.current;
+        if (finalScore > 0) {
           soundManager.playFanfare();
           fireConfetti({ particleCount: 80, spread: 70 });
           const tier =
-            destroyedCount >= 15
+            finalDestroyed >= 15
               ? "gold"
-              : destroyedCount >= 10
+              : finalDestroyed >= 10
                 ? "silver"
-                : destroyedCount >= 5
+                : finalDestroyed >= 5
                   ? "bronze"
                   : "participation";
           setTierReward(grantReward(`game.tier_${tier}`));
@@ -1896,14 +1983,14 @@ function SpaceDefenseGame({
     }
 
     const timer = setInterval(() => {
-      setTimeLeft((t) => t - 1);
+      setTimeLeft((t) => Math.max(0, t - 1));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft, shieldHp, score, grantReward, recordGamePlayed]);
+  }, [isSpaceOver, gameOver, clearSpaceTimers, grantReward, recordGamePlayed]);
 
   const handleShoot = (ans) => {
-    if (gameOver || !currentQ || isExploding) return;
+    if (gameOver || !currentQ || isExploding || laserActive) return;
 
     const isCorrect = ans === currentQ.answer;
     recordAttempt({
@@ -1918,7 +2005,7 @@ function SpaceDefenseGame({
     if (isCorrect) {
       setLaserActive(true);
       soundManager.playCorrect();
-      setTimeout(() => {
+      const t1 = setTimeout(() => {
         setIsExploding(true);
         setScore((s) => s + 10 * combo);
         setCombo((c) => {
@@ -1927,20 +2014,24 @@ function SpaceDefenseGame({
           return next;
         });
         setDestroyedCount((d) => d + 1);
-        setTimeout(() => {
+        const t2 = setTimeout(() => {
           loadNewAsteroid();
         }, 500);
+        spaceTimersRef.current.push(t2);
       }, 150);
+      spaceTimersRef.current.push(t1);
     } else {
       soundManager.playWrong();
       setCombo(1);
       setWrongOption(ans);
       setShieldHp((hp) => Math.max(0, hp - 1));
-      setTimeout(() => setWrongOption(null), 800);
+      const t3 = setTimeout(() => setWrongOption(null), 800);
+      spaceTimersRef.current.push(t3);
     }
   };
 
   const handleBack = () => {
+    clearSpaceTimers();
     if (score > 0 && !gameRecordedRef.current) {
       gameRecordedRef.current = true;
       if (typeof recordGamePlayed === "function") {
@@ -1951,14 +2042,19 @@ function SpaceDefenseGame({
   };
 
   const handleRestart = () => {
+    clearSpaceTimers();
     setScore(0);
+    scoreRef.current = 0;
     setCombo(1);
     setMaxCombo(1);
     setShieldHp(3);
     setTimeLeft(45);
     setDestroyedCount(0);
+    destroyedCountRef.current = 0;
+    setTierReward(null);
     setGameOver(false);
     gameOverTriggeredRef.current = false;
+    gameRecordedRef.current = false;
     loadNewAsteroid();
   };
 
@@ -2045,7 +2141,7 @@ function SpaceDefenseGame({
                   whileHover={{ scale: 1.06, y: -2 }}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => handleShoot(opt)}
-                  disabled={isExploding}
+                  disabled={isExploding || laserActive}
                 >
                   <span className="weapon-laser-icon">⚡</span>
                   <span className="weapon-val number">{opt}</span>
@@ -2055,7 +2151,7 @@ function SpaceDefenseGame({
           </div>
         </div>
       ) : (
-        <div className="race-gameover-card">
+        <div className="race-gameover-card space-gameover-card">
           <GameOverStars
             stars={
               destroyedCount >= 15
@@ -2071,8 +2167,15 @@ function SpaceDefenseGame({
           <h2>Hoàn Thành Nhiệm Vụ Vũ Trụ!</h2>
           <p>
             Bé đã bắn tan {destroyedCount} mảnh thiên thạch, đạt Combo cao nhất
-            x{maxCombo} và ghi được {score} điểm! Nhận được{" "}
-            <RewardSpans reward={tierReward} />
+            x{maxCombo} và ghi được {score} điểm!
+            {score > 0 && tierReward ? (
+              <>
+                {" "}
+                Nhận được <RewardSpans reward={tierReward} />
+              </>
+            ) : (
+              " Hãy thử lại để phá vỡ thật nhiều thiên thạch nhé!"
+            )}
           </p>
           <div className="gameover-btns">
             <Button variant="primary" size="lg" onClick={handleRestart}>
@@ -2104,8 +2207,14 @@ function MathFishingGame({ onBack, grade = 1, grantReward, recordGamePlayed }) {
 
   const TARGET_FISH = 6;
   const gameRecordedRef = useRef(false);
+  const fishTimersRef = useRef([]);
+  const clearFishTimers = useCallback(() => {
+    fishTimersRef.current.forEach((id) => clearTimeout(id));
+    fishTimersRef.current = [];
+  }, []);
+  useEffect(() => () => clearFishTimers(), [clearFishTimers]);
   // Mốc thời gian của câu đang hiện — GĐ 2b-2.
-  const questionStartedAtRef = useRef(Date.now());
+  const questionStartedAtRef = useRef(0);
   const [tierReward, setTierReward] = useState(null);
   const FISH_EMOJIS = ["🐠", "🐟", "🐡", "🐙"];
 
@@ -2165,7 +2274,7 @@ function MathFishingGame({ onBack, grade = 1, grantReward, recordGamePlayed }) {
       const nextCaught = caughtCount + 1;
       setCaughtCount(nextCaught);
 
-      setTimeout(() => {
+      const tFish1 = setTimeout(() => {
         if (nextCaught >= TARGET_FISH) {
           setGameWon(true);
           soundManager.playFanfare();
@@ -2181,13 +2290,15 @@ function MathFishingGame({ onBack, grade = 1, grantReward, recordGamePlayed }) {
           loadNewQuestion();
         }
       }, 1000);
+      fishTimersRef.current.push(tFish1);
     } else {
       soundManager.playWrong();
       setMissedFishId(fish.id);
-      setTimeout(() => {
+      const tFish2 = setTimeout(() => {
         setHookingFishId(null);
         setMissedFishId(null);
       }, 800);
+      fishTimersRef.current.push(tFish2);
     }
   };
 
@@ -2202,6 +2313,9 @@ function MathFishingGame({ onBack, grade = 1, grantReward, recordGamePlayed }) {
   };
 
   const handleRestart = () => {
+    clearFishTimers();
+    gameRecordedRef.current = false;
+    setTierReward(null);
     setCaughtCount(0);
     setScore(0);
     setFishBucket([]);
@@ -2217,7 +2331,7 @@ function MathFishingGame({ onBack, grade = 1, grantReward, recordGamePlayed }) {
             <ArrowLeft size={18} />
             <span>Rời trò chơi</span>
           </button>
-          <span className="game-title-text">🎣 Hồ Câu Cá Thông Thái</span>
+          <span className="game-title-text">🎣 Câu Cá Toán Học</span>
           <div className="game-stats-pills">
             <span className="score-pill">
               🪣 {caughtCount}/{TARGET_FISH} cá

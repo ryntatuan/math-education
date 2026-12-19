@@ -119,15 +119,6 @@ export const g3c13 = {
         {
           type: "quiz",
           content: {
-            question: "5 × 3 bằng bao nhiêu?",
-            options: [5, 14, 15, 16],
-            answer: 15,
-            mascotHint: "hàng đơn vị 5 × 3 = 15, viết 5 nhớ 1. Kết quả 15."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
             question: "Đồng hồ chỉ mấy giờ?",
             options: ["7 giờ", "12 giờ", "7 giờ 12 phút", "12 giờ 7 phút"],
             answer: "7 giờ",
@@ -737,15 +728,6 @@ export const g3c13 = {
             options: [60, 180, 240, 1800],
             answer: 180,
             mascotHint: "Đổi số lớn ra số bé thì nhân: 3 × 60 = 180."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "2 × 9 bằng bao nhiêu?",
-            options: [8, 17, 18, 19],
-            answer: 18,
-            mascotHint: "hàng đơn vị 2 × 9 = 18, viết 8 nhớ 1. Kết quả 18."
           }
         },
         {

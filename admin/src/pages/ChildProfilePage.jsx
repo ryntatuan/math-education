@@ -312,7 +312,15 @@ export default function ChildProfilePage() {
     );
   }
 
-  const { child, mistakes, transactions, xpEvents } = data;
+  const {
+    child,
+    mistakes,
+    transactions,
+    xpEvents,
+    mistakesError,
+    transactionsError,
+    xpError,
+  } = data;
   const parent = one(child.parent);
   const progress = one(child.progress) || {};
   const pet = one(child.pet);
@@ -479,9 +487,13 @@ export default function ChildProfilePage() {
       <Card
         title="Sổ tay lỗi sai"
         hint="Ôn tập ngắt quãng: bậc 1 → 2 → 3 → 4 (thuộc). Sắp xếp theo số lần sai."
-        tone={mistakes.length > 0 ? "slate" : "amber"}
+        tone={mistakesError ? "amber" : mistakes.length > 0 ? "slate" : "amber"}
       >
-        {mistakes.length === 0 ? (
+        {mistakesError ? (
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            Không tải được sổ tay lỗi sai: {mistakesError}
+          </div>
+        ) : mistakes.length === 0 ? (
           <Empty>
             Chưa có câu sai nào được ghi nhận cho bé này.
             <br />
@@ -549,7 +561,11 @@ export default function ChildProfilePage() {
         title="Lịch sử giao dịch Xu"
         hint={`100 giao dịch gần nhất · cộng ${coinsIn} / trừ ${coinsOut}`}
       >
-        {transactions.length === 0 ? (
+        {transactionsError ? (
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            Không tải được lịch sử giao dịch Xu: {transactionsError}
+          </div>
+        ) : transactions.length === 0 ? (
           <Empty>Chưa có giao dịch nào.</Empty>
         ) : (
           <div className="overflow-x-auto rounded-lg border border-slate-200">
@@ -599,7 +615,11 @@ export default function ChildProfilePage() {
 
       {/* ── Sự kiện XP ────────────────────────────────────────────── */}
       <Card title="Lịch sử XP" hint="100 sự kiện gần nhất">
-        {xpEvents.length === 0 ? (
+        {xpError ? (
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            Không tải được lịch sử XP: {xpError}
+          </div>
+        ) : xpEvents.length === 0 ? (
           <Empty>Chưa có sự kiện XP nào.</Empty>
         ) : (
           <div className="flex flex-wrap gap-2">

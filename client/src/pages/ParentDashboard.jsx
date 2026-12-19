@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo } from "react";
 import {
   BarChart3,
   Clock,
@@ -6,7 +6,6 @@ import {
   Award,
   BookOpen,
   Settings,
-  Download,
   TrendingUp,
 } from "lucide-react";
 import Button from "../components/ui/Button";
@@ -26,48 +25,118 @@ import soundManager from "../utils/soundManager";
 import KnowledgeRadarChart from "../components/charts/KnowledgeRadarChart";
 import "./ParentDashboard.css";
 
-// 5 Core Math Skill Domains aligned with Vietnam Primary Curriculum
+// 5 Core Math Skill Domains aligned with Vietnam Primary Curriculum (đủ 65 chương Lớp 1–5)
 const SKILL_DOMAINS = [
   {
     id: "numbers",
-    title: "Số học & Nhận biết số",
+    title: "Số học, Phân số & Số thập phân",
     icon: "🔢",
     color: "#4facfe",
-    chapters: ["g1-c1", "g1-c3", "g2-c1", "g2-c5", "g3-c3", "g3-c7"],
-    description: "Đếm, đọc, viết, so sánh số và cấu tạo hệ thập phân",
+    chapters: [
+      "g1-c1",
+      "g1-c6",
+      "g2-c1",
+      "g2-c10",
+      "g3-c1",
+      "g3-c8",
+      "g3-c11",
+      "g4-c1",
+      "g4-c3",
+      "g4-c10",
+      "g5-c1",
+      "g5-c2",
+      "g5-c7",
+    ],
+    description: "Đếm, đọc, viết, so sánh số, phân số, tỉ số và số thập phân",
   },
   {
     id: "operations",
     title: "Phép cộng & Phép trừ",
     icon: "➕",
     color: "#43e97b",
-    chapters: ["g1-c2", "g1-c4", "g2-c2"],
-    description: "Cộng, trừ nhẩm và đặt tính có nhớ / không nhớ",
+    chapters: [
+      "g1-c3",
+      "g1-c8",
+      "g2-c2",
+      "g2-c4",
+      "g2-c12",
+      "g3-c12",
+      "g4-c5",
+      "g4-c11",
+    ],
+    description: "Cộng, trừ nhẩm và đặt tính có nhớ / không nhớ, cộng trừ phân số",
   },
   {
     id: "multiplication",
-    title: "Bảng nhân & Bảng chia",
+    title: "Bảng nhân, chia & Tính nâng cao",
     icon: "✖️",
     color: "#fa709a",
-    chapters: ["g2-c3", "g2-c4", "g3-c1", "g3-c2"],
-    description: "Bảng cửu chương 2–9, phép nhân chia số nhiều chữ số",
+    chapters: [
+      "g2-c8",
+      "g3-c2",
+      "g3-c4",
+      "g3-c6",
+      "g3-c10",
+      "g3-c14",
+      "g4-c8",
+      "g4-c12",
+      "g5-c4",
+    ],
+    description: "Bảng cửu chương 2–9, nhân chia số nhiều chữ số, phân số và thập phân",
   },
   {
     id: "geometry",
     title: "Hình học & Không gian",
     icon: "📐",
     color: "#a18cd1",
-    chapters: ["g1-c5", "g2-c7", "g3-c5"],
-    description: "Nhận biết hình khối, góc, tính chu vi và diện tích",
+    chapters: [
+      "g1-c2",
+      "g1-c4",
+      "g2-c5",
+      "g2-c9",
+      "g3-c3",
+      "g3-c9",
+      "g4-c2",
+      "g4-c6",
+      "g5-c5",
+      "g5-c9",
+    ],
+    description: "Nhận biết hình phẳng, hình khối, góc, chu vi, diện tích và thể tích",
   },
   {
     id: "measurement",
-    title: "Đo lường & Giải toán có lời văn",
+    title: "Đo lường, Thống kê & Ôn tập",
     icon: "📏",
     color: "#f6d365",
-    chapters: ["g1-c6", "g2-c6", "g3-c4", "g3-c6", "g3-c8"],
+    chapters: [
+      "g1-c5",
+      "g1-c7",
+      "g1-c9",
+      "g1-c10",
+      "g2-c3",
+      "g2-c6",
+      "g2-c7",
+      "g2-c11",
+      "g2-c13",
+      "g2-c14",
+      "g3-c5",
+      "g3-c7",
+      "g3-c13",
+      "g3-c15",
+      "g3-c16",
+      "g4-c4",
+      "g4-c7",
+      "g4-c9",
+      "g4-c13",
+      "g5-c3",
+      "g5-c6",
+      "g5-c8",
+      "g5-c10",
+      "g5-c11",
+      "g5-c12",
+    ],
     description:
-      "Đơn vị đo (cm, kg, lít, đồng), xem đồng hồ và bài toán lời văn",
+      "Đơn vị đo (cm, kg, lít, thời gian, vận tốc), thống kê – xác suất và ôn tập",
   },
 ];
 
@@ -89,16 +158,6 @@ export default function ParentDashboard() {
 
   // Dashboard active tab
   const [activeTab, setActiveTab] = useState("overview"); // 'overview' | 'progress' | 'skills' | 'settings'
-
-  // Settings states
-  const [backupCode, setBackupCode] = useState(null);
-
-  const handleGenerateBackup = useCallback(() => {
-    const code =
-      "TV-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-    setBackupCode(code);
-    soundManager.playCoin();
-  }, []);
 
   // Calculate actual stats dynamically with useMemo
   //
@@ -201,25 +260,30 @@ export default function ParentDashboard() {
     });
   }, [completedLessons]);
 
-  // Recent completed lessons list
+  // Recent completed lessons list (sắp xếp theo completedAt giảm dần & ẩn bài đã xoá)
   const recentActivities = useMemo(() => {
+    const lessonTitleMap = new Map(
+      curriculum.grades
+        .flatMap((g) => g.chapters)
+        .flatMap((c) => c.lessons)
+        .map((l) => [l.id, l.title]),
+    );
     return Object.entries(completedLessons)
-      .map(([lessonId, data]) => {
-        const found = curriculum.grades
-          .flatMap((g) => g.chapters)
-          .flatMap((c) => c.lessons)
-          .find((l) => l.id === lessonId);
-        return {
-          id: lessonId,
-          title: found?.title || lessonId,
-          stars: data.stars || 0,
-          date: data.completedAt
-            ? new Date(data.completedAt).toLocaleDateString("vi-VN")
-            : "Gần đây",
-        };
+      .filter(([lessonId]) => lessonTitleMap.has(lessonId))
+      .sort((a, b) => {
+        const ta = a[1]?.completedAt ? Date.parse(a[1].completedAt) : 0;
+        const tb = b[1]?.completedAt ? Date.parse(b[1].completedAt) : 0;
+        return tb - ta;
       })
-      .slice(-5)
-      .reverse();
+      .slice(0, 5)
+      .map(([lessonId, data]) => ({
+        id: lessonId,
+        title: lessonTitleMap.get(lessonId),
+        stars: data.stars || 0,
+        date: data.completedAt
+          ? new Date(data.completedAt).toLocaleDateString("vi-VN")
+          : "Gần đây",
+      }));
   }, [completedLessons]);
 
   // Dynamic feedback from owl mascot
@@ -622,24 +686,29 @@ export default function ParentDashboard() {
                     const chCompleted = chLessons.filter(
                       (l) => completedLessons[l.id],
                     ).length;
-                    const chPercent = Math.round(
-                      (chCompleted / chLessons.length) * 100,
-                    );
+                    const chPercent =
+                      chLessons.length > 0
+                        ? Math.round((chCompleted / chLessons.length) * 100)
+                        : 0;
+                    const isChapterDone =
+                      chLessons.length > 0 && chCompleted === chLessons.length;
                     return (
                       <div key={ch.id} className="chapter-mini-row">
                         <span className="ch-name">{ch.name}</span>
                         <span
                           className={`ch-status number ${
-                            chCompleted === chLessons.length
+                            isChapterDone
                               ? "done"
                               : chCompleted > 0
                                 ? "doing"
                                 : ""
                           }`}
                         >
-                          {chCompleted === 0
-                            ? "Chưa học"
-                            : `${chCompleted}/${chLessons.length} bài (${chPercent}%)`}
+                          {chLessons.length === 0
+                            ? "Đang cập nhật"
+                            : chCompleted === 0
+                              ? "Chưa học"
+                              : `${chCompleted}/${chLessons.length} bài (${chPercent}%)`}
                         </span>
                       </div>
                     );
@@ -766,6 +835,8 @@ export default function ParentDashboard() {
                 <option value={1}>Lớp 1 (6-7 tuổi)</option>
                 <option value={2}>Lớp 2 (7-8 tuổi)</option>
                 <option value={3}>Lớp 3 (8-9 tuổi)</option>
+                <option value={4}>Lớp 4 (9-10 tuổi)</option>
+                <option value={5}>Lớp 5 (10-11 tuổi)</option>
               </select>
             </div>
 
@@ -784,28 +855,25 @@ export default function ParentDashboard() {
             </div>
           </div>
 
-          {/* Backup */}
+          {/* Cloud Sync Info */}
           <div className="settings-block-card">
-            <h3>💾 Sao Lưu & Khôi Phục</h3>
+            <h3>☁️ Đồng Bộ Đám Mây</h3>
             <p>
-              Tạo mã khôi phục để dễ dàng đồng bộ tiến trình học sang thiết bị
-              hoặc trình duyệt khác mà không sợ bị mất dữ liệu.
+              Tiến độ học tập, số xu, sao và thú cưng của bé được tự động lưu
+              và đồng bộ theo tài khoản Google. Chỉ cần đăng nhập cùng tài khoản
+              trên điện thoại, máy tính bảng hoặc máy tính khác để tiếp tục học.
             </p>
             <div className="backup-action-row">
-              <Button
-                variant="outline"
-                size="md"
-                onClick={handleGenerateBackup}
-              >
-                <Download size={18} /> Tạo Mã Sao Lưu
-              </Button>
-              {backupCode && (
-                <div className="backup-code-pill">
-                  <span>
-                    Mã sao lưu của bạn: <strong>{backupCode}</strong>
-                  </span>
-                </div>
-              )}
+              <div className="backup-code-pill">
+                <span>
+                  Trạng thái:{" "}
+                  <strong>
+                    {isGuest
+                      ? "Đang dùng chế độ Khách (chỉ lưu tạm trên phiên này)"
+                      : "Đang tự động đồng bộ qua tài khoản Google ✅"}
+                  </strong>
+                </span>
+              </div>
             </div>
           </div>
         </div>

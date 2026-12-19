@@ -24,10 +24,11 @@ export function reviveQuestionVisual(v) {
     return <SpatialScene mode={v.mode} {...(v.params || {})} />;
   // Cây JSX đã bị JSON.stringify thành `{ type, props }` — dựng lại thành phần tử thật.
   if (v.type !== undefined && v.props)
-    return createElement(v.type, {
-      ...v.props,
-      children: reviveQuestionVisual(v.props.children),
-    });
+    return createElement(
+      v.type,
+      v.props,
+      reviveQuestionVisual(v.props.children),
+    );
   return v;
 }
 

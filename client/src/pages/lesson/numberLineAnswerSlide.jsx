@@ -16,9 +16,10 @@
  *   • Vạch = `min → max` mỗi bước `step`. `answer` PHẢI là một vạch, nếu không bài vô nghiệm
  *     (bé kéo đúng cũng không bao giờ chạm tới) — cổng soạn bài chặn điều đó.
  */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RotateCcw, Volume2 } from "lucide-react";
 import speechHelper from "../../utils/speechHelper";
+import ReportQuestionButton from "../../components/report/ReportQuestionButton";
 import {
   initialNumberLineTick,
   matchesNumberLine,
@@ -29,17 +30,63 @@ import {
 /** Hiện số kiểu Việt Nam: 1 000 (dấu cách phân cách nghìn). Vạch của bài học chỉ là số nhỏ. */
 const hienSo = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
-export function NumberLineAnswerSlide({ content, onDone }) {
+export function NumberLineAnswerSlide({
+  content,
+  onDone,
+  lessonId,
+  slideIndex,
+  initialState = null,
+}) {
   const ticks = ticksOf(content);
   const n = ticks.length;
   const mocDau = initialNumberLineTick(ticks, content.answer);
-  const [chon, setChon] = useState(mocDau);
-  const [daTuongTac, setDaTuongTac] = useState(false);
-  const [daCham, setDaCham] = useState(false);
-  const [dung, setDung] = useState(false);
-  const [soLanSai, setSoLanSai] = useState(0);
+  const [chon, setChon] = useState(() =>
+    initialState && initialState.chon !== undefined
+      ? initialState.chon
+      : mocDau,
+  );
+  const [daTuongTac, setDaTuongTac] = useState(() => Boolean(initialState));
+  const [daCham, setDaCham] = useState(() => Boolean(initialState));
+  const [dung, setDung] = useState(() => Boolean(initialState?.dung));
+  const [soLanSai, setSoLanSai] = useState(
+    () => Number(initialState?.soLanSai) || 0,
+  );
   const [dangKeo, setDangKeo] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const trackRef = useRef(null);
+  const feedbackRef = useRef(null);
+  const skippedRef = useRef(false);
+
+  useEffect(() => () => speechHelper.stop(), []);
+  useEffect(() => {
+    if (daCham) {
+      feedbackRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  }, [daCham]);
+
+  // Nếu dữ liệu trục số thiếu (< 2 vạch), không khóa chết nút Tiếp tục — chỉ gọi 1 lần
+  useEffect(() => {
+    if (n < 2 && !skippedRef.current) {
+      skippedRef.current = true;
+      onDone?.({ isCorrect: true, daChon: null, skipped: true });
+    }
+  }, [n, onDone]);
+
+  const handleSpeak = () => {
+    if (speaking) {
+      speechHelper.stop();
+      setSpeaking(false);
+      return;
+    }
+    speechHelper.speak(
+      content.question,
+      () => setSpeaking(true),
+      () => setSpeaking(false),
+    );
+  };
 
   /** Vị trí phần trăm của một vạch — khớp với cách xếp nhãn (mỗi nhãn một ô đều nhau). */
   const viTri = (giaTri) => {
@@ -48,10 +95,14 @@ export function NumberLineAnswerSlide({ content, onDone }) {
     return ((i + 0.5) / n) * 100;
   };
 
+  /** Ánh xạ clientX khớp chính xác vùng tâm các vạch: 1/(2n) .. 1 - 1/(2n) */
   const chonTheoX = (clientX) => {
     const r = trackRef.current?.getBoundingClientRect();
     if (!r || r.width === 0 || n < 2) return;
-    const ti = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    const raw = (clientX - r.left) / r.width;
+    const start = 1 / (2 * n);
+    const span = 1 - 1 / n;
+    const ti = Math.min(1, Math.max(0, (raw - start) / span));
     setChon(nearestTick(ticks[0] + ti * (ticks[n - 1] - ticks[0]), ticks));
     setDaTuongTac(true);
   };
@@ -115,12 +166,18 @@ export function NumberLineAnswerSlide({ content, onDone }) {
           )}
           <button
             type="button"
-            className="quiz-speak-btn"
-            onClick={() => speechHelper.speak(content.question)}
-            title="Nghe đọc câu hỏi"
+            className={`quiz-speak-btn ${speaking ? "is-playing" : ""}`}
+            onClick={handleSpeak}
+            title={speaking ? "Dừng đọc" : "Nghe đọc câu hỏi"}
           >
             <Volume2 size={18} />
           </button>
+          <ReportQuestionButton
+            lessonId={lessonId}
+            slideIndex={slideIndex}
+            questionText={content.question}
+            correctAnswer={content.answer}
+          />
         </div>
       </div>
 
@@ -146,6 +203,8 @@ export function NumberLineAnswerSlide({ content, onDone }) {
           aria-valuetext={!daTuongTac ? "chưa chọn" : hienSo(chon)}
           onPointerDown={(e) => {
             if (daCham) return;
+            // Không capture khi bé bấm thẳng vào nút nhãn số — để onClick của button chạy sạch
+            if (e.target.closest?.("button")) return;
             e.currentTarget.setPointerCapture?.(e.pointerId);
             setDangKeo(true);
             chonTheoX(e.clientX);
@@ -229,6 +288,7 @@ export function NumberLineAnswerSlide({ content, onDone }) {
 
       {daCham && (
         <div
+          ref={feedbackRef}
           className={`quiz-feedback quiz-feedback-${dung ? "correct" : "wrong"}`}
         >
           <span>

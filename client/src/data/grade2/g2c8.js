@@ -84,7 +84,7 @@ export const g2c8 = {
             question: "4 + 7 bằng bao nhiêu?",
             options: [1, 10, 11, 12],
             answer: 11,
-            mascotHint: "hàng đơn vị 4 + 7 = 11, viết 1 nhớ 1. Kết quả 11."
+            mascotHint: "Ta tính: 4 + 7 = 11."
           }
         },
         {
@@ -221,7 +221,7 @@ export const g2c8 = {
             question: "6 × 3 bằng bao nhiêu?",
             options: [8, 17, 18, 19],
             answer: 18,
-            mascotHint: "hàng đơn vị 6 × 3 = 18, viết 8 nhớ 1. Kết quả 18."
+            mascotHint: "Tính hàng đơn vị: 6 × 3 = 18, viết 8 nhớ 1. Kết quả là 18."
           }
         },
         {
@@ -309,7 +309,7 @@ export const g2c8 = {
             question: "2 × 3 bằng bao nhiêu?",
             options: [5, 6, 7, 8],
             answer: 6,
-            mascotHint: "hàng đơn vị 2 × 3 = 6, viết 6. Kết quả 6."
+            mascotHint: "Tính hàng đơn vị: 2 × 3 = 6, viết 6. Kết quả là 6."
           }
         },
         {
@@ -428,7 +428,7 @@ export const g2c8 = {
             question: "2 × 3 bằng bao nhiêu?",
             options: [5, 6, 7, 8],
             answer: 6,
-            mascotHint: "hàng đơn vị 2 × 3 = 6, viết 6. Kết quả 6."
+            mascotHint: "Tính hàng đơn vị: 2 × 3 = 6, viết 6. Kết quả là 6."
           }
         },
         {
@@ -541,7 +541,7 @@ export const g2c8 = {
             question: "7 × 5 bằng bao nhiêu?",
             options: [5, 34, 35, 36],
             answer: 35,
-            mascotHint: "hàng đơn vị 7 × 5 = 35, viết 5 nhớ 3. Kết quả 35."
+            mascotHint: "Tính hàng đơn vị: 7 × 5 = 35, viết 5 nhớ 3. Kết quả là 35."
           }
         },
         {
@@ -765,7 +765,7 @@ export const g2c8 = {
             question: "1 × 2 bằng bao nhiêu?",
             options: [1, 2, 3, 4],
             answer: 2,
-            mascotHint: "hàng đơn vị 1 × 2 = 2, viết 2. Kết quả 2."
+            mascotHint: "Tính hàng đơn vị: 1 × 2 = 2, viết 2. Kết quả là 2."
           }
         },
         {
@@ -866,7 +866,7 @@ export const g2c8 = {
             question: "7 × 2 bằng bao nhiêu?",
             options: [4, 13, 14, 15],
             answer: 14,
-            mascotHint: "hàng đơn vị 7 × 2 = 14, viết 4 nhớ 1. Kết quả 14."
+            mascotHint: "Tính hàng đơn vị: 7 × 2 = 14, viết 4 nhớ 1. Kết quả là 14."
           }
         },
         {
@@ -957,7 +957,7 @@ export const g2c8 = {
             question: "7 × 2 bằng bao nhiêu?",
             options: [4, 13, 14, 15],
             answer: 14,
-            mascotHint: "hàng đơn vị 7 × 2 = 14, viết 4 nhớ 1. Kết quả 14."
+            mascotHint: "Tính hàng đơn vị: 7 × 2 = 14, viết 4 nhớ 1. Kết quả là 14."
           }
         },
         {
@@ -1243,7 +1243,7 @@ export const g2c8 = {
             question: "1 × 1 bằng bao nhiêu?",
             options: [1, 2, 3, 11],
             answer: 1,
-            mascotHint: "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 1."
+            mascotHint: "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 1."
           }
         },
         {
@@ -1252,7 +1252,7 @@ export const g2c8 = {
             question: "2 × 4 bằng bao nhiêu?",
             options: [7, 8, 9, 10],
             answer: 8,
-            mascotHint: "hàng đơn vị 2 × 4 = 8, viết 8. Kết quả 8."
+            mascotHint: "Tính hàng đơn vị: 2 × 4 = 8, viết 8. Kết quả là 8."
           }
         },
         {
@@ -1655,7 +1655,7 @@ export const g2c8 = {
             question: "3 × 3 bằng bao nhiêu?",
             options: [8, 9, 10, 11],
             answer: 9,
-            mascotHint: "hàng đơn vị 3 × 3 = 9, viết 9. Kết quả 9."
+            mascotHint: "Tính hàng đơn vị: 3 × 3 = 9, viết 9. Kết quả là 9."
           }
         },
         {

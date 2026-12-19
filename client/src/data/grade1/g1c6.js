@@ -620,16 +620,6 @@ export const g1c6 = {
           },
         },
         {
-          type: "visual",
-          content: {
-            baseTen: {
-              tens: 0,
-              ones: 6,
-            },
-            text: "6 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 6 ô rời\nVậy 6 = 0 chục và 6 đơn vị",
-          },
-        },
-        {
           type: "concept",
           content: {
             badge: "Mẹo Nhớ",
@@ -735,16 +725,6 @@ export const g1c6 = {
               ],
               label: "Số lớn nhất và số bé nhất",
             },
-          },
-        },
-        {
-          type: "visual",
-          content: {
-            baseTen: {
-              tens: 0,
-              ones: 7,
-            },
-            text: "7 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 7 ô rời\nVậy 7 = 0 chục và 7 đơn vị",
           },
         },
         {
@@ -1217,7 +1197,7 @@ export const g1c6 = {
             question: "21 + 53 bằng bao nhiêu?",
             options: [73, 74, 75, 76],
             answer: 74,
-            mascotHint: "hàng đơn vị 1 + 3 = 4, viết 4. Kết quả 74.",
+            mascotHint: "Tính hàng đơn vị: 1 + 3 = 4, viết 4. Kết quả là 74.",
           },
         },
         {

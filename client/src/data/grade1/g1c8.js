@@ -80,7 +80,7 @@ export const g1c8 = {
               10
             ],
             "answer": 8,
-            "mascotHint": "hàng đơn vị 3 + 5 = 8, viết 8. Kết quả 8."
+            "mascotHint": "Ta tính: 3 + 5 = 8."
           }
         },
         {
@@ -185,7 +185,7 @@ export const g1c8 = {
               19
             ],
             "answer": 9,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 9."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 9."
           }
         },
         {
@@ -199,7 +199,7 @@ export const g1c8 = {
               11
             ],
             "answer": 9,
-            "mascotHint": "hàng đơn vị 3 + 6 = 9, viết 9. Kết quả 9."
+            "mascotHint": "Ta tính: 3 + 6 = 9."
           }
         },
         {
@@ -293,7 +293,7 @@ export const g1c8 = {
               7
             ],
             "answer": 5,
-            "mascotHint": "hàng đơn vị 3 + 2 = 5, viết 5. Kết quả 5."
+            "mascotHint": "Ta tính: 3 + 2 = 5."
           }
         },
         {
@@ -302,7 +302,7 @@ export const g1c8 = {
             question: "32 + 14 bằng bao nhiêu?",
             options: [36, 44, 46, 56],
             answer: 46,
-            mascotHint: "2 + 4 = 6; 3 + 1 = 4. Kết quả 46.",
+            mascotHint: "2 + 4 = 6; 3 + 1 = 4. Kết quả là 46.",
           },
         },
         {
@@ -311,7 +311,7 @@ export const g1c8 = {
             question: "41 + 26 bằng bao nhiêu?",
             options: [57, 65, 67, 77],
             answer: 67,
-            mascotHint: "1 + 6 = 7; 4 + 2 = 6. Kết quả 67.",
+            mascotHint: "1 + 6 = 7; 4 + 2 = 6. Kết quả là 67.",
           },
         },
         {
@@ -406,7 +406,7 @@ export const g1c8 = {
               24
             ],
             "answer": 14,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 14."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 14."
           }
         },
         {
@@ -420,7 +420,7 @@ export const g1c8 = {
               11
             ],
             "answer": 9,
-            "mascotHint": "hàng đơn vị 7 + 2 = 9, viết 9. Kết quả 9."
+            "mascotHint": "Ta tính: 7 + 2 = 9."
           }
         },
         {
@@ -522,7 +522,7 @@ export const g1c8 = {
               11
             ],
             "answer": 1,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 1."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 1."
           }
         },
         {
@@ -536,7 +536,7 @@ export const g1c8 = {
               6
             ],
             "answer": 4,
-            "mascotHint": "hàng đơn vị 6 − 2 = 4, viết 4. Kết quả 4."
+            "mascotHint": "Ta tính: 6 − 2 = 4."
           }
         },
         {
@@ -640,7 +640,7 @@ export const g1c8 = {
               15
             ],
             "answer": 5,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 5."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 5."
           }
         },
         {
@@ -653,7 +653,7 @@ export const g1c8 = {
               3
             ],
             "answer": 1,
-            "mascotHint": "hàng đơn vị 4 − 3 = 1, viết 1. Kết quả 1."
+            "mascotHint": "Ta tính: 4 − 3 = 1."
           }
         },
         {
@@ -736,7 +736,7 @@ export const g1c8 = {
               11
             ],
             "answer": 1,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 1."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 1."
           }
         },
         {
@@ -750,7 +750,7 @@ export const g1c8 = {
               8
             ],
             "answer": 6,
-            "mascotHint": "hàng đơn vị 8 − 2 = 6, viết 6. Kết quả 6."
+            "mascotHint": "Ta tính: 8 − 2 = 6."
           }
         },
         {
@@ -759,7 +759,7 @@ export const g1c8 = {
             question: "57 − 23 bằng bao nhiêu?",
             options: [24, 34, 44, 30],
             answer: 34,
-            mascotHint: "7 − 3 = 4; 5 − 2 = 3. Kết quả 34.",
+            mascotHint: "7 − 3 = 4; 5 − 2 = 3. Kết quả là 34.",
           },
         },
         {
@@ -768,7 +768,7 @@ export const g1c8 = {
             question: "86 − 52 bằng bao nhiêu?",
             options: [24, 34, 44, 38],
             answer: 34,
-            mascotHint: "6 − 2 = 4; 8 − 5 = 3. Kết quả 34.",
+            mascotHint: "6 − 2 = 4; 8 − 5 = 3. Kết quả là 34.",
           },
         },
         {
@@ -864,7 +864,7 @@ export const g1c8 = {
               13
             ],
             "answer": 3,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 3."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 3."
           }
         },
         {
@@ -878,7 +878,7 @@ export const g1c8 = {
               4
             ],
             "answer": 2,
-            "mascotHint": "hàng đơn vị 6 − 4 = 2, viết 2. Kết quả 2."
+            "mascotHint": "Ta tính: 6 − 4 = 2."
           }
         },
         {
@@ -968,7 +968,7 @@ export const g1c8 = {
               99
             ],
             "answer": 97,
-            "mascotHint": "hàng đơn vị 5 + 2 = 7, viết 7. Kết quả 97."
+            "mascotHint": "Tính hàng đơn vị: 5 + 2 = 7, viết 7. Kết quả là 97."
           }
         },
         {
@@ -1096,7 +1096,7 @@ export const g1c8 = {
               21
             ],
             "answer": 11,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 11."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 11."
           }
         },
         {
@@ -1110,7 +1110,7 @@ export const g1c8 = {
               6
             ],
             "answer": 4,
-            "mascotHint": "hàng đơn vị 3 + 1 = 4, viết 4. Kết quả 4."
+            "mascotHint": "Ta tính: 3 + 1 = 4."
           }
         },
         {
@@ -1226,7 +1226,7 @@ export const g1c8 = {
               11
             ],
             "answer": 1,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 1."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 1."
           }
         },
         {
@@ -1240,7 +1240,7 @@ export const g1c8 = {
               4
             ],
             "answer": 2,
-            "mascotHint": "hàng đơn vị 6 − 4 = 2, viết 2. Kết quả 2."
+            "mascotHint": "Ta tính: 6 − 4 = 2."
           }
         },
         {
@@ -1346,7 +1346,7 @@ export const g1c8 = {
               46
             ],
             "answer": 44,
-            "mascotHint": "hàng đơn vị 1 + 3 = 4, viết 4. Kết quả 44."
+            "mascotHint": "Tính hàng đơn vị: 1 + 3 = 4, viết 4. Kết quả là 44."
           }
         },
         {
@@ -1355,7 +1355,7 @@ export const g1c8 = {
             question: "35 + 22 bằng bao nhiêu?",
             options: [47, 55, 57, 513],
             answer: 57,
-            mascotHint: "5 + 2 = 7; 3 + 2 = 5. Kết quả 57.",
+            mascotHint: "5 + 2 = 7; 3 + 2 = 5. Kết quả là 57.",
           },
         },
         {
@@ -1364,7 +1364,7 @@ export const g1c8 = {
             question: "78 − 45 bằng bao nhiêu?",
             options: [23, 33, 43, 123],
             answer: 33,
-            mascotHint: "8 − 5 = 3; 7 − 4 = 3. Kết quả 33.",
+            mascotHint: "8 − 5 = 3; 7 − 4 = 3. Kết quả là 33.",
           },
         },
         {

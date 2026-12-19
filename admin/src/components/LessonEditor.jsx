@@ -200,8 +200,13 @@ export default function LessonEditor({ chiTiet, onDong, onDaGhi }) {
   const [nhap, setNhap] = useState({});
   const [loiNhap, setLoiNhap] = useState({});
   const [banNhapCu, setBanNhapCu] = useState(null);
+  const [trangThaiHienTai, setTrangThaiHienTai] = useState(chiTiet.status);
   const [dangTaiNhap, setDangTaiNhap] = useState(true);
   const [dangLuu, setDangLuu] = useState(false);
+
+  useEffect(() => {
+    setTrangThaiHienTai(chiTiet.status);
+  }, [chiTiet.id, chiTiet.status]);
   const [thongBao, setThongBao] = useState(null);
   const [phienBan, setPhienBan] = useState([]);
   const [dangMoSlide, setDangMoSlide] = useState(() => new Set([0]));
@@ -348,6 +353,13 @@ export default function LessonEditor({ chiTiet, onDong, onDaGhi }) {
   };
 
   const publish = async () => {
+    if (daDoi) {
+      setThongBao({
+        loai: "loi",
+        text: "Bạn có thay đổi chưa lưu — hãy bấm Lưu nháp trước rồi mới Publish.",
+      });
+      return;
+    }
     setDangLuu(true);
     setThongBao(null);
     const { data, error: loi } = await supabase.rpc("publish_lesson", {
@@ -391,6 +403,7 @@ export default function LessonEditor({ chiTiet, onDong, onDaGhi }) {
           ? "Đã RÚT BÀI khỏi sóng. Bé sẽ không thấy bài này nữa. Nội dung vẫn còn nguyên trong DB."
           : "Đã đăng lại bài.",
     });
+    setTrangThaiHienTai(trangThai);
     onDaGhi?.();
   };
 
@@ -406,6 +419,19 @@ export default function LessonEditor({ chiTiet, onDong, onDaGhi }) {
       setThongBao({ loai: "loi", text: `Chưa hoàn tác được: ${loi.message}` });
       return;
     }
+    try {
+      const { data: fresh } = await supabase
+        .from("content_lessons")
+        .select("*")
+        .eq("id", bai.id)
+        .single();
+      if (fresh) {
+        setBai(baiTuDuLieu(fresh));
+        setBanNhapCu(null);
+        setNhap({});
+        setLoiNhap({});
+      }
+    } catch {}
     await taiPhienBan();
     setThongBao({
       loai: "ok",
@@ -469,18 +495,20 @@ export default function LessonEditor({ chiTiet, onDong, onDaGhi }) {
         <button
           type="button"
           onClick={publish}
-          disabled={dangLuu || coLoi || !banNhapCu}
+          disabled={dangLuu || coLoi || !banNhapCu || daDoi}
           className={`${nut} border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700`}
           title={
-            !banNhapCu
-              ? "Chưa có bản nháp nào — Lưu nháp trước rồi mới publish"
-              : "Đưa nội dung này lên cho app của bé"
+            daDoi
+              ? "Có chỉnh sửa chưa lưu — hãy bấm Lưu nháp trước"
+              : !banNhapCu
+                ? "Chưa có bản nháp nào — Lưu nháp trước rồi mới publish"
+                : "Đưa nội dung này lên cho app của bé"
           }
         >
           Publish
         </button>
 
-        {chiTiet.status === "published" ? (
+        {trangThaiHienTai === "published" ? (
           <button
             type="button"
             onClick={() => doiTrangThai("draft")}
@@ -855,7 +883,7 @@ export default function LessonEditor({ chiTiet, onDong, onDaGhi }) {
                   <button
                     type="button"
                     onClick={() => quayVe(v.version)}
-                    disabled={dangLuu || coLoi}
+                    disabled={dangLuu}
                     className={`${nut} border-slate-300 bg-white py-1 text-xs text-slate-600 hover:bg-slate-50`}
                   >
                     Quay về bản này

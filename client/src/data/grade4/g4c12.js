@@ -69,7 +69,7 @@ export const g4c12 = {
             question: "3 × 3 bằng bao nhiêu?",
             options: [8, 9, 10, 11],
             answer: 9,
-            mascotHint: "hàng đơn vị 3 × 3 = 9, viết 9. Kết quả 9."
+            mascotHint: "Tính hàng đơn vị: 3 × 3 = 9, viết 9. Kết quả là 9."
           }
         },
         {
@@ -231,7 +231,7 @@ export const g4c12 = {
             question: "2 × 6 bằng bao nhiêu?",
             options: [11, 12, 13, 22],
             answer: 12,
-            mascotHint: "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 12."
+            mascotHint: "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 12."
           }
         },
         {

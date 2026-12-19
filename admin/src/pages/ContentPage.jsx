@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
 import LessonEditor from "../components/LessonEditor";
+import { SLIDE_TYPE_LABELS } from "../lib/referenceData";
 
 /**
  * Cây giáo trình Lớp → Chương → Bài — Giai đoạn 3, lát 3b. **CHỈ ĐỌC.**
@@ -37,6 +38,11 @@ const KHOA_XEM_TRUOC = {
   dialogue: ["question"],
   concept: ["title", "explanation"],
   summary: ["points", "title"],
+  multiQuiz: ["question"],
+  buildExpression: ["question"],
+  matchPairs: ["question"],
+  typeAnswer: ["question"],
+  numberLineAnswer: ["question"],
 };
 
 const trichDoan = (slide) => {
@@ -65,14 +71,7 @@ const TONE_TRANG_THAI = {
   draft: "border-amber-200 bg-amber-50 text-amber-700",
 };
 
-const LOAI_SLIDE = {
-  quiz: "Câu hỏi",
-  story: "Kể chuyện",
-  summary: "Ghi nhớ",
-  concept: "Khái niệm",
-  visual: "Hình ảnh",
-  dialogue: "Hội thoại",
-};
+const LOAI_SLIDE = SLIDE_TYPE_LABELS;
 
 // `m-auto` để thông báo nằm GIỮA khung chi tiết. Khung đó cao bằng cây giáo trình
 // (xem giải thích ở phần render), nên nếu không căn giữa thì chữ dồn lên trên và

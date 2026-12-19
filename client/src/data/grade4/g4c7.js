@@ -91,7 +91,7 @@ export const g4c7 = {
             question: "2224 − 392 bằng bao nhiêu?",
             options: [1831, 1832, 1833, 2932],
             answer: 1832,
-            mascotHint: "hàng đơn vị 4 − 2 = 2, viết 2. Kết quả 1832."
+            mascotHint: "Tính hàng đơn vị: 4 − 2 = 2, viết 2. Kết quả là 1832."
           }
         },
         {

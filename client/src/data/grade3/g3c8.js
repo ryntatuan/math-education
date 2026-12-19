@@ -538,7 +538,7 @@ export const g3c8 = {
             question: "6 − 1 bằng bao nhiêu?",
             options: [4, 5, 6, 7],
             answer: 5,
-            mascotHint: "hàng đơn vị 6 − 1 = 5, viết 5. Kết quả 5."
+            mascotHint: "Ta tính: 6 − 1 = 5."
           }
         },
         {

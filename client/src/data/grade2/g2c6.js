@@ -613,15 +613,6 @@ export const g2c6 = {
         {
           type: "quiz",
           content: {
-            question: "7 − 6 bằng bao nhiêu?",
-            options: [1, 2, 3],
-            answer: 1,
-            mascotHint: "hàng đơn vị 7 − 6 = 1, viết 1. Kết quả 1."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
             question:
               "Bé bắt đầu học lúc 19 giờ và học xong lúc 20 giờ. Bé học trong bao lâu?",
             options: ["1 giờ", "2 giờ", "30 phút", "19 giờ"],

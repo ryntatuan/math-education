@@ -268,7 +268,7 @@ export const g4c10 = {
             question: "1 × 2 bằng bao nhiêu?",
             options: [1, 2, 3, 4],
             answer: 2,
-            mascotHint: "hàng đơn vị 1 × 2 = 2, viết 2. Kết quả 2."
+            mascotHint: "Tính hàng đơn vị: 1 × 2 = 2, viết 2. Kết quả là 2."
           }
         },
         {

@@ -31,6 +31,39 @@ const QUEST_REWARD_KEYS = {
  * Giống sổ cái Xu/XP: đồng bộ lỗi KHÔNG được làm hỏng trải nghiệm học.
  * Guest không có `child_id` -> bỏ qua.
  */
+const inFlightMistakeIds = new Set();
+const pendingResyncMistakeIds = new Set();
+
+function stableKey(value) {
+  if (value === undefined || value === null) return "null";
+  if (typeof value !== "object") return JSON.stringify(value);
+  try {
+    return JSON.stringify(value, (_, v) => {
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        return Object.keys(v)
+          .sort()
+          .reduce((acc, k) => {
+            acc[k] = v[k];
+            return acc;
+          }, {});
+      }
+      return v;
+    });
+  } catch {
+    return String(value);
+  }
+}
+
+function packVisualDisplay(m) {
+  if (m.type === "dotCards" && m.dots) {
+    return JSON.stringify({ __kind: "dotCards", dots: m.dots });
+  }
+  if (m.visualDisplay === undefined || m.visualDisplay === null) return null;
+  return typeof m.visualDisplay === "string"
+    ? m.visualDisplay
+    : JSON.stringify(m.visualDisplay);
+}
+
 function syncMistakeToCloud(mistakeId) {
   try {
     if (!isSupabaseConfigured() || !supabase) return;
@@ -42,6 +75,14 @@ function syncMistakeToCloud(mistakeId) {
       .mistakesQueue.find((x) => x.id === mistakeId);
     if (!m) return;
 
+    // Chặn insert trùng khi bé bấm nhanh trước khi lần insert đầu trả về dbId;
+    // đánh dấu resync để đẩy ngay failed_count mới nhất khi insert đầu hoàn tất.
+    if (!m.dbId && inFlightMistakeIds.has(mistakeId)) {
+      pendingResyncMistakeIds.add(mistakeId);
+      return;
+    }
+    if (!m.dbId) inFlightMistakeIds.add(mistakeId);
+
     const row = {
       child_id: childId,
       question: m.question,
@@ -50,7 +91,7 @@ function syncMistakeToCloud(mistakeId) {
       answer: m.answer == null ? "" : String(m.answer),
       hint: m.hint ?? null,
       explanation: m.explanation ?? null,
-      visual_display: m.visualDisplay ?? null,
+      visual_display: packVisualDisplay(m),
       grade: m.grade ?? 1,
       stage: m.stage ?? 1,
       failed_count: m.failedCount ?? 1,
@@ -64,21 +105,34 @@ function syncMistakeToCloud(mistakeId) {
 
     query.then(
       ({ data, error }) => {
+        inFlightMistakeIds.delete(mistakeId);
         if (error) {
+          pendingResyncMistakeIds.delete(mistakeId);
           console.warn("Không đồng bộ được câu sai:", error.message);
           return;
         }
         const dbId = data?.id;
-        if (!dbId) return;
-        useProgressStore.setState((s) => ({
-          mistakesQueue: s.mistakesQueue.map((x) =>
-            x.id === mistakeId ? { ...x, dbId } : x,
-          ),
-        }));
+        if (dbId) {
+          useProgressStore.setState((s) => ({
+            mistakesQueue: s.mistakesQueue.map((x) =>
+              x.id === mistakeId ? { ...x, dbId } : x,
+            ),
+          }));
+        }
+        if (pendingResyncMistakeIds.has(mistakeId)) {
+          pendingResyncMistakeIds.delete(mistakeId);
+          syncMistakeToCloud(mistakeId);
+        }
       },
-      (err) => console.warn("Lỗi đồng bộ câu sai:", err?.message),
+      (err) => {
+        inFlightMistakeIds.delete(mistakeId);
+        pendingResyncMistakeIds.delete(mistakeId);
+        console.warn("Lỗi đồng bộ câu sai:", err?.message);
+      },
     );
   } catch (e) {
+    inFlightMistakeIds.delete(mistakeId);
+    pendingResyncMistakeIds.delete(mistakeId);
     console.warn("Lỗi đồng bộ câu sai:", e?.message);
   }
 }
@@ -293,7 +347,11 @@ const useProgressStore = create(
       },
 
       claimDailyQuestsReward: () => {
-        if (get().dailyQuestsClaimed) return;
+        get().initOrResetDailyQuests();
+        const state = get();
+        if (state.dailyQuestsClaimed) return;
+        const quests = state.dailyQuests || [];
+        if (quests.length === 0 || !quests.every((q) => q.done)) return;
         set({ dailyQuestsClaimed: true });
         useUserStore.getState().grantReward("quest.daily_claim");
       },
@@ -303,9 +361,26 @@ const useProgressStore = create(
         const state = get();
         const queue = state.mistakesQueue || [];
 
-        const existingIdx = queue.findIndex(
-          (m) => m.question === questionObj.question && !m.mastered,
-        );
+        const newVisualKey = stableKey(questionObj.visualDisplay);
+        const newDotsKey = stableKey(questionObj.dots);
+        const isFixedLessonRef =
+          typeof questionObj.ref === "string" &&
+          questionObj.ref.startsWith("lesson:");
+        const existingIdx = queue.findIndex((m) => {
+          if (m.mastered) return false;
+          // Chỉ dedup theo `ref` đơn lẻ cho slide bài học cố định (`lesson:<id>:<idx>`).
+          // Câu sinh tự động dùng chung `tmpl:<topic>` nên phải so khớp cả đề/đáp án/hình/dots.
+          if (isFixedLessonRef && m.ref === questionObj.ref) {
+            return true;
+          }
+          return (
+            (m.ref || null) === (questionObj.ref || null) &&
+            m.question === questionObj.question &&
+            String(m.answer) === String(questionObj.answer) &&
+            stableKey(m.visualDisplay) === newVisualKey &&
+            stableKey(m.dots) === newDotsKey
+          );
+        });
 
         let targetId;
 
@@ -319,6 +394,8 @@ const useProgressStore = create(
             lastFailedAt: new Date().toISOString(),
             // Câu cũ (ghi trước GĐ 2b) chưa có `ref` — điền bù nếu có
             ref: updated[existingIdx].ref || questionObj.ref || null,
+            dots: updated[existingIdx].dots || questionObj.dots || null,
+            type: updated[existingIdx].type || questionObj.type || null,
           };
           targetId = updated[existingIdx].id;
           set({ mistakesQueue: updated });
@@ -337,6 +414,8 @@ const useProgressStore = create(
               questionObj.explanation ||
               `Đáp án đúng là: ${questionObj.answer}`,
             visualDisplay: questionObj.visualDisplay || null,
+            dots: questionObj.dots || null,
+            type: questionObj.type || null,
             grade: questionObj.grade || 1,
             topic: questionObj.topic || null,
             // Giữ `ref` để lúc ÔN LẠI vẫn biết đang ôn câu/khuôn nào —
@@ -469,6 +548,8 @@ const useProgressStore = create(
           longestStreak: 0,
           dailyChallengeCompleted: false,
           dailyChallengeDate: null,
+          dailyChallengeChestOpened: false,
+          dailyChallengeChestReward: 0,
           dailyQuestsDate: null,
           dailyQuests: DEFAULT_DAILY_QUESTS.map((q) => ({
             ...q,
@@ -483,12 +564,46 @@ const useProgressStore = create(
 
       completeDailyChallenge: () => {
         const today = localDateKey();
+        set((state) => {
+          const prevMeta = state.exerciseResults?.__daily_challenge;
+          const alreadyOpenedToday =
+            prevMeta?.date === today && !!prevMeta?.chestOpened;
+          const prevReward =
+            prevMeta?.date === today ? Number(prevMeta?.chestReward) || 0 : 0;
+          return {
+            dailyChallengeCompleted: true,
+            dailyChallengeDate: today,
+            dailyChallengeChestOpened: alreadyOpenedToday,
+            dailyChallengeChestReward: prevReward,
+            exerciseResults: {
+              ...(state.exerciseResults || {}),
+              __daily_challenge: {
+                date: today,
+                completed: true,
+                chestOpened: alreadyOpenedToday,
+                chestReward: prevReward,
+              },
+            },
+          };
+        });
+      },
+
+      markDailyChallengeChestOpened: (coins) => {
+        const today = localDateKey();
+        const rewardCoins = Number(coins) || 0;
         set((state) => ({
           dailyChallengeCompleted: true,
           dailyChallengeDate: today,
+          dailyChallengeChestOpened: true,
+          dailyChallengeChestReward: rewardCoins,
           exerciseResults: {
             ...(state.exerciseResults || {}),
-            __daily_challenge: { date: today, completed: true },
+            __daily_challenge: {
+              date: today,
+              completed: true,
+              chestOpened: true,
+              chestReward: rewardCoins,
+            },
           },
         }));
       },
@@ -502,6 +617,36 @@ const useProgressStore = create(
           return true;
         }
         return dailyChallengeDate === today && !!dailyChallengeCompleted;
+      },
+
+      isDailyChallengeChestOpened: () => {
+        const today = localDateKey();
+        const {
+          dailyChallengeDate,
+          dailyChallengeChestOpened,
+          exerciseResults,
+        } = get();
+        const meta = exerciseResults?.__daily_challenge;
+        if (meta && meta.date === today) {
+          return !!meta.chestOpened;
+        }
+        return dailyChallengeDate === today && !!dailyChallengeChestOpened;
+      },
+
+      getDailyChallengeChestReward: () => {
+        const today = localDateKey();
+        const {
+          dailyChallengeDate,
+          dailyChallengeChestReward,
+          exerciseResults,
+        } = get();
+        const meta = exerciseResults?.__daily_challenge;
+        if (meta && meta.date === today) {
+          return Number(meta.chestReward) || 0;
+        }
+        return dailyChallengeDate === today
+          ? Number(dailyChallengeChestReward) || 0
+          : 0;
       },
     }),
     {

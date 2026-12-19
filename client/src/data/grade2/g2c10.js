@@ -503,16 +503,6 @@ export const g2c10 = {
           }
         },
         {
-          "type": "visual",
-          "content": {
-            "baseTen": {
-              "tens": 0,
-              "ones": 5
-            },
-            "text": "5 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 5 ô rời\nVậy 5 = 0 chục và 5 đơn vị"
-          }
-        },
-        {
           "type": "concept",
           "content": {
             "badge": "Mẹo Nhớ",
@@ -1003,16 +993,6 @@ export const g2c10 = {
               ],
               "label": "So sánh số có ba chữ số: so từ hàng trăm trở xuống"
             }
-          }
-        },
-        {
-          "type": "visual",
-          "content": {
-            "baseTen": {
-              "tens": 0,
-              "ones": 9
-            },
-            "text": "9 gồm mấy chục và mấy đơn vị?\nBé đếm khối: 0 thanh chục và 9 ô rời\nVậy 9 = 0 chục và 9 đơn vị"
           }
         },
         {

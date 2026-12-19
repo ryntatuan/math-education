@@ -335,7 +335,7 @@
 
 @media (max-width: 380px) {
   .header {
-    height: 56px;
+    height: calc(56px + var(--sat));
   }
 
   .header-inner {

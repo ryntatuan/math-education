@@ -50,6 +50,12 @@
 }
 
 .shop-notification {
+  position: fixed;
+  top: calc(84px + var(--sat, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1050;
+  max-width: calc(100% - 32px);
   background: #343a40;
   color: white;
   padding: var(--space-3) var(--space-6);
@@ -57,7 +63,6 @@
   text-align: center;
   font-weight: 700;
   font-size: var(--text-sm);
-  align-self: center;
   box-shadow: var(--shadow-lg);
 }
 

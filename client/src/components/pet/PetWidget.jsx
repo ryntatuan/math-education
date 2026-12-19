@@ -111,9 +111,18 @@ export default function PetWidget({ compact = false }) {
   const nextGiftLevel = (Math.floor(level / 5) + 1) * 5;
   const levelsToGift = nextGiftLevel - level;
 
+  const toastTimerRef = useRef(null);
+  useEffect(() => () => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+  }, []);
+
   const showMessage = (text, type = "success") => {
     setLocalMsg({ text, type });
-    setTimeout(() => setLocalMsg({ text: "", type: "" }), 3500);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      toastTimerRef.current = null;
+      setLocalMsg({ text: "", type: "" });
+    }, 3500);
   };
 
   const cardRef = useRef(null);
@@ -154,9 +163,10 @@ export default function PetWidget({ compact = false }) {
     } else {
       soundManager.playCoin();
       fireFromPet({ particleCount: 35, spread: 50 });
+      const newLevel = usePetStore.getState().level;
       showMessage(
         res.levelUp
-          ? `Lên cấp ${level + 1}! +${res.expGained} XP`
+          ? `Lên cấp ${newLevel}! +${res.expGained} XP`
           : `Ngon quá! +${res.expGained} XP cho thú cưng`,
       );
     }
@@ -170,9 +180,10 @@ export default function PetWidget({ compact = false }) {
     } else {
       soundManager.playFanfare();
       fireFromPet({ particleCount: 50, spread: 60 });
+      const newLevel = usePetStore.getState().level;
       showMessage(
         res.levelUp
-          ? `Lên cấp ${level + 1}! +${res.expGained} XP`
+          ? `Lên cấp ${newLevel}! +${res.expGained} XP`
           : `Chơi vui quá! +${res.expGained} XP cho thú cưng`,
       );
     }
@@ -317,9 +328,10 @@ export default function PetWidget({ compact = false }) {
         {/* Adopt Modal */}
         <AnimatePresence>
           {showAdoptModal && (
-            <PetModalOverlay>
+            <PetModalOverlay onClick={() => setShowAdoptModal(false)}>
               <motion.div
                 className="pet-adopt-modal"
+                onClick={(e) => e.stopPropagation()}
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
@@ -434,7 +446,7 @@ export default function PetWidget({ compact = false }) {
                 <p className="guest-pet-desc">
                   Để nuôi và chăm sóc thú cưng lớn khôn, bé cần tích lũy{" "}
                   <strong>Xu Vàng</strong> qua mỗi bài học để mua thức ăn (Táo
-                  🍎, Bánh mì 🥖, Thịt nướng 🍖...).
+                  Trí Tuệ 🍎, Bánh Tri Thức 🥐) và đồ chơi cho bé thú.
                 </p>
 
                 <div className="guest-pet-perks-box">

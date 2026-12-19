@@ -3,6 +3,7 @@
 // (di chuyển mã nguyên khối — không sửa nội dung)
 
 import {
+  useId,
   useState,
 } from "react";
 import {
@@ -58,7 +59,9 @@ export function ClockGraphic({
   const hourAngle = ((hour % 12) + minute / 60) * 30;
   const minuteAngle = minute * 6;
   const isSquare = shape === "square";
-  const gradId = `clockFaceGrad-${hour}-${minute}-${shape}-${frameColor.replace("#", "")}${roman ? "-roman" : ""}`;
+  const uid = useId().replace(/:/g, "");
+  const gradId = `clockFaceGrad-${uid}`;
+  const shadowId = `clockShadow-${uid}`;
 
   return (
     <div className={`clock-graphic-container size-${size}`}>
@@ -76,7 +79,7 @@ export function ClockGraphic({
               <stop offset="100%" stopColor="#f1f5f9" />
             </radialGradient>
             <filter
-              id="clockShadow"
+              id={shadowId}
               x="-10%"
               y="-10%"
               width="130%"
@@ -102,7 +105,7 @@ export function ClockGraphic({
               fill="#ffffff"
               stroke={frameColor}
               strokeWidth="6"
-              filter="url(#clockShadow)"
+              filter={`url(#${shadowId})`}
             />
           ) : (
             <circle
@@ -112,7 +115,7 @@ export function ClockGraphic({
               fill="#ffffff"
               stroke={frameColor}
               strokeWidth="6"
-              filter="url(#clockShadow)"
+              filter={`url(#${shadowId})`}
             />
           )}
 

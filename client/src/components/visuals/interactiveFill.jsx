@@ -23,12 +23,22 @@ export const InteractiveContext = createContext(false);
 export const useInteractive = () => useContext(InteractiveContext);
 
 export function useFillSlots(answers = []) {
+  const answersKey = JSON.stringify(answers);
+  const [prevAnswersKey, setPrevAnswersKey] = useState(answersKey);
   const [picked, setPicked] = useState(() => answers.map(() => null));
   const [tries, setTries] = useState(() => answers.map(() => 0));
   /** Ô ĐẦU TIÊN bé phải làm — bỏ qua các ô đã in sẵn (hàng “mẫu”). */
   const [active, setActive] = useState(() =>
     answers.findIndex((a) => a !== null),
   );
+
+  // Reset khi mảng đáp án đổi mà component không remount (tránh setState trong useEffect)
+  if (prevAnswersKey !== answersKey) {
+    setPrevAnswersKey(answersKey);
+    setPicked(answers.map(() => null));
+    setTries(answers.map(() => 0));
+    setActive(answers.findIndex((a) => a !== null));
+  }
 
   /**
    * `answers[i] === null` = ô đã IN SẴN (hàng mẫu) ⇒ KHÔNG tính vào tiến độ, KHÔNG cho bấm,
@@ -40,15 +50,30 @@ export function useFillSlots(answers = []) {
   );
   const done = soO > 0 && solved.filter(Boolean).length === soO;
 
+  /** Không cho trỏ vào ô đã giải xong (hoặc ô mẫu). */
+  const setActiveSafe = (idx) => {
+    if (idx < 0 || idx >= answers.length || answers[idx] === null || solved[idx]) {
+      const nextOpen = answers.findIndex((a, j) => a !== null && !solved[j]);
+      if (nextOpen >= 0) setActive(nextOpen);
+      return;
+    }
+    setActive(idx);
+  };
+
   /** Bé chọn một giá trị cho Ô ĐANG CHỌN. Sai thì ghi nhận và giữ nguyên ô để thử lại. */
   const pick = (value) => {
-    const i = active;
+    const i =
+      active >= 0 && active < answers.length && answers[active] !== null && !solved[active]
+        ? active
+        : answers.findIndex((a, j) => a !== null && !solved[j]);
     if (i < 0 || i >= answers.length || answers[i] === null || solved[i])
       return;
     const next = picked.map((p, j) => (j === i ? value : p));
     setPicked(next);
     if (value !== answers[i]) {
+      soundManager.playWrong();
       setTries(tries.map((t, j) => (j === i ? t + 1 : t)));
+      setActive(i);
       return;
     }
     setActive(
@@ -62,7 +87,17 @@ export function useFillSlots(answers = []) {
     setActive(answers.findIndex((a) => a !== null));
   };
 
-  return { picked, tries, active, solved, done, soO, pick, reset, setActive };
+  return {
+    picked,
+    tries,
+    active,
+    solved,
+    done,
+    soO,
+    pick,
+    reset,
+    setActive: setActiveSafe,
+  };
 }
 
 /** Màu + nét của một ô theo trạng thái — dùng cho cả `<Tile>` lẫn chữ bên trong. */

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Flag, X, CheckCircle2 } from "lucide-react";
 import useAuthStore from "../../store/useAuthStore";
 import { supabase, isSupabaseConfigured } from "../../services/supabaseClient";
@@ -34,11 +35,21 @@ export default function ReportQuestionButton({
   const [message, setMessage] = useState("");
   const [state, setState] = useState("idle"); // idle | sending | done | error
   const [error, setError] = useState(null);
+  const closeTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   const close = () => {
+    if (state === "sending") return;
     setOpen(false);
     // Đóng xong mới reset, để không thấy nội dung nhấp nháy lúc đang đóng
-    setTimeout(() => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
       setState("idle");
       setError(null);
       setMessage("");
@@ -83,15 +94,22 @@ export default function ReportQuestionButton({
       <button
         type="button"
         className="report-question-trigger"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          if (closeTimerRef.current) {
+            clearTimeout(closeTimerRef.current);
+            closeTimerRef.current = null;
+          }
+          setOpen(true);
+        }}
         title="Báo lỗi câu hỏi"
         aria-label="Báo lỗi câu hỏi"
       >
         <Flag size={18} fill="currentColor" strokeWidth={1.6} />
       </button>
 
-      {open && (
-        <div className="report-modal-overlay" onClick={close}>
+      {open &&
+        createPortal(
+          <div className="report-modal-overlay" onClick={close}>
           <div
             className="report-modal-card"
             onClick={(e) => e.stopPropagation()}
@@ -190,8 +208,9 @@ export default function ReportQuestionButton({
               </>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 }

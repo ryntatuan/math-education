@@ -15,6 +15,7 @@ import { GRADE_MATH_TIPS } from "../../data/mathTips";
 // 🔴 Lời động viên KHÔNG lọc theo lớp — dùng chung một danh sách cho mọi lớp.
 // Xem ghi chú đầu `data/mathQuotes.js` (khác với `mathTips.js` có theo lớp).
 import { MATH_QUOTES, getRandomQuoteIndex } from "../../data/mathQuotes";
+import { getReward } from "../../services/rewardService";
 import "./MascotBubble.css";
 
 // Math tips are now imported from data/mathTips.js
@@ -237,7 +238,7 @@ export default function MascotBubble({
                       soundManager.playClick();
                     }}
                   >
-                    🎲 Đố Vui{!isGuest ? " (+5 xu)" : ""}
+                    🎲 Đố Vui{!isGuest ? ` (+${getReward("mascot.mini_quiz").coins} xu)` : ""}
                   </button>
                   <button
                     className={`nav-item ${activeTab === "tips" ? "active" : ""}`}
@@ -304,7 +305,7 @@ export default function MascotBubble({
                             ) : (
                               <>
                                 🎉 Tuyệt vời! Bé nhận ngay{" "}
-                                <strong>+5 xu</strong> <CoinIcon size={16} />!
+                                <strong>+{getReward("mascot.mini_quiz").coins} xu</strong> <CoinIcon size={16} />!
                               </>
                             )}
                           </span>

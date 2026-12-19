@@ -115,7 +115,7 @@ export const g3c7 = {
               76
             ],
             "answer": 75,
-            "mascotHint": "hàng đơn vị 5 × 5 = 25, viết 5 nhớ 2. Kết quả 75."
+            "mascotHint": "Tính hàng đơn vị: 5 × 5 = 25, viết 5 nhớ 2. Kết quả là 75."
           }
         },
         {
@@ -129,7 +129,7 @@ export const g3c7 = {
               250
             ],
             "answer": 496,
-            "mascotHint": "8 × 2 = 16 viết 6 nhớ 1; 4 × 2 + 1 = 9; 2 × 2 = 4. Kết quả 496."
+            "mascotHint": "8 × 2 = 16 viết 6 nhớ 1; 4 × 2 + 1 = 9; 2 × 2 = 4. Kết quả là 496."
           }
         },
         {
@@ -143,7 +143,7 @@ export const g3c7 = {
               262
             ],
             "answer": 216,
-            "mascotHint": "8:4=2; 6:4=1 dư 2; hạ 4 được 24; 24:4=6. Kết quả 216."
+            "mascotHint": "8:4=2; 6:4=1 dư 2; hạ 4 được 24; 24:4=6. Kết quả là 216."
           }
         },
         {
@@ -236,7 +236,7 @@ export const g3c7 = {
               35
             ],
             "answer": 25,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 25."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 25."
           }
         },
         {
@@ -250,7 +250,7 @@ export const g3c7 = {
               22
             ],
             "answer": 20,
-            "mascotHint": "hàng đơn vị 5 × 4 = 20, viết 0 nhớ 2. Kết quả 20."
+            "mascotHint": "Tính hàng đơn vị: 5 × 4 = 20, viết 0 nhớ 2. Kết quả là 20."
           }
         },
         {
@@ -357,7 +357,7 @@ export const g3c7 = {
               37
             ],
             "answer": 36,
-            "mascotHint": "hàng đơn vị 4 × 9 = 36, viết 6 nhớ 3. Kết quả 36."
+            "mascotHint": "Tính hàng đơn vị: 4 × 9 = 36, viết 6 nhớ 3. Kết quả là 36."
           }
         },
         {

@@ -408,7 +408,7 @@ export const g1c10 = {
             question: "55 + 4 bằng bao nhiêu?",
             options: [58, 59, 60, 61],
             answer: 59,
-            mascotHint: "hàng đơn vị 5 + 4 = 9, viết 9. Kết quả 59.",
+            mascotHint: "Tính hàng đơn vị: 5 + 4 = 9, viết 9. Kết quả là 59.",
           },
         },
         {
@@ -750,7 +750,7 @@ export const g1c10 = {
             question: "41 + 28 bằng bao nhiêu?",
             options: [68, 69, 70, 71],
             answer: 69,
-            mascotHint: "hàng đơn vị 1 + 8 = 9, viết 9. Kết quả 69.",
+            mascotHint: "Tính hàng đơn vị: 1 + 8 = 9, viết 9. Kết quả là 69.",
           },
         },
         {

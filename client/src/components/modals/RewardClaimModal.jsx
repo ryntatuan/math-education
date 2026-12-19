@@ -15,6 +15,7 @@ export default function RewardClaimModal({
   xp = 60,
   extraRewards = [],
   mascotMessage = "Bé học chăm chỉ quá! Rô-bốt và Cú Mèo tặng bé rương quà siêu to khổng lồ này nhé! 🦉✨",
+  buttonLabel = "Tuyệt vời! Nhận ngay",
 }) {
   if (typeof document === "undefined") return null;
 
@@ -145,7 +146,7 @@ export default function RewardClaimModal({
                 onClick={onClose}
               >
                 <Sparkles size={20} />
-                <span>Tuyệt vời! Nhận ngay</span>
+                <span>{buttonLabel}</span>
               </Button>
             </div>
           </motion.div>

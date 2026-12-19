@@ -565,15 +565,6 @@ export const g4c4 = {
         {
           type: "quiz",
           content: {
-            question: "3753 + 53 bằng bao nhiêu?",
-            options: [3706, 3805, 3806, 3807],
-            answer: 3806,
-            mascotHint: "hàng đơn vị 3 + 3 = 6, viết 6. Kết quả 3806."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
             question: "Trần Hưng Đạo sinh năm 1228. Năm đó thuộc thế kỉ nào?",
             options: ["Thế kỉ XI", "Thế kỉ XII", "Thế kỉ XIII", "Thế kỉ XIV"],
             answer: "Thế kỉ XIII",
@@ -717,15 +708,6 @@ export const g4c4 = {
             options: [10, 30, 40, 300],
             answer: 30,
             mascotHint: "Đổi số lớn ra số bé thì nhân: 3 × 10 = 30."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "1 × 2 bằng bao nhiêu?",
-            options: [1, 2, 3, 4],
-            answer: 2,
-            mascotHint: "hàng đơn vị 1 × 2 = 2, viết 2. Kết quả 2."
           }
         },
         {

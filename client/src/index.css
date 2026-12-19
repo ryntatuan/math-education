@@ -37,6 +37,7 @@
   --color-surface: #ffffff;
   --color-surface-hover: #f8f9fe;
   --color-text: #2d3436;
+  --color-text-primary: #2d3436;
   --color-text-secondary: #636e72;
   --color-text-light: #b2bec3;
   --color-border: #dfe6e9;
@@ -94,6 +95,7 @@
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-2xl: 32px;
+  --radius-3xl: 36px;
   --radius-full: 9999px;
 
   /* Shadows */
@@ -101,6 +103,7 @@
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
   --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16);
+  --shadow-2xl: 0 24px 60px rgba(0, 0, 0, 0.2);
   --shadow-glow: 0 0 20px rgba(78, 205, 196, 0.3);
   --shadow-glow-accent: 0 0 20px rgba(255, 107, 107, 0.3);
 

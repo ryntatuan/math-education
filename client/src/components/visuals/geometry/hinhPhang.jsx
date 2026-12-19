@@ -2,6 +2,7 @@
 // TÁCH RA TỪ: GeometryVisuals.jsx
 // (di chuyển mã nguyên khối — không sửa nội dung)
 
+import { useId } from "react";
 import {
   svgFit,
 } from ".././visualTheme";
@@ -129,6 +130,7 @@ export function PlaneShape({
     mx1 = Math.max(mx1, 160 + w / 2);
   }
   const dxGiua = 160 - (mx0 + mx1) / 2;
+  const shadowId = `shape-premium-shadow-${useId().replace(/:/g, "")}`;
 
   return (
     <div style={card}>
@@ -139,7 +141,7 @@ export function PlaneShape({
         aria-label={PLANE[k]}
       >
         <defs>
-          <filter id="shape-premium-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <filter id={shadowId} x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="8" stdDeviation="12" floodOpacity="0.15" floodColor={stroke} />
             <feDropShadow dx="0" dy="2" stdDeviation="4" floodOpacity="0.1" />
           </filter>
@@ -160,7 +162,7 @@ export function PlaneShape({
                 fill={fill}
                 stroke={stroke}
                 strokeWidth="4"
-                filter="url(#shape-premium-shadow)"
+                filter={`url(#${shadowId})`}
               />
               <circle cx="160" cy="115" r="3.5" fill={stroke} />
               {(radiusLabel || lb[0]) && (
@@ -194,7 +196,7 @@ export function PlaneShape({
               stroke={stroke}
               strokeWidth="4"
               strokeLinejoin="round"
-              filter="url(#shape-premium-shadow)"
+              filter={`url(#${shadowId})`}
             />
           )}
 

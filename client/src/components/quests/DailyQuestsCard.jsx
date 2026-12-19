@@ -49,19 +49,19 @@ export default function DailyQuestsCard() {
           <div className="guest-quest-row-dimmed">
             <span>📖 Hoàn thành 2 bài học</span>
             <span className="locked-pill">
-              <Lock size={11} /> +15 Xu
+              <Lock size={11} /> +{getReward("quest.daily_lesson").coins} Xu
             </span>
           </div>
           <div className="guest-quest-row-dimmed">
             <span>🏎️ Chơi 1 ván mini game</span>
             <span className="locked-pill">
-              <Lock size={11} /> +10 Xu
+              <Lock size={11} /> +{getReward("quest.daily_game").coins} Xu
             </span>
           </div>
           <div className="guest-quest-row-dimmed">
             <span>🐾 Cho thú cưng ăn hoặc chơi</span>
             <span className="locked-pill">
-              <Lock size={11} /> +10 Xu
+              <Lock size={11} /> +{getReward("quest.daily_pet").coins} Xu
             </span>
           </div>
         </div>
@@ -69,8 +69,8 @@ export default function DailyQuestsCard() {
         <div className="guest-quests-cta-box">
           <p>
             💡 Đăng nhập tài khoản để mở khóa{" "}
-            <strong>Nhiệm Vụ Hàng Ngày</strong> và mở Rương Quà Tặng (+50 Xu)
-            mỗi ngày!
+            <strong>Nhiệm Vụ Hàng Ngày</strong> và mở Rương Quà Tặng (+
+            {chestReward.coins} Xu) mỗi ngày!
           </p>
           <Button
             variant="primary"
@@ -182,8 +182,8 @@ export default function DailyQuestsCard() {
                 ? "Đã nhận thưởng hôm nay!"
                 : isGuest
                   ? "Hoàn thành xuất sắc nhiệm vụ hôm nay!"
-                  : "Tuyệt vời! Bấm nhận +50 Xu & 60 XP!"
-              : "Đủ 3 nhiệm vụ để nhận +50 Xu & 60 XP"}
+                  : `Tuyệt vời! Bấm nhận +${chestReward.coins} Xu & ${chestReward.xp} XP!`
+              : `Đủ 3 nhiệm vụ để nhận +${chestReward.coins} Xu & ${chestReward.xp} XP`}
           </span>
         </div>
 
@@ -215,6 +215,7 @@ export default function DailyQuestsCard() {
         xp={chestReward.xp}
         chestIcon="🎁"
         mascotMessage="Bé chăm chỉ quá! Rô-bốt và Cú Mèo tặng bé rương quà siêu to này để khích lệ bé học tập mỗi ngày nhé! 🦉✨"
+        buttonLabel={dailyQuestsClaimed ? "Đóng" : "Tuyệt vời! Nhận ngay"}
       />
     </div>
   );

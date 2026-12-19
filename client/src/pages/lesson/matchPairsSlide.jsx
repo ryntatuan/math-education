@@ -11,10 +11,11 @@
  *
  * Dữ liệu: `{ question, pairs: [[trái, phải], ...], mascotHint }`
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { RotateCcw, Volume2 } from "lucide-react";
 import speechHelper from "../../utils/speechHelper";
+import ReportQuestionButton from "../../components/report/ReportQuestionButton";
 import {
   chuanHoa,
   daNoiHet,
@@ -24,16 +25,62 @@ import {
   xaoOnDinh,
 } from "./answerLogic.js";
 
-export function MatchPairsSlide({ content, onDone }) {
+export function MatchPairsSlide({
+  content,
+  onDone,
+  lessonId,
+  slideIndex,
+  initialState = null,
+}) {
   const pairs = content.pairs || [];
   const [chonTrai, setChonTrai] = useState(null);
-  const [daNoi, setDaNoi] = useState([]);
+  const [daNoi, setDaNoi] = useState(() =>
+    Array.isArray(initialState?.daNoi) ? initialState.daNoi : [],
+  );
   const [capSai, setCapSai] = useState(null);
-  const [soLanSai, setSoLanSai] = useState(0);
-  const [xong, setXong] = useState(false);
+  const [soLanSai, setSoLanSai] = useState(
+    () => Number(initialState?.soLanSai) || 0,
+  );
+  const [xong, setXong] = useState(() => Boolean(initialState));
+  const [speaking, setSpeaking] = useState(false);
+  const wrongTimerRef = useRef(null);
+  const feedbackRef = useRef(null);
 
-  /** Cột phải: đảo thứ tự một lần cho cả bài (xem ghi chú đầu file). */
-  const [phai] = useState(() => xaoOnDinh(pairs.map((p) => p[1])));
+  useEffect(() => {
+    return () => {
+      speechHelper.stop();
+      if (wrongTimerRef.current) clearTimeout(wrongTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (xong) {
+      feedbackRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  }, [xong]);
+
+  const handleSpeak = () => {
+    if (speaking) {
+      speechHelper.stop();
+      setSpeaking(false);
+      return;
+    }
+    speechHelper.speak(
+      content.question,
+      () => setSpeaking(true),
+      () => setSpeaking(false),
+    );
+  };
+
+  /** Cột phải: đảo thứ tự một lần cho cả bài (cả trường hợp 2 cặp; giữ nguyên contract `xaoOnDinh` trong test). */
+  const [phai] = useState(() =>
+    pairs.length === 2
+      ? [pairs[1][1], pairs[0][1]]
+      : xaoOnDinh(pairs.map((p) => p[1])),
+  );
 
   /** Thẻ TRÁI đã nối xong — dùng để khoá/xám thẻ (xem `traiDaNoi`). */
   const daNoiTrai = traiDaNoi(daNoi);
@@ -60,19 +107,28 @@ export function MatchPairsSlide({ content, onDone }) {
       // `daNoiHet` đếm cặp KHÔNG TRÙNG (nối lại cặp cũ không tính thêm).
       if (daNoiHet(moi, pairs)) {
         setXong(true);
-        onDone?.({ isCorrect: true, soLanSai });
+        onDone?.({ isCorrect: true, daNoi: moi, soLanSai });
       }
     } else {
       setCapSai([chonTrai, phaiValue]);
       setSoLanSai((n) => n + 1);
-      setTimeout(() => setCapSai(null), 600);
+      if (wrongTimerRef.current) clearTimeout(wrongTimerRef.current);
+      wrongTimerRef.current = setTimeout(() => {
+        wrongTimerRef.current = null;
+        setCapSai(null);
+      }, 600);
     }
   };
 
   const lamLai = () => {
+    if (wrongTimerRef.current) {
+      clearTimeout(wrongTimerRef.current);
+      wrongTimerRef.current = null;
+    }
     setDaNoi([]);
     setChonTrai(null);
     setCapSai(null);
+    setSoLanSai(0);
     setXong(false);
   };
 
@@ -81,7 +137,7 @@ export function MatchPairsSlide({ content, onDone }) {
       <div className="quiz-header-banner">
         <span className="quiz-badge">🔗 Nối cặp cho đúng</span>
         <div className="quiz-header-actions">
-          {soLanSai > 0 && !xong && (
+          {soLanSai > 0 && (
             <button
               type="button"
               className="quiz-speak-btn"
@@ -93,12 +149,18 @@ export function MatchPairsSlide({ content, onDone }) {
           )}
           <button
             type="button"
-            className="quiz-speak-btn"
-            onClick={() => speechHelper.speak(content.question)}
-            title="Nghe đọc câu hỏi"
+            className={`quiz-speak-btn ${speaking ? "is-playing" : ""}`}
+            onClick={handleSpeak}
+            title={speaking ? "Dừng đọc" : "Nghe đọc câu hỏi"}
           >
             <Volume2 size={18} />
           </button>
+          <ReportQuestionButton
+            lessonId={lessonId}
+            slideIndex={slideIndex}
+            questionText={content.question}
+            correctAnswer={pairs.map((p) => `${p[0]} → ${p[1]}`).join(" · ")}
+          />
         </div>
       </div>
 
@@ -150,7 +212,7 @@ export function MatchPairsSlide({ content, onDone }) {
       </div>
 
       {xong ? (
-        <div className="quiz-feedback quiz-feedback-correct">
+        <div ref={feedbackRef} className="quiz-feedback quiz-feedback-correct">
           <span>
             🎉 Nối hết rồi!{" "}
             {soLanSai > 0

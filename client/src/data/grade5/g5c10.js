@@ -864,7 +864,7 @@ export const g5c10 = {
             question: "51 + 21 bằng bao nhiêu?",
             options: [71, 72, 73, 74],
             answer: 72,
-            mascotHint: "hàng đơn vị 1 + 1 = 2, viết 2. Kết quả 72."
+            mascotHint: "Tính hàng đơn vị: 1 + 1 = 2, viết 2. Kết quả là 72."
           }
         },
         {

@@ -263,9 +263,23 @@ const usePetStore = create(
         const state = get();
         const found = PET_TYPES.find((p) => p.id === typeId);
         if (!found || !(state.unlockedPets || []).includes(typeId)) return;
+        const savedNames = state.petNamesByType || {};
+        const nextNames = state.petName
+          ? { ...savedNames, [state.petType]: state.petName }
+          : savedNames;
         set({
+          hasPet: true,
           petType: found.id,
-          petName: found.name,
+          petNamesByType: nextNames,
+          petName: nextNames[found.id] || found.name,
+          ...(state.hasPet
+            ? {}
+            : {
+                hunger: 90,
+                happiness: 90,
+                lastFedTime: Date.now(),
+                lastHappinessTime: Date.now(),
+              }),
           petSpeech: `Tớ đã trở lại! Chúng ta tiếp tục học nào! 🚀`,
         });
       },
@@ -283,10 +297,14 @@ const usePetStore = create(
           .trim()
           .slice(0, 16);
         if (!tenMoi) return;
-        set({
+        set((state) => ({
           petName: tenMoi,
+          petNamesByType: {
+            ...(state.petNamesByType || {}),
+            [state.petType]: tenMoi,
+          },
           petSpeech: `Tớ là ${tenMoi}! Rất vui được gặp bạn! 🐾`,
-        });
+        }));
       },
 
       /**
@@ -439,7 +457,7 @@ const usePetStore = create(
           return { error: "Không có hộp quà nào!" };
 
         const { activeBoosters, addBooster } = useUserStore.getState();
-        const aliveBoosters = activeBoosters.filter(
+        const aliveBoosters = (activeBoosters || []).filter(
           (b) => b.type === "XP" && b.expiresAt > Date.now(),
         );
 

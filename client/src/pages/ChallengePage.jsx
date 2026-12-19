@@ -29,7 +29,10 @@ export default function ChallengePage() {
   const {
     currentStreak,
     isDailyChallengeCompleted,
+    isDailyChallengeChestOpened,
+    getDailyChallengeChestReward,
     completeDailyChallenge,
+    markDailyChallengeChestOpened,
     dailyQuests,
     dailyQuestsClaimed,
     claimDailyQuestsReward,
@@ -85,12 +88,17 @@ export default function ChallengePage() {
 
   // GĐ 2b — mốc bắt đầu câu hỏi, dùng để tính `ms`. Trả lời sai thì câu được
   // sinh lại, nên phải theo dõi cả `questions` chứ không chỉ `activeTaskIndex`.
-  const questionStartedAt = useRef(Date.now());
+  const questionStartedAt = useRef(0);
   useEffect(() => {
     questionStartedAt.current = Date.now();
   }, [activeTaskIndex, questions]);
-  const [chestOpened, setChestOpened] = useState(alreadyDone);
-  const [chestReward, setChestReward] = useState(0);
+  const [chestOpened, setChestOpened] = useState(() =>
+    isDailyChallengeChestOpened(),
+  );
+  const [chestReward, setChestReward] = useState(() =>
+    getDailyChallengeChestReward(),
+  );
+  const wrongTimerRef = useRef(null);
   const [rewardModalConfig, setRewardModalConfig] = useState({
     isOpen: false,
     title: "",
@@ -132,16 +140,34 @@ export default function ChallengePage() {
   useEffect(() => {
     const done = isDailyChallengeCompleted();
     setTasksCompleted([done, done, done]);
-    setChestOpened(done);
-  }, [alreadyDone, activeChild?.id]);
+    setChestOpened(isDailyChallengeChestOpened());
+    setChestReward(getDailyChallengeChestReward());
+  }, [
+    alreadyDone,
+    activeChild?.id,
+    isDailyChallengeCompleted,
+    isDailyChallengeChestOpened,
+    getDailyChallengeChestReward,
+  ]);
+
+  // Cleanup timer trả lời sai khi rời trang hoặc đổi task
+  useEffect(() => {
+    return () => {
+      if (wrongTimerRef.current) clearTimeout(wrongTimerRef.current);
+    };
+  }, []);
 
   // Cập nhật câu hỏi mới theo đúng khối lớp
   useEffect(() => {
+    if (wrongTimerRef.current) clearTimeout(wrongTimerRef.current);
     setQuestions([
       generateQuestion(grade),
       generateQuestion(grade),
       generateQuestion(grade),
     ]);
+    setActiveTaskIndex(null);
+    setSelectedAnswer(null);
+    setFeedback(null);
   }, [grade]);
 
   // Khởi tạo & reset nhiệm vụ mỗi ngày đã được xử lý ở DailyQuestsCard
@@ -242,10 +268,15 @@ export default function ChallengePage() {
     } else {
       soundManager.playWrong();
       setFeedback("wrong");
-      setTimeout(() => {
+      const taskIdx = activeTaskIndex;
+      if (wrongTimerRef.current) clearTimeout(wrongTimerRef.current);
+      wrongTimerRef.current = setTimeout(() => {
+        wrongTimerRef.current = null;
         setQuestions((prev) => {
           const next = [...prev];
-          next[activeTaskIndex] = generateQuestion(grade);
+          if (taskIdx !== null && next[taskIdx] !== undefined) {
+            next[taskIdx] = generateQuestion(grade);
+          }
           return next;
         });
         setSelectedAnswer(null);
@@ -255,6 +286,11 @@ export default function ChallengePage() {
   };
 
   const handleCompleteTask = () => {
+    if (activeTaskIndex === null || tasksCompleted[activeTaskIndex]) return;
+    if (wrongTimerRef.current) {
+      clearTimeout(wrongTimerRef.current);
+      wrongTimerRef.current = null;
+    }
     soundManager.playFanfare();
     const nextTasks = [...tasksCompleted];
     nextTasks[activeTaskIndex] = true;
@@ -270,10 +306,11 @@ export default function ChallengePage() {
   };
 
   const openMysteryChest = () => {
-    if (chestOpened) return;
+    if (chestOpened || isDailyChallengeChestOpened()) return;
     // Khoảng ngẫu nhiên lấy từ cấu hình [coins, coins_max].
     // grantReward trả về đúng con số đã cấp -> hiển thị khớp với thực nhận.
-    const { coins } = grantReward("challenge.chest");
+    const { coins = 0, xp = 0 } = grantReward("challenge.chest") || {};
+    markDailyChallengeChestOpened(coins);
     setChestReward(coins);
     setChestOpened(true);
     soundManager.playFanfare();
@@ -282,8 +319,8 @@ export default function ChallengePage() {
       isOpen: true,
       title: "Hộp Quà Ngày Bí Mật!",
       subtitle: "Bé đã chinh phục cả 3 thử thách toán học hôm nay!",
-      coins: coins,
-      xp: 0,
+      coins,
+      xp,
       chestIcon: "🎁",
       mascotMessage:
         "Tuyệt đỉnh! Cả 3 thử thách Khởi động, Tăng tốc và Bứt phá đều không làm khó được bé! 🦸‍♂️🌟",
@@ -716,25 +753,45 @@ export default function ChallengePage() {
                         </motion.div>
                       )}
 
-                      <div className="task-options-grid">
-                        {questions[activeTaskIndex].options.map((opt, i) => (
-                          <button
-                            key={i}
-                            className={`task-opt-btn ${
-                              feedback === "correct" &&
-                              opt === questions[activeTaskIndex].answer
-                                ? "correct"
-                                : feedback === "wrong" && opt === selectedAnswer
-                                  ? "wrong"
-                                  : ""
-                            }`}
-                            onClick={() => handleAnswer(opt)}
-                            disabled={feedback !== null}
-                          >
-                            {opt}
-                          </button>
-                        ))}
-                      </div>
+                      {(() => {
+                        const taskOpts = questions[activeTaskIndex].options || [];
+                        const gridCls =
+                          taskOpts.length === 3
+                            ? taskOpts.every((o) => String(o).length <= 2)
+                              ? "opts-3-row"
+                              : "opts-3-stack"
+                            : taskOpts.length === 2
+                              ? "opts-2-row"
+                              : "";
+                        return (
+                          <div className={`task-options-grid ${gridCls}`}>
+                            {taskOpts.map((opt, i) => {
+                              const isLongText =
+                                typeof opt === "string" &&
+                                opt.trim().length > 10 &&
+                                /\s/.test(opt.trim());
+                              return (
+                                <button
+                                  key={i}
+                                  className={`task-opt-btn ${isLongText ? "is-text-answer" : ""} ${
+                                    feedback === "correct" &&
+                                    opt === questions[activeTaskIndex].answer
+                                      ? "correct"
+                                      : feedback === "wrong" &&
+                                          opt === selectedAnswer
+                                        ? "wrong"
+                                        : ""
+                                  }`}
+                                  onClick={() => handleAnswer(opt)}
+                                  disabled={feedback !== null}
+                                >
+                                  {opt}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        );
+                      })()}
 
                       <div className="task-modal-footer">
                         {feedback !== "correct" ? (
@@ -920,16 +977,37 @@ export default function ChallengePage() {
                 </div>
 
                 <div className="quests-summary-footer">
-                  <div className="summary-reward-preview">
-                    <span>🎁 Phần thưởng cơ bản:</span>
-                    <strong className="reward-coins number">
-                      +{totalQuestCount * 10 + 5} Xu
-                    </strong>
-                    <span>&</span>
-                    <strong className="reward-xp number">
-                      +{(totalQuestCount * 10 + 5) * 2} XP
-                    </strong>
-                  </div>
+                  {(() => {
+                    const questRewardKeys = {
+                      quest_lesson: "quest.daily_lesson",
+                      quest_game: "quest.daily_game",
+                      quest_pet: "quest.daily_pet",
+                    };
+                    const totalBasicCoins = (dailyQuests || []).reduce(
+                      (sum, q) =>
+                        sum +
+                        (getReward(questRewardKeys[q.id])?.coins ?? q.reward ?? 0),
+                      0,
+                    );
+                    const totalBasicXp = (dailyQuests || []).reduce(
+                      (sum, q) =>
+                        sum +
+                        (getReward(questRewardKeys[q.id])?.xp ?? 0),
+                      0,
+                    );
+                    return (
+                      <div className="summary-reward-preview">
+                        <span>🎁 Phần thưởng cơ bản:</span>
+                        <strong className="reward-coins number">
+                          +{totalBasicCoins} Xu
+                        </strong>
+                        <span>&</span>
+                        <strong className="reward-xp number">
+                          +{totalBasicXp} XP
+                        </strong>
+                      </div>
+                    );
+                  })()}
                   <span className="summary-reset-hint">
                     🕒 Tự động làm mới vào 00:00 mỗi ngày
                   </span>
@@ -996,9 +1074,19 @@ export default function ChallengePage() {
                       </div>
 
                       <div className="task-reward-box">
-                        <span className="reward-badge number">
-                          +{quest.reward} Xu & +{quest.reward * 2} XP
-                        </span>
+                        {(() => {
+                          const questRewardKeys = {
+                            quest_lesson: "quest.daily_lesson",
+                            quest_game: "quest.daily_game",
+                            quest_pet: "quest.daily_pet",
+                          };
+                          const rw = getReward(questRewardKeys[quest.id]);
+                          return (
+                            <span className="reward-badge number">
+                              +{rw?.coins ?? quest.reward} Xu & +{rw?.xp ?? 0} XP
+                            </span>
+                          );
+                        })()}
                       </div>
 
                       <div className="task-action-box">
@@ -1047,18 +1135,28 @@ export default function ChallengePage() {
                 </div>
 
                 <div className="chest-details">
-                  <h2>
-                    {dailyQuestsClaimed
-                      ? "Hộp Quà Đã Nhận Hôm Nay!"
-                      : "Rương Thưởng Hoàn Thành Ngày (+50 Xu & 60 XP)"}
-                  </h2>
-                  <p>
-                    {dailyQuestsClaimed
-                      ? "Bé đã nhận thành công +50 Xu vàng & +60 XP hôm nay! Hãy quay lại vào ngày mai nhé!"
-                      : allQuestsDone
-                        ? "Tuyệt vời! Cả 3 nhiệm vụ ngày đã hoàn tất. Hãy mở rương nhận quà nào!"
-                        : "Hoàn thành đủ cả 3 nhiệm vụ hôm nay để mở khóa rương phần thưởng đặc biệt!"}
-                  </p>
+                  {(() => {
+                    const chestRw = getReward("quest.daily_claim") || {
+                      coins: 50,
+                      xp: 60,
+                    };
+                    return (
+                      <>
+                        <h2>
+                          {dailyQuestsClaimed
+                            ? "Hộp Quà Đã Nhận Hôm Nay!"
+                            : `Rương Thưởng Hoàn Thành Ngày (+${chestRw.coins} Xu & ${chestRw.xp} XP)`}
+                        </h2>
+                        <p>
+                          {dailyQuestsClaimed
+                            ? `Bé đã nhận thành công +${chestRw.coins} Xu vàng & +${chestRw.xp} XP hôm nay! Hãy quay lại vào ngày mai nhé!`
+                            : allQuestsDone
+                              ? "Tuyệt vời! Cả 3 nhiệm vụ ngày đã hoàn tất. Hãy mở rương nhận quà nào!"
+                              : "Hoàn thành đủ cả 3 nhiệm vụ hôm nay để mở khóa rương phần thưởng đặc biệt!"}
+                        </p>
+                      </>
+                    );
+                  })()}
                 </div>
 
                 <div className="chest-action">

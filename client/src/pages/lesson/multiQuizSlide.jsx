@@ -11,16 +11,50 @@
  * quan trọng — xem `answerLogic.dungTatCa`), và phải có nút **Kiểm tra** để bé chọn xong mới chấm
  * (Duolingo cũng vậy: chọn xong rồi mới bấm kiểm tra).
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, XCircle, Volume2 } from "lucide-react";
 import speechHelper from "../../utils/speechHelper";
+import ReportQuestionButton from "../../components/report/ReportQuestionButton";
 import { dungTatCa, phuongAnChonSai, phuongAnBoSot } from "./answerLogic.js";
 
-export function MultiQuizSlide({ content, onDone }) {
-  const [daChon, setDaChon] = useState([]);
-  const [daCham, setDaCham] = useState(false);
-  const [dung, setDung] = useState(false);
+export function MultiQuizSlide({
+  content,
+  onDone,
+  lessonId,
+  slideIndex,
+  initialState = null,
+}) {
+  const [daChon, setDaChon] = useState(() =>
+    Array.isArray(initialState?.daChon) ? initialState.daChon : [],
+  );
+  const [daCham, setDaCham] = useState(() => Boolean(initialState));
+  const [dung, setDung] = useState(() => Boolean(initialState?.dung));
+  const [speaking, setSpeaking] = useState(false);
+  const feedbackRef = useRef(null);
+
+  useEffect(() => () => speechHelper.stop(), []);
+  useEffect(() => {
+    if (daCham) {
+      feedbackRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  }, [daCham]);
+
+  const handleSpeak = () => {
+    if (speaking) {
+      speechHelper.stop();
+      setSpeaking(false);
+      return;
+    }
+    speechHelper.speak(
+      content.question,
+      () => setSpeaking(true),
+      () => setSpeaking(false),
+    );
+  };
 
   const options = content.options || [];
   const answers = content.answers || [];
@@ -50,12 +84,18 @@ export function MultiQuizSlide({ content, onDone }) {
         <div className="quiz-header-actions">
           <button
             type="button"
-            className="quiz-speak-btn"
-            onClick={() => speechHelper.speak(content.question)}
-            title="Nghe đọc câu hỏi"
+            className={`quiz-speak-btn ${speaking ? "is-playing" : ""}`}
+            onClick={handleSpeak}
+            title={speaking ? "Dừng đọc" : "Nghe đọc câu hỏi"}
           >
             <Volume2 size={18} />
           </button>
+          <ReportQuestionButton
+            lessonId={lessonId}
+            slideIndex={slideIndex}
+            questionText={content.question}
+            correctAnswer={answers.join(" · ")}
+          />
         </div>
       </div>
 
@@ -109,12 +149,18 @@ export function MultiQuizSlide({ content, onDone }) {
         </button>
       ) : (
         <div
+          ref={feedbackRef}
           className={`quiz-feedback quiz-feedback-${dung ? "correct" : "wrong"}`}
         >
           <span>
             {dung
               ? "🎉 Chính xác! Bé đã chọn đúng hết."
-              : `😅 ${content.mascotHint || "Xem lại các đáp án được tô đỏ nhé!"}`}
+              : `😅 ${
+                  content.mascotHint ||
+                  (saiDaChon.length === 0 && boSot.length > 0
+                    ? "Bé còn thiếu đáp án đúng (ô màu vàng nét đứt) nhé!"
+                    : "Xem lại các đáp án được tô đỏ nhé!")
+                }`}
           </span>
         </div>
       )}

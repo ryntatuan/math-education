@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Volume2, CheckCircle2, XCircle, RotateCcw, Coins, Star } from "lucide-react";
 import Button from "../components/ui/Button";
@@ -21,12 +21,18 @@ export default function StoriesPage() {
 
   const [activeStory, setActiveStory] = useState(null);
   const [sceneIndex, setSceneIndex] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [wrongAnswers, setWrongAnswers] = useState([]);
   const [isAnswered, setIsAnswered] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [filterGrade, setFilterGrade] = useState("all");
+
+  useEffect(() => {
+    return () => {
+      speechHelper.stop();
+    };
+  }, []);
 
   if (isGuest) {
     return (
@@ -63,9 +69,11 @@ export default function StoriesPage() {
 
   // Start reading story
   const handleSelectStory = (story) => {
+    speechHelper.stop();
+    setIsSpeaking(false);
     setActiveStory(story);
     setSceneIndex(0);
-    setSelectedAnswer(null);
+    setWrongAnswers([]);
     setIsAnswered(false);
     setIsCorrect(false);
     setIsFinished(false);
@@ -75,8 +83,7 @@ export default function StoriesPage() {
   // Handle question answer
   const handleAnswer = (option, currentScene) => {
     if (document.activeElement?.blur) document.activeElement.blur();
-    if (isAnswered) return;
-    setSelectedAnswer(option);
+    if (isCorrect || wrongAnswers.includes(option)) return;
     setIsAnswered(true);
 
     const correct = option === currentScene.question.answer;
@@ -86,12 +93,16 @@ export default function StoriesPage() {
       soundManager.playCorrect();
       fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
     } else {
+      setWrongAnswers((prev) =>
+        prev.includes(option) ? prev : [...prev, option],
+      );
       soundManager.playWrong();
     }
   };
 
   // Next scene
   const handleNextScene = () => {
+    if (isFinished) return;
     if (document.activeElement?.blur) document.activeElement.blur();
     soundManager.playClick();
     speechHelper.stop();
@@ -107,7 +118,7 @@ export default function StoriesPage() {
       fireConfetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
     } else {
       setSceneIndex((prev) => prev + 1);
-      setSelectedAnswer(null);
+      setWrongAnswers([]);
       setIsAnswered(false);
       setIsCorrect(false);
     }
@@ -269,11 +280,12 @@ export default function StoriesPage() {
 
                 <div className="scene-options-grid">
                   {currentScene.question.options.map((option, idx) => {
+                    const isPickedWrong = wrongAnswers.includes(option);
                     let optCls = "scene-opt-btn";
-                    if (isAnswered) {
-                      if (option === currentScene.question.answer)
-                        optCls += " is-correct";
-                      else if (option === selectedAnswer) optCls += " is-wrong";
+                    if (isCorrect && option === currentScene.question.answer) {
+                      optCls += " is-correct";
+                    } else if (isPickedWrong) {
+                      optCls += " is-wrong";
                     }
 
                     return (
@@ -281,21 +293,19 @@ export default function StoriesPage() {
                         key={idx}
                         className={optCls}
                         onClick={() => handleAnswer(option, currentScene)}
-                        disabled={isAnswered}
+                        disabled={isCorrect || isPickedWrong}
                       >
                         <span className="number">{option}</span>
-                        {isAnswered &&
+                        {isCorrect &&
                           option === currentScene.question.answer && (
                             <CheckCircle2
                               size={22}
                               className="feedback-badge green"
                             />
                           )}
-                        {isAnswered &&
-                          option === selectedAnswer &&
-                          option !== currentScene.question.answer && (
-                            <XCircle size={22} className="feedback-badge red" />
-                          )}
+                        {isPickedWrong && (
+                          <XCircle size={22} className="feedback-badge red" />
+                        )}
                       </button>
                     );
                   })}
@@ -334,8 +344,9 @@ export default function StoriesPage() {
                     speechHelper.stop();
                     setIsSpeaking(false);
                     setSceneIndex((prev) => prev - 1);
-                    setSelectedAnswer(null);
+                    setWrongAnswers([]);
                     setIsAnswered(false);
+                    setIsCorrect(false);
                   }}
                 >
                   Trang trước
@@ -432,14 +443,19 @@ export default function StoriesPage() {
               <p className="story-description">{story.description}</p>
 
               <div className="story-meta-row">
-                <div className="story-reward-wrap">
-                  <span className="reward-tag number">
-                    🪙 +{story.rewardCoins} Xu
-                  </span>
-                  <span className="reward-tag number">
-                    ⭐ +{story.rewardXp} XP
-                  </span>
-                </div>
+                {(() => {
+                  const rw = getReward(`story.${story.id}`);
+                  return (
+                    <div className="story-reward-wrap">
+                      <span className="reward-tag number">
+                        🪙 +{rw.coins} Xu
+                      </span>
+                      <span className="reward-tag number">
+                        ⭐ +{rw.xp} XP
+                      </span>
+                    </div>
+                  );
+                })()}
 
                 <Button variant="primary" size="sm">
                   Đọc Truyện →

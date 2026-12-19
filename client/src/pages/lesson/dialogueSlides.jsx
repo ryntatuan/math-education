@@ -75,26 +75,31 @@ export function DialogueScene({ content, onAnswerRecorded, isFullSlide = false }
   const handleOptionClick = (opt) => {
     if (feedbackState) return;
     setSelectedOption(opt);
-    const isCorrect =
-      opt === content.correctAnswer ||
-      (content.isTrue && (opt.includes("Đúng") || opt === true)) ||
-      (!content.isTrue && (opt.includes("Sai") || opt === false));
+    const hasExplicitAnswer = content.correctAnswer !== undefined;
+    const optStr = typeof opt === "string" ? opt : "";
+    const isCorrect = hasExplicitAnswer
+      ? opt === content.correctAnswer
+      : typeof content.isTrue === "boolean"
+        ? content.isTrue
+          ? opt === true || optStr.includes("Đúng")
+          : opt === false || optStr.includes("Sai")
+        : false;
 
     if (isCorrect) {
-      soundManager.playCorrect();
       setFeedbackState("correct");
       fireConfetti();
       speechHelper.speak(
         content.explanation || "Chính xác! Bé rất thông minh!",
       );
       if (onAnswerRecorded) onAnswerRecorded(true);
+      else soundManager.playCorrect();
     } else {
-      soundManager.playWrong();
       setFeedbackState("wrong");
       speechHelper.speak(
         content.explanation || "Chưa đúng rồi, bé hãy quan sát kỹ lại nhé!",
       );
       if (onAnswerRecorded) onAnswerRecorded(false);
+      else soundManager.playWrong();
     }
   };
 
@@ -207,7 +212,7 @@ export function DialogueScene({ content, onAnswerRecorded, isFullSlide = false }
               <div className="feedback-header">
                 <span>
                   {feedbackState === "correct"
-                    ? "🎉 Giỏi lắm! +10 Xu"
+                    ? "🎉 Chính xác! Bé rất giỏi!"
                     : "💡 Cùng xem lại nhé:"}
                 </span>
               </div>

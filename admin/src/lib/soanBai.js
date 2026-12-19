@@ -247,6 +247,10 @@ export function phanTich(dang, text, giuKieuSo = false) {
     return { ok: true, giaTri: dong.map(Number) };
   }
 
+  if (dang === DANG.LUA_CHON) {
+    return { ok: true, giaTri: text };
+  }
+
   return { ok: true, giaTri: t };
 }
 

@@ -319,7 +319,7 @@ export const g4c5 = {
             question: "492 + 391 bằng bao nhiêu?",
             options: [783, 882, 883, 884],
             answer: 883,
-            mascotHint: "hàng đơn vị 2 + 1 = 3, viết 3. Kết quả 883."
+            mascotHint: "Tính hàng đơn vị: 2 + 1 = 3, viết 3. Kết quả là 883."
           }
         },
         {
@@ -517,7 +517,7 @@ export const g4c5 = {
             question: "83 − 66 bằng bao nhiêu?",
             options: [16, 17, 18, 27],
             answer: 17,
-            mascotHint: "hàng đơn vị 3 < 6 nên mượn 1: 13 − 6 = 7, viết 7. Kết quả 17."
+            mascotHint: "Tính hàng đơn vị: 3 < 6 nên mượn 1: 13 − 6 = 7, viết 7. Kết quả là 17."
           }
         },
         {

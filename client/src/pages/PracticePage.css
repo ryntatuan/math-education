@@ -277,19 +277,30 @@
   border-radius: 50%;
   width: 34px;
   height: 34px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   cursor: pointer;
   color: #4f46e5;
   transition: all 0.2s ease;
   flex-shrink: 0;
 }
 
+.practice-speak-mini-btn.with-label {
+  width: auto;
+  height: auto;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .practice-speak-mini-btn:hover {
   background: #eef2ff;
   border-color: #a5b4fc;
-  transform: scale(1.1);
+  transform: scale(1.06);
 }
 
 /* Visual Box */
@@ -476,12 +487,23 @@
   font-family: inherit;
 }
 
-/* Right Column: 2x2 Chunky 3D Buttons */
+/* Right Column: 2x2 hoặc tự điều chỉnh theo số lựa chọn */
 .practice-answers-column {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
   gap: 14px;
+}
+
+.practice-answers-column.opts-3-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.practice-answers-column.opts-3-stack {
+  grid-template-columns: 1fr;
+}
+
+.practice-answers-column.opts-2-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .practice-opt-btn {
@@ -689,6 +711,15 @@
   gap: var(--space-4);
   width: 100%;
   justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .result-stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
 }
 
 .stat-box {
@@ -939,6 +970,18 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+}
+
+.mistake-options-grid.opts-3-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mistake-options-grid.opts-3-stack {
+  grid-template-columns: 1fr;
+}
+
+.mistake-options-grid.opts-2-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .mistake-opt-btn {

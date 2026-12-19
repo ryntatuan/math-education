@@ -245,7 +245,7 @@ export const g4c8 = {
             question: "431 × 2 bằng bao nhiêu?",
             options: [861, 862, 863, 864],
             answer: 862,
-            mascotHint: "hàng đơn vị 1 × 2 = 2, viết 2. Kết quả 862."
+            mascotHint: "Tính hàng đơn vị: 1 × 2 = 2, viết 2. Kết quả là 862."
           }
         },
         {
@@ -517,7 +517,7 @@ export const g4c8 = {
             question: "386 × 2 bằng bao nhiêu?",
             options: [662, 771, 772, 773],
             answer: 772,
-            mascotHint: "hàng đơn vị 6 × 2 = 12, viết 2 nhớ 1. Kết quả 772."
+            mascotHint: "Tính hàng đơn vị: 6 × 2 = 12, viết 2 nhớ 1. Kết quả là 772."
           }
         },
         {
@@ -920,7 +920,7 @@ export const g4c8 = {
             question: "6 × 6 bằng bao nhiêu?",
             options: [6, 35, 36, 37],
             answer: 36,
-            mascotHint: "hàng đơn vị 6 × 6 = 36, viết 6 nhớ 3. Kết quả 36."
+            mascotHint: "Tính hàng đơn vị: 6 × 6 = 36, viết 6 nhớ 3. Kết quả là 36."
           }
         },
         {

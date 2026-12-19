@@ -21,21 +21,59 @@
  * số/ký tự bé đã chọn; (3) khay thẻ; (4) nút KIỂM TRA. Bấm thẻ để đặt vào ô trống đầu tiên;
  * bấm ô đã có thẻ để trả thẻ về khay.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RotateCcw, Volume2 } from "lucide-react";
 import speechHelper from "../../utils/speechHelper";
+import ReportQuestionButton from "../../components/report/ReportQuestionButton";
 import { matchesTarget, oTrongDauTien, demODaDien } from "./answerLogic.js";
 
-export function BuildExpressionSlide({ content, onDone }) {
+export function BuildExpressionSlide({
+  content,
+  onDone,
+  lessonId,
+  slideIndex,
+  initialState = null,
+}) {
   const slots = Number(content.slots) || 3;
   const tiles = content.tiles || [];
 
   /** Mỗi ô là `null` (trống) hoặc chỉ số thẻ trong khay — dùng chỉ số để hai thẻ giống nhau
    *  (ví dụ hai thẻ “10”) vẫn là hai vật khác nhau, trẻ bấm cái nào cũng được. */
-  const [oDaDien, setODaDien] = useState(() => Array(slots).fill(null));
-  const [daCham, setDaCham] = useState(false);
-  const [dung, setDung] = useState(false);
-  const [soLanSai, setSoLanSai] = useState(0);
+  const [oDaDien, setODaDien] = useState(() =>
+    Array.isArray(initialState?.oDaDien)
+      ? initialState.oDaDien
+      : Array(slots).fill(null),
+  );
+  const [daCham, setDaCham] = useState(() => Boolean(initialState));
+  const [dung, setDung] = useState(() => Boolean(initialState?.dung));
+  const [soLanSai, setSoLanSai] = useState(
+    () => Number(initialState?.soLanSai) || 0,
+  );
+  const [speaking, setSpeaking] = useState(false);
+  const feedbackRef = useRef(null);
+
+  useEffect(() => () => speechHelper.stop(), []);
+  useEffect(() => {
+    if (daCham) {
+      feedbackRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  }, [daCham]);
+
+  const handleSpeak = () => {
+    if (speaking) {
+      speechHelper.stop();
+      setSpeaking(false);
+      return;
+    }
+    speechHelper.speak(
+      content.question,
+      () => setSpeaking(true),
+      () => setSpeaking(false),
+    );
+  };
 
   const daDungThe = new Set(oDaDien.filter((x) => x !== null));
   const soODaDien = demODaDien(oDaDien);
@@ -72,6 +110,7 @@ export function BuildExpressionSlide({ content, onDone }) {
     onDone?.({
       isCorrect: ok,
       bieuThuc: chuoi,
+      oDaDien,
       soLanSai: soLanSai + (ok ? 0 : 1),
     });
   };
@@ -99,12 +138,22 @@ export function BuildExpressionSlide({ content, onDone }) {
           )}
           <button
             type="button"
-            className="quiz-speak-btn"
-            onClick={() => speechHelper.speak(content.question)}
-            title="Nghe đọc câu hỏi"
+            className={`quiz-speak-btn ${speaking ? "is-playing" : ""}`}
+            onClick={handleSpeak}
+            title={speaking ? "Dừng đọc" : "Nghe đọc câu hỏi"}
           >
             <Volume2 size={18} />
           </button>
+          <ReportQuestionButton
+            lessonId={lessonId}
+            slideIndex={slideIndex}
+            questionText={content.question}
+            correctAnswer={
+              (content.solutions || [])
+                .map((s) => `${content.target} = ${s.join(" ")}`)
+                .join(" | ") || String(content.target ?? "")
+            }
+          />
         </div>
       </div>
 
@@ -168,6 +217,7 @@ export function BuildExpressionSlide({ content, onDone }) {
 
       {daCham && (
         <div
+          ref={feedbackRef}
           className={`quiz-feedback quiz-feedback-${dung ? "correct" : "wrong"}`}
         >
           <span>

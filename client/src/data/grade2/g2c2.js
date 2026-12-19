@@ -99,7 +99,7 @@ export const g2c2 = {
               12
             ],
             "answer": 10,
-            "mascotHint": "hàng đơn vị 2 + 8 = 10, viết 0 nhớ 1. Kết quả 10."
+            "mascotHint": "Ta tính: 2 + 8 = 10."
           }
         },
         {
@@ -214,7 +214,7 @@ export const g2c2 = {
               12
             ],
             "answer": 11,
-            "mascotHint": "hàng đơn vị 7 + 4 = 11, viết 1 nhớ 1. Kết quả 11."
+            "mascotHint": "Ta tính: 7 + 4 = 11."
           }
         },
         {
@@ -372,7 +372,7 @@ export const g2c2 = {
               13
             ],
             "answer": 12,
-            "mascotHint": "hàng đơn vị 7 + 5 = 12, viết 2 nhớ 1. Kết quả 12."
+            "mascotHint": "Ta tính: 7 + 5 = 12."
           }
         },
         {
@@ -476,7 +476,7 @@ export const g2c2 = {
               15
             ],
             "answer": 14,
-            "mascotHint": "hàng đơn vị 8 + 6 = 14, viết 4 nhớ 1. Kết quả 14."
+            "mascotHint": "Ta tính: 8 + 6 = 14."
           }
         },
         {
@@ -632,7 +632,7 @@ export const g2c2 = {
               19
             ],
             "answer": 9,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 9."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 9."
           }
         },
         {
@@ -646,7 +646,7 @@ export const g2c2 = {
               12
             ],
             "answer": 11,
-            "mascotHint": "hàng đơn vị 4 + 7 = 11, viết 1 nhớ 1. Kết quả 11."
+            "mascotHint": "Ta tính: 4 + 7 = 11."
           }
         },
         {
@@ -781,7 +781,7 @@ export const g2c2 = {
               18
             ],
             "answer": 8,
-            "mascotHint": "hàng đơn vị 1 < 3 nên mượn 1: 11 − 3 = 8, viết 8. Kết quả 8."
+            "mascotHint": "Tính hàng đơn vị: 1 < 3 nên mượn 1: 11 − 3 = 8, viết 8. Kết quả là 8."
           }
         },
         {
@@ -902,7 +902,7 @@ export const g2c2 = {
               12
             ],
             "answer": 10,
-            "mascotHint": "hàng đơn vị 2 + 8 = 10, viết 0 nhớ 1. Kết quả 10."
+            "mascotHint": "Ta tính: 2 + 8 = 10."
           }
         },
         {
@@ -1016,7 +1016,7 @@ export const g2c2 = {
               12
             ],
             "answer": 10,
-            "mascotHint": "hàng đơn vị 3 − 3 = 0, viết 0. Kết quả 10."
+            "mascotHint": "Tính hàng đơn vị: 3 − 3 = 0, viết 0. Kết quả là 10."
           }
         },
         {
@@ -1131,7 +1131,7 @@ export const g2c2 = {
               16
             ],
             "answer": 6,
-            "mascotHint": "hàng đơn vị 3 < 7 nên mượn 1: 13 − 7 = 6, viết 6. Kết quả 6."
+            "mascotHint": "Tính hàng đơn vị: 3 < 7 nên mượn 1: 13 − 7 = 6, viết 6. Kết quả là 6."
           }
         },
         {
@@ -1253,7 +1253,7 @@ export const g2c2 = {
               17
             ],
             "answer": 7,
-            "mascotHint": "hàng đơn vị 2 < 5 nên mượn 1: 12 − 5 = 7, viết 7. Kết quả 7."
+            "mascotHint": "Tính hàng đơn vị: 2 < 5 nên mượn 1: 12 − 5 = 7, viết 7. Kết quả là 7."
           }
         },
         {
@@ -1361,7 +1361,7 @@ export const g2c2 = {
               3
             ],
             "answer": 1,
-            "mascotHint": "hàng đơn vị 7 − 6 = 1, viết 1. Kết quả 1."
+            "mascotHint": "Ta tính: 7 − 6 = 1."
           }
         },
         {
@@ -1468,7 +1468,7 @@ export const g2c2 = {
               12
             ],
             "answer": 10,
-            "mascotHint": "hàng đơn vị 6 + 4 = 10, viết 0 nhớ 1. Kết quả 10."
+            "mascotHint": "Ta tính: 6 + 4 = 10."
           }
         },
         {

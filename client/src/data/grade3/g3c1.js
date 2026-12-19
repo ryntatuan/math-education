@@ -255,7 +255,7 @@ export const g3c1 = {
             question: "356 + 127 bằng bao nhiêu?",
             options: [473, 483, 493, 423],
             answer: 483,
-            mascotHint: "6+7=13 viết 3 nhớ 1; 5+2+1=8; 3+1=4. Kết quả 483.",
+            mascotHint: "6+7=13 viết 3 nhớ 1; 5+2+1=8; 3+1=4. Kết quả là 483.",
           },
         },
         {
@@ -606,7 +606,7 @@ export const g3c1 = {
               22
             ],
             "answer": 20,
-            "mascotHint": "hàng đơn vị 5 × 4 = 20, viết 0 nhớ 2. Kết quả 20."
+            "mascotHint": "Tính hàng đơn vị: 5 × 4 = 20, viết 0 nhớ 2. Kết quả là 20."
           }
         },
         {
@@ -724,7 +724,7 @@ export const g3c1 = {
               16
             ],
             "answer": 15,
-            "mascotHint": "hàng đơn vị 5 × 3 = 15, viết 5 nhớ 1. Kết quả 15."
+            "mascotHint": "Tính hàng đơn vị: 5 × 3 = 15, viết 5 nhớ 1. Kết quả là 15."
           }
         },
         {
@@ -858,7 +858,7 @@ export const g3c1 = {
               11
             ],
             "answer": 9,
-            "mascotHint": "hàng đơn vị 1 × 9 = 9, viết 9. Kết quả 9."
+            "mascotHint": "Tính hàng đơn vị: 1 × 9 = 9, viết 9. Kết quả là 9."
           }
         },
         {
@@ -1117,7 +1117,7 @@ export const g3c1 = {
               10
             ],
             "answer": 8,
-            "mascotHint": "hàng đơn vị 1 × 8 = 8, viết 8. Kết quả 8."
+            "mascotHint": "Tính hàng đơn vị: 1 × 8 = 8, viết 8. Kết quả là 8."
           }
         },
         {
@@ -1417,7 +1417,7 @@ export const g3c1 = {
               13
             ],
             "answer": 12,
-            "mascotHint": "hàng đơn vị 3 × 4 = 12, viết 2 nhớ 1. Kết quả 12."
+            "mascotHint": "Tính hàng đơn vị: 3 × 4 = 12, viết 2 nhớ 1. Kết quả là 12."
           }
         },
         {

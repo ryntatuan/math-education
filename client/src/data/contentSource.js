@@ -1,9 +1,5 @@
 import { supabase, isSupabaseConfigured } from "../services/supabaseClient";
-import { grade1Data } from "./grade1Data.js";
-import { grade2Data } from "./grade2Data.js";
-import { grade3Data } from "./grade3Data.js";
-import { grade4Data } from "./grade4Data.js";
-import { grade5Data } from "./grade5Data.js";
+import { CURRICULUM_MANIFEST } from "./curriculumManifest.js";
 import { cayHopLe, demCay, dungCay } from "./dungCayNoiDung.js";
 import { stripTextbookRefsInTree } from "../utils/stripTextbookRefs.js";
 import { APP_VERSION } from "../config/appVersion.js";
@@ -38,7 +34,16 @@ import { APP_VERSION } from "../config/appVersion.js";
  * thuộc nào, còn chỗ nào cần tải thì tự gọi.
  */
 
-const TINH = [grade1Data, grade2Data, grade3Data, grade4Data, grade5Data];
+const GRADE_LOADERS = {
+  1: () => import("./grade1Data.js").then((m) => m.grade1Data),
+  2: () => import("./grade2Data.js").then((m) => m.grade2Data),
+  3: () => import("./grade3Data.js").then((m) => m.grade3Data),
+  4: () => import("./grade4Data.js").then((m) => m.grade4Data),
+  5: () => import("./grade5Data.js").then((m) => m.grade5Data),
+};
+const loadedStaticGrades = new Set();
+const gradeLoadPromises = new Map();
+const TINH = CURRICULUM_MANIFEST;
 const CACHE_KEY = "toan-vui-content";
 
 /**
@@ -97,6 +102,41 @@ export const layGrades = () => {
 };
 export const layNguon = () => nguon;
 export const layPhienBan = () => phienBan;
+
+/**
+ * Nạp lười (lazy-load) đầy đủ nội dung `slides` cho 1 khối lớp khi bé mở bài học.
+ * Giữ lần mở app đầu tiên nhẹ (~140 KB manifest thay vì ~1,24 MB của cả 5 lớp).
+ */
+export function taiSlidesLop(gradeId) {
+  const gNum = Number(gradeId);
+  const existing = grades.find((g) => g.id === gNum);
+  const hasSlides = existing?.chapters?.some((c) =>
+    c.lessons?.some((l) => Array.isArray(l.slides) && l.slides.length > 0),
+  );
+  if (hasSlides || loadedStaticGrades.has(gNum)) {
+    return Promise.resolve(existing || null);
+  }
+  const loader = GRADE_LOADERS[gNum];
+  if (!loader) return Promise.resolve(null);
+  if (gradeLoadPromises.has(gNum)) return gradeLoadPromises.get(gNum);
+
+  const p = loader()
+    .then((gradeData) => {
+      if (!gradeData) return null;
+      loadedStaticGrades.add(gNum);
+      // Nếu lúc tải xong app đang chạy cây remote DB thì không ghi đè dữ liệu DB
+      if (nguon === "static") {
+        grades = grades.map((g) => (g.id === gNum ? gradeData : g));
+      }
+      return gradeData;
+    })
+    .finally(() => {
+      gradeLoadPromises.delete(gNum);
+    });
+
+  gradeLoadPromises.set(gNum, p);
+  return p;
+}
 
 // ── Thông báo khi nguồn nội dung vừa đổi ────────────────────────────────────────
 //
@@ -232,6 +272,7 @@ export function taiNoiDung({ force = false } = {}) {
       // nhất để tắt GĐ 3 khi có sự cố.
       if (congTac !== "remote") {
         if (nguon !== "static") {
+          loadedStaticGrades.clear();
           grades = TINH;
           nguon = "static";
           phienBan = null;

@@ -184,7 +184,7 @@ export const g2c14 = {
             question: "17 + 78 bằng bao nhiêu?",
             options: [85, 94, 95, 96],
             answer: 95,
-            mascotHint: "hàng đơn vị 7 + 8 = 15, viết 5 nhớ 1. Kết quả 95.",
+            mascotHint: "Tính hàng đơn vị: 7 + 8 = 15, viết 5 nhớ 1. Kết quả là 95.",
           },
         },
         {
@@ -193,7 +193,7 @@ export const g2c14 = {
             question: "57 + 26 bằng bao nhiêu?",
             options: [73, 83, 82, 831],
             answer: 83,
-            mascotHint: "7+6=13 viết 3 nhớ 1; 5+2+1=8. Kết quả 83.",
+            mascotHint: "7+6=13 viết 3 nhớ 1; 5+2+1=8. Kết quả là 83.",
           },
         },
         {
@@ -293,7 +293,7 @@ export const g2c14 = {
             question: "152 + 166 bằng bao nhiêu?",
             options: [218, 317, 318, 319],
             answer: 318,
-            mascotHint: "hàng đơn vị 2 + 6 = 8, viết 8. Kết quả 318.",
+            mascotHint: "Tính hàng đơn vị: 2 + 6 = 8, viết 8. Kết quả là 318.",
           },
         },
         {
@@ -302,7 +302,7 @@ export const g2c14 = {
             question: "425 + 138 bằng bao nhiêu?",
             options: [553, 563, 573, 462],
             answer: 563,
-            mascotHint: "5+8=13 viết 3 nhớ 1; 2+3+1=6; 4+1=5. Kết quả 563.",
+            mascotHint: "5+8=13 viết 3 nhớ 1; 2+3+1=6; 4+1=5. Kết quả là 563.",
           },
         },
         {
@@ -385,7 +385,7 @@ export const g2c14 = {
             question: "6 × 5 bằng bao nhiêu?",
             options: [29, 30, 31, 32],
             answer: 30,
-            mascotHint: "hàng đơn vị 6 × 5 = 30, viết 0 nhớ 3. Kết quả 30.",
+            mascotHint: "Tính hàng đơn vị: 6 × 5 = 30, viết 0 nhớ 3. Kết quả là 30.",
           },
         },
         {
@@ -782,7 +782,7 @@ export const g2c14 = {
             options: [617, 618, 619, 628],
             answer: 618,
             mascotHint:
-              "hàng đơn vị 6 < 8 nên mượn 1: 16 − 8 = 8, viết 8. Kết quả 618.",
+              "Tính hàng đơn vị: 6 < 8 nên mượn 1: 16 − 8 = 8, viết 8. Kết quả là 618.",
           },
         },
         {
@@ -896,7 +896,7 @@ export const g2c14 = {
             question: "597 − 504 bằng bao nhiêu?",
             options: [92, 93, 94, 95],
             answer: 93,
-            mascotHint: "hàng đơn vị 7 − 4 = 3, viết 3. Kết quả 93.",
+            mascotHint: "Tính hàng đơn vị: 7 − 4 = 3, viết 3. Kết quả là 93.",
           },
         },
         {

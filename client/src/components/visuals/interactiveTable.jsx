@@ -324,7 +324,11 @@ export function BangTinh({
       )}
       {interactive && dungHopDong && label && (
         <span style={{ ...caption, color: P.soft, marginTop: 4 }}>
-          {ngatDong(label, 46)[0]}
+          {ngatDong(label, 46).map((dong, i) => (
+            <span key={i} style={{ display: "block" }}>
+              {dong}
+            </span>
+          ))}
         </span>
       )}
     </div>

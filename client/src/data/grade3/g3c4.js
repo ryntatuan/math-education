@@ -69,7 +69,7 @@ export const g3c4 = {
               8
             ],
             "answer": 6,
-            "mascotHint": "hàng đơn vị 2 × 3 = 6, viết 6. Kết quả 6."
+            "mascotHint": "Tính hàng đơn vị: 2 × 3 = 6, viết 6. Kết quả là 6."
           }
         },
         {
@@ -78,7 +78,7 @@ export const g3c4 = {
             question: "32 × 3 bằng bao nhiêu?",
             options: [66, 96, 35, 69],
             answer: 96,
-            mascotHint: "2 × 3 = 6; 3 × 3 = 9. Kết quả 96.",
+            mascotHint: "2 × 3 = 6; 3 × 3 = 9. Kết quả là 96.",
           },
         },
         {
@@ -87,7 +87,7 @@ export const g3c4 = {
             question: "21 × 4 bằng bao nhiêu?",
             options: [64, 84, 25, 44],
             answer: 84,
-            mascotHint: "1 × 4 = 4; 2 × 4 = 8. Kết quả 84.",
+            mascotHint: "1 × 4 = 4; 2 × 4 = 8. Kết quả là 84.",
           },
         },
         {
@@ -166,7 +166,7 @@ export const g3c4 = {
               65
             ],
             "answer": 64,
-            "mascotHint": "hàng đơn vị 8 × 8 = 64, viết 4 nhớ 6. Kết quả 64."
+            "mascotHint": "Tính hàng đơn vị: 8 × 8 = 64, viết 4 nhớ 6. Kết quả là 64."
           }
         },
         {
@@ -175,7 +175,7 @@ export const g3c4 = {
             question: "26 × 3 bằng bao nhiêu?",
             options: [68, 78, 88, 29],
             answer: 78,
-            mascotHint: "6 × 3 = 18 viết 8 nhớ 1; 2 × 3 + 1 = 7. Kết quả 78.",
+            mascotHint: "6 × 3 = 18 viết 8 nhớ 1; 2 × 3 + 1 = 7. Kết quả là 78.",
           },
         },
         {
@@ -184,7 +184,7 @@ export const g3c4 = {
             question: "24 × 4 bằng bao nhiêu?",
             options: [86, 96, 106, 28],
             answer: 96,
-            mascotHint: "4 × 4 = 16 viết 6 nhớ 1; 2 × 4 + 1 = 9. Kết quả 96.",
+            mascotHint: "4 × 4 = 16 viết 6 nhớ 1; 2 × 4 + 1 = 9. Kết quả là 96.",
           },
         },
         {
@@ -286,7 +286,7 @@ export const g3c4 = {
               13
             ],
             "answer": 12,
-            "mascotHint": "hàng đơn vị 2 × 6 = 12, viết 2 nhớ 1. Kết quả 12."
+            "mascotHint": "Tính hàng đơn vị: 2 × 6 = 12, viết 2 nhớ 1. Kết quả là 12."
           }
         },
         {
@@ -575,7 +575,7 @@ export const g3c4 = {
             question: "48 : 4 bằng bao nhiêu?",
             options: [11, 12, 22, 14],
             answer: 12,
-            mascotHint: "4 : 4 = 1; 8 : 4 = 2. Kết quả 12.",
+            mascotHint: "4 : 4 = 1; 8 : 4 = 2. Kết quả là 12.",
           },
         },
         {
@@ -584,7 +584,7 @@ export const g3c4 = {
             question: "69 : 3 bằng bao nhiêu?",
             options: [21, 23, 32, 33],
             answer: 23,
-            mascotHint: "6 : 3 = 2; 9 : 3 = 3. Kết quả 23.",
+            mascotHint: "6 : 3 = 2; 9 : 3 = 3. Kết quả là 23.",
           },
         },
         {
@@ -799,7 +799,7 @@ export const g3c4 = {
               18
             ],
             "answer": 8,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 8."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 8."
           }
         },
         {
@@ -813,7 +813,7 @@ export const g3c4 = {
               15
             ],
             "answer": 14,
-            "mascotHint": "hàng đơn vị 6 + 8 = 14, viết 4 nhớ 1. Kết quả 14."
+            "mascotHint": "Ta tính: 6 + 8 = 14."
           }
         },
         {
@@ -923,7 +923,7 @@ export const g3c4 = {
               55
             ],
             "answer": 54,
-            "mascotHint": "hàng đơn vị 6 × 9 = 54, viết 4 nhớ 5. Kết quả 54."
+            "mascotHint": "Tính hàng đơn vị: 6 × 9 = 54, viết 4 nhớ 5. Kết quả là 54."
           }
         },
         {
@@ -1044,7 +1044,7 @@ export const g3c4 = {
               33
             ],
             "answer": 32,
-            "mascotHint": "hàng đơn vị 6 × 2 = 12, viết 2 nhớ 1. Kết quả 32."
+            "mascotHint": "Tính hàng đơn vị: 6 × 2 = 12, viết 2 nhớ 1. Kết quả là 32."
           }
         },
         {
@@ -1053,7 +1053,7 @@ export const g3c4 = {
             question: "34 × 2 bằng bao nhiêu?",
             options: [58, 68, 36, 62],
             answer: 68,
-            mascotHint: "4 × 2 = 8; 3 × 2 = 6. Kết quả 68.",
+            mascotHint: "4 × 2 = 8; 3 × 2 = 6. Kết quả là 68.",
           },
         },
         {
@@ -1062,7 +1062,7 @@ export const g3c4 = {
             question: "96 : 3 bằng bao nhiêu?",
             options: [22, 32, 33, 93],
             answer: 32,
-            mascotHint: "9 : 3 = 3; 6 : 3 = 2. Kết quả 32.",
+            mascotHint: "9 : 3 = 3; 6 : 3 = 2. Kết quả là 32.",
           },
         },
         {

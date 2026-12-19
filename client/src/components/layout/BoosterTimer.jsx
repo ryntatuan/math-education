@@ -47,7 +47,7 @@ export default function BoosterTimer() {
     updateTimer();
     const interval = setInterval(updateTimer, 1000);
     return () => clearInterval(interval);
-  }, [activeBoosters]);
+  }, [activeBoosters, cleanupBoosters]);
 
   if (!activeBooster || timeLeft <= 0) return null;
 

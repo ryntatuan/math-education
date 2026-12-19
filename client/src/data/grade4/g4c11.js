@@ -69,7 +69,7 @@ export const g4c11 = {
             question: "5 + 1 bằng bao nhiêu?",
             options: [5, 6, 7, 8],
             answer: 6,
-            mascotHint: "hàng đơn vị 5 + 1 = 6, viết 6. Kết quả 6."
+            mascotHint: "Ta tính: 5 + 1 = 6."
           }
         },
         {

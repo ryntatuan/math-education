@@ -140,6 +140,15 @@ export const g5c11 = {
           content: {
             question:
               "Biểu đồ quạt tròn ghi: bóng đá 40%, bóng rổ 25%, bơi 20%, cầu lông 15%. Tổng các phần này bằng bao nhiêu?",
+            pieChart: {
+              title: "Môn thể thao yêu thích nhất",
+              items: [
+                { label: "Bóng đá", percent: 40 },
+                { label: "Bóng rổ", percent: 25 },
+                { label: "Bơi", percent: 20 },
+                { label: "Cầu lông", percent: 15 },
+              ],
+            },
             options: ["100%", "90%", "110%", "95%"],
             answer: "100%",
             mascotHint: "40 + 25 + 20 + 15 = 100 (%).",
@@ -394,6 +403,14 @@ export const g5c11 = {
           content: {
             question:
               "Biểu đồ quạt tròn ghi: truyện thiếu nhi 45%, sách khoa học 30%, sách khác 25%. Loại sách nào chiếm nhiều nhất?",
+            pieChart: {
+              title: "Các loại sách trong thư viện",
+              items: [
+                { label: "Truyện thiếu nhi", percent: 45 },
+                { label: "Sách khoa học", percent: 30 },
+                { label: "Sách khác", percent: 25 },
+              ],
+            },
             options: [
               "Truyện thiếu nhi",
               "Sách khoa học",

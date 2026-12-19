@@ -458,12 +458,23 @@
   word-break: break-word;
 }
 
-/* Cột Phải: Lưới 2x2 Cố Định Tuyệt Đối */
+/* Cột Phải: Lưới 2x2 hoặc tự động theo số lựa chọn */
 .race-answers-column {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
   gap: 12px;
+}
+
+.race-answers-column.opts-3-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.race-answers-column.opts-3-stack {
+  grid-template-columns: 1fr;
+}
+
+.race-answers-column.opts-2-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .race-opt-btn {
@@ -511,6 +522,18 @@
   border-color: #51cf66 !important;
   border-bottom-color: #2b8a3e !important;
   color: #2b8a3e !important;
+}
+
+.race-opt-btn.wrong {
+  background: #ffe3e3 !important;
+  border-color: #ff6b6b !important;
+  border-bottom-color: #c92a2a !important;
+  color: #c92a2a !important;
+}
+
+.race-opt-btn.is-text-answer {
+  align-items: flex-start;
+  text-align: left;
 }
 
 .opt-letter-badge {
@@ -687,11 +710,18 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
-  padding: 28px 16px;
+  padding: 28px 20px;
   margin: auto;
   width: 100%;
   max-width: 520px;
   box-sizing: border-box;
+}
+
+.space-theme-wrapper .space-gameover-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  color: var(--color-text);
 }
 
 .race-gameover-card h2 {
@@ -1796,7 +1826,7 @@
   }
 
   .game-card {
-    padding: 16px;
+    padding: 0;
   }
 
   .race-gameover-card {
@@ -1829,17 +1859,23 @@
   }
 
   .balance-beam {
-    max-width: 280px;
+    max-width: 260px;
     top: 60px;
+    padding: 0 2px;
   }
 
   .pan-plate {
-    min-width: 80px;
+    min-width: 68px;
+    max-width: 96px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
   }
 
   .pan-weight-stone {
-    font-size: 0.72rem;
-    padding: 2px 5px;
+    font-size: 0.68rem;
+    padding: 2px 4px;
+    white-space: nowrap;
   }
 
   .memory-grid {
@@ -1847,11 +1883,15 @@
   }
 
   .memory-card {
-    height: 72px;
+    height: 76px;
   }
 
   .memory-card .card-back {
-    font-size: 1rem;
+    font-size: 0.78rem;
+    padding: 4px;
+    line-height: 1.2;
+    word-break: break-word;
+    text-align: center;
   }
 }
 

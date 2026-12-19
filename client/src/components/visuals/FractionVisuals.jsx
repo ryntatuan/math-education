@@ -580,28 +580,22 @@ export function MotionDiagram({
         </defs>
 
         <line
-          x1={x0 + 20}
+          x1={m === "apart" ? x0 - 20 : x0 + 20}
           y1={axisY - 88}
-          x2={m === "apart" || m === "chase" ? x0 + 92 : x0 + 92}
+          x2={m === "apart" ? x0 - 80 : x0 + 92}
           y2={axisY - 88}
           stroke={P.blue}
           strokeWidth="3"
           markerEnd="url(#mdBlue)"
         />
         <line
-          x1={x1 - 20}
+          x1={m === "toward" ? x1 - 20 : x1 - 80}
           y1={axisY - 88}
-          x2={x1 - 92}
+          x2={m === "toward" ? x1 - 92 : x1 - 12}
           y2={axisY - 88}
           stroke={P.rose}
           strokeWidth="3"
-          markerEnd={m === "toward" ? "url(#mdRose)" : undefined}
-          markerStart={m === "toward" ? undefined : "url(#mdRose)"}
-          transform={
-            m === "toward"
-              ? undefined
-              : `rotate(180 ${(x1 - 20 + x1 - 92) / 2} ${axisY - 88})`
-          }
+          markerEnd="url(#mdRose)"
         />
       </svg>
       {note && (

@@ -86,7 +86,7 @@ export const g2c12 = {
               20
             ],
             "answer": 10,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 10."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 10."
           }
         },
         {
@@ -100,7 +100,7 @@ export const g2c12 = {
               7
             ],
             "answer": 5,
-            "mascotHint": "hàng đơn vị 4 + 1 = 5, viết 5. Kết quả 5."
+            "mascotHint": "Ta tính: 4 + 1 = 5."
           }
         },
         {
@@ -109,7 +109,7 @@ export const g2c12 = {
             question: "235 + 412 bằng bao nhiêu?",
             options: [547, 647, 657, 6470],
             answer: 647,
-            mascotHint: "5+2=7, 3+1=4, 2+4=6. Kết quả 647.",
+            mascotHint: "5+2=7, 3+1=4, 2+4=6. Kết quả là 647.",
           },
         },
         {
@@ -185,7 +185,7 @@ export const g2c12 = {
               12
             ],
             "answer": 11,
-            "mascotHint": "hàng đơn vị 6 + 5 = 11, viết 1 nhớ 1. Kết quả 11."
+            "mascotHint": "Ta tính: 6 + 5 = 11."
           }
         },
         {
@@ -194,7 +194,7 @@ export const g2c12 = {
             question: "256 + 173 bằng bao nhiêu?",
             options: [329, 419, 429, 439],
             answer: 429,
-            mascotHint: "6+3=9; 5+7=12 viết 2 nhớ 1; 2+1+1=4. Kết quả 429.",
+            mascotHint: "6+3=9; 5+7=12 viết 2 nhớ 1; 2+1+1=4. Kết quả là 429.",
           },
         },
         {
@@ -203,7 +203,7 @@ export const g2c12 = {
             question: "356 + 127 bằng bao nhiêu?",
             options: [473, 483, 493, 423],
             answer: 483,
-            mascotHint: "6+7=13 viết 3 nhớ 1; 5+2+1=8; 3+1=4. Kết quả 483.",
+            mascotHint: "6+7=13 viết 3 nhớ 1; 5+2+1=8; 3+1=4. Kết quả là 483.",
           },
         },
         {
@@ -312,7 +312,7 @@ export const g2c12 = {
               21
             ],
             "answer": 11,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 11."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 11."
           }
         },
         {
@@ -326,7 +326,7 @@ export const g2c12 = {
               12
             ],
             "answer": 11,
-            "mascotHint": "hàng đơn vị 5 + 6 = 11, viết 1 nhớ 1. Kết quả 11."
+            "mascotHint": "Ta tính: 5 + 6 = 11."
           }
         },
         {
@@ -435,7 +435,7 @@ export const g2c12 = {
               11
             ],
             "answer": 1,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 1."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 1."
           }
         },
         {
@@ -449,7 +449,7 @@ export const g2c12 = {
               4
             ],
             "answer": 2,
-            "mascotHint": "hàng đơn vị 8 − 6 = 2, viết 2. Kết quả 2."
+            "mascotHint": "Ta tính: 8 − 6 = 2."
           }
         },
         {
@@ -458,7 +458,7 @@ export const g2c12 = {
             question: "645 − 213 bằng bao nhiêu?",
             options: [422, 432, 442, 532],
             answer: 432,
-            mascotHint: "5−3=2, 4−1=3, 6−2=4. Kết quả 432.",
+            mascotHint: "5−3=2, 4−1=3, 6−2=4. Kết quả là 432.",
           },
         },
         {
@@ -548,7 +548,7 @@ export const g2c12 = {
               18
             ],
             "answer": 8,
-            "mascotHint": "hàng đơn vị 6 < 8 nên mượn 1: 16 − 8 = 8, viết 8. Kết quả 8."
+            "mascotHint": "Tính hàng đơn vị: 6 < 8 nên mượn 1: 16 − 8 = 8, viết 8. Kết quả là 8."
           }
         },
         {
@@ -557,7 +557,7 @@ export const g2c12 = {
             question: "534 − 268 bằng bao nhiêu?",
             options: [256, 266, 276, 334],
             answer: 266,
-            mascotHint: "Mượn hai lần: 14−8=6; 12−6=6; 4−2=2. Kết quả 266.",
+            mascotHint: "Mượn hai lần: 14−8=6; 12−6=6; 4−2=2. Kết quả là 266.",
           },
         },
         {
@@ -647,7 +647,7 @@ export const g2c12 = {
               16
             ],
             "answer": 6,
-            "mascotHint": "hàng đơn vị 2 < 6 nên mượn 1: 12 − 6 = 6, viết 6. Kết quả 6."
+            "mascotHint": "Tính hàng đơn vị: 2 < 6 nên mượn 1: 12 − 6 = 6, viết 6. Kết quả là 6."
           }
         },
         {
@@ -756,7 +756,7 @@ export const g2c12 = {
               229
             ],
             "answer": 219,
-            "mascotHint": "hàng đơn vị 7 < 8 nên mượn 1: 17 − 8 = 9, viết 9. Kết quả 219."
+            "mascotHint": "Tính hàng đơn vị: 7 < 8 nên mượn 1: 17 − 8 = 9, viết 9. Kết quả là 219."
           }
         },
         {
@@ -874,7 +874,7 @@ export const g2c12 = {
               801
             ],
             "answer": 800,
-            "mascotHint": "hàng đơn vị 3 + 7 = 10, viết 0 nhớ 1. Kết quả 800."
+            "mascotHint": "Tính hàng đơn vị: 3 + 7 = 10, viết 0 nhớ 1. Kết quả là 800."
           }
         },
         {
@@ -1017,7 +1017,7 @@ export const g2c12 = {
               504
             ],
             "answer": 503,
-            "mascotHint": "hàng đơn vị 2 + 1 = 3, viết 3. Kết quả 503."
+            "mascotHint": "Tính hàng đơn vị: 2 + 1 = 3, viết 3. Kết quả là 503."
           }
         },
         {
@@ -1027,7 +1027,7 @@ export const g2c12 = {
             options: [521, 621, 631, 531],
             answer: 631,
             mascotHint:
-              "2+9=11 viết 1 nhớ 1; 7+5+1=13 viết 3 nhớ 1; 3+2+1=6. Kết quả 631.",
+              "2+9=11 viết 1 nhớ 1; 7+5+1=13 viết 3 nhớ 1; 3+2+1=6. Kết quả là 631.",
           },
         },
         {
@@ -1036,7 +1036,7 @@ export const g2c12 = {
             question: "700 − 285 bằng bao nhiêu?",
             options: [415, 425, 515, 985],
             answer: 415,
-            mascotHint: "10−5=5; mượn tiếp: 9−8=1; 6−2=4. Kết quả 415.",
+            mascotHint: "10−5=5; mượn tiếp: 9−8=1; 6−2=4. Kết quả là 415.",
           },
         },
         {

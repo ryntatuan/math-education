@@ -70,7 +70,7 @@ export const g5c7 = {
             question: "7 + 1 bằng bao nhiêu?",
             options: [7, 8, 9, 10],
             answer: 8,
-            mascotHint: "hàng đơn vị 7 + 1 = 8, viết 8. Kết quả 8."
+            mascotHint: "Ta tính: 7 + 1 = 8."
           }
         },
         {
@@ -248,7 +248,7 @@ export const g5c7 = {
             question: "4 × 5 bằng bao nhiêu?",
             options: [19, 20, 21, 22],
             answer: 20,
-            mascotHint: "hàng đơn vị 4 × 5 = 20, viết 0 nhớ 2. Kết quả 20."
+            mascotHint: "Tính hàng đơn vị: 4 × 5 = 20, viết 0 nhớ 2. Kết quả là 20."
           }
         },
         {
@@ -355,7 +355,7 @@ export const g5c7 = {
             question: "8 × 3 bằng bao nhiêu?",
             options: [4, 23, 24, 25],
             answer: 24,
-            mascotHint: "hàng đơn vị 8 × 3 = 24, viết 4 nhớ 2. Kết quả 24."
+            mascotHint: "Tính hàng đơn vị: 8 × 3 = 24, viết 4 nhớ 2. Kết quả là 24."
           }
         },
         {
@@ -781,7 +781,7 @@ export const g5c7 = {
             question: "31 × 3 bằng bao nhiêu?",
             options: [92, 93, 94, 95],
             answer: 93,
-            mascotHint: "hàng đơn vị 1 × 3 = 3, viết 3. Kết quả 93."
+            mascotHint: "Tính hàng đơn vị: 1 × 3 = 3, viết 3. Kết quả là 93."
           }
         },
         {

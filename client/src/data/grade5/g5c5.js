@@ -475,15 +475,6 @@ export const g5c5 = {
         {
           type: "quiz",
           content: {
-            question: "31 × 3 bằng bao nhiêu?",
-            options: [92, 93, 94, 95],
-            answer: 93,
-            mascotHint: "hàng đơn vị 1 × 3 = 3, viết 3. Kết quả 93."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
             question:
               "Muốn vẽ một đường tròn có bán kính 4 cm, em làm thế nào?",
             options: [

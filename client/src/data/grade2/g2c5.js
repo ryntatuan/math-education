@@ -673,15 +673,6 @@ export const g2c5 = {
         {
           type: "quiz",
           content: {
-            question: "8 + 3 bằng bao nhiêu?",
-            options: [1, 10, 11, 12],
-            answer: 11,
-            mascotHint: "hàng đơn vị 8 + 3 = 11, viết 1 nhớ 1. Kết quả 11.",
-          },
-        },
-        {
-          type: "quiz",
-          content: {
             question:
               "Đường gấp khúc ABCD có AB = 3 cm, BC = 4 cm, CD = 5 cm. Đường gấp khúc dài bao nhiêu?",
             pointLine: {

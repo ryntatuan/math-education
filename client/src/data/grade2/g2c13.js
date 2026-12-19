@@ -193,15 +193,6 @@ export const g2c13 = {
         {
           type: "quiz",
           content: {
-            question: "8 − 5 bằng bao nhiêu?",
-            options: [2, 3, 4, 5],
-            answer: 3,
-            mascotHint: "hàng đơn vị 8 − 5 = 3, viết 3. Kết quả 3."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
             question:
               "Nhóm A có 7 vạch, nhóm B có 4 vạch. Nhóm nào nhiều hơn và nhiều hơn mấy?",
             options: [
@@ -378,15 +369,6 @@ export const g2c13 = {
               remember: true
             },
             text: "Bé tự đặt tính: 3 × 2\nhàng đơn vị 3 × 2 = 6, viết 6\nVậy 3 × 2 = 6."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "1 × 7 bằng bao nhiêu?",
-            options: [6, 7, 8, 9],
-            answer: 7,
-            mascotHint: "hàng đơn vị 1 × 7 = 7, viết 7. Kết quả 7."
           }
         },
         {
@@ -582,15 +564,6 @@ export const g2c13 = {
               remember: true
             },
             text: "Bé tự đặt tính: 4 × 5\nhàng đơn vị 4 × 5 = 20, viết 0 nhớ 2\ncòn nhớ 2 ở hàng cao hơn, viết 2\nVậy 4 × 5 = 20."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "4 × 4 bằng bao nhiêu?",
-            options: [6, 15, 16, 17],
-            answer: 16,
-            mascotHint: "hàng đơn vị 4 × 4 = 16, viết 6 nhớ 1. Kết quả 16."
           }
         },
         {

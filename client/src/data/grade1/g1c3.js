@@ -107,7 +107,7 @@ export const g1c3 = {
             question: "2 + 4 bằng bao nhiêu?",
             options: [5, 6, 7, 8],
             answer: 6,
-            mascotHint: "hàng đơn vị 2 + 4 = 6, viết 6. Kết quả 6."
+            mascotHint: "Ta tính: 2 + 4 = 6."
           }
         },
         {
@@ -222,7 +222,7 @@ export const g1c3 = {
             question: "7 + 1 bằng bao nhiêu?",
             options: [7, 8, 9, 10],
             answer: 8,
-            mascotHint: "hàng đơn vị 7 + 1 = 8, viết 8. Kết quả 8."
+            mascotHint: "Ta tính: 7 + 1 = 8."
           }
         },
         {
@@ -331,7 +331,7 @@ export const g1c3 = {
             question: "4 + 5 bằng bao nhiêu?",
             options: [8, 9, 10, 11],
             answer: 9,
-            mascotHint: "hàng đơn vị 4 + 5 = 9, viết 9. Kết quả 9."
+            mascotHint: "Ta tính: 4 + 5 = 9."
           }
         },
         {
@@ -454,7 +454,7 @@ export const g1c3 = {
             question: "7 + 1 bằng bao nhiêu?",
             options: [7, 8, 9, 10],
             answer: 8,
-            mascotHint: "hàng đơn vị 7 + 1 = 8, viết 8. Kết quả 8."
+            mascotHint: "Ta tính: 7 + 1 = 8."
           }
         },
         {
@@ -591,7 +591,7 @@ export const g1c3 = {
             question: "4 − 1 bằng bao nhiêu?",
             options: [2, 3, 4, 13],
             answer: 3,
-            mascotHint: "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 3."
+            mascotHint: "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 3."
           }
         },
         {
@@ -600,7 +600,7 @@ export const g1c3 = {
             question: "4 − 2 bằng bao nhiêu?",
             options: [1, 2, 3, 4],
             answer: 2,
-            mascotHint: "hàng đơn vị 4 − 2 = 2, viết 2. Kết quả 2."
+            mascotHint: "Ta tính: 4 − 2 = 2."
           }
         },
         {
@@ -705,7 +705,7 @@ export const g1c3 = {
             question: "8 − 1 bằng bao nhiêu?",
             options: [6, 7, 8, 17],
             answer: 7,
-            mascotHint: "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 7."
+            mascotHint: "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 7."
           }
         },
         {
@@ -714,7 +714,7 @@ export const g1c3 = {
             question: "5 − 4 bằng bao nhiêu?",
             options: [1, 2, 3],
             answer: 1,
-            mascotHint: "hàng đơn vị 5 − 4 = 1, viết 1. Kết quả 1."
+            mascotHint: "Ta tính: 5 − 4 = 1."
           }
         },
         {
@@ -900,7 +900,7 @@ export const g1c3 = {
             question: "4 + 2 bằng bao nhiêu?",
             options: [5, 6, 7, 8],
             answer: 6,
-            mascotHint: "hàng đơn vị 4 + 2 = 6, viết 6. Kết quả 6."
+            mascotHint: "Ta tính: 4 + 2 = 6."
           }
         },
         {
@@ -1029,7 +1029,7 @@ export const g1c3 = {
             question: "4 + 3 bằng bao nhiêu?",
             options: [6, 7, 8, 9],
             answer: 7,
-            mascotHint: "hàng đơn vị 4 + 3 = 7, viết 7. Kết quả 7."
+            mascotHint: "Ta tính: 4 + 3 = 7."
           }
         },
         {
@@ -1180,7 +1180,7 @@ export const g1c3 = {
             question: "4 + 4 bằng bao nhiêu?",
             options: [7, 8, 9, 10],
             answer: 8,
-            mascotHint: "hàng đơn vị 4 + 4 = 8, viết 8. Kết quả 8."
+            mascotHint: "Ta tính: 4 + 4 = 8."
           }
         },
         {
@@ -1271,7 +1271,7 @@ export const g1c3 = {
             question: "8 + 1 bằng bao nhiêu?",
             options: [8, 9, 10, 11],
             answer: 9,
-            mascotHint: "hàng đơn vị 8 + 1 = 9, viết 9. Kết quả 9."
+            mascotHint: "Ta tính: 8 + 1 = 9."
           }
         },
         {
@@ -1373,7 +1373,7 @@ export const g1c3 = {
             question: "1 + 1 bằng bao nhiêu?",
             options: [1, 2, 3, 4],
             answer: 2,
-            mascotHint: "hàng đơn vị 1 + 1 = 2, viết 2. Kết quả 2."
+            mascotHint: "Ta tính: 1 + 1 = 2."
           }
         },
         {
@@ -1473,7 +1473,7 @@ export const g1c3 = {
             question: "1 + 8 bằng bao nhiêu?",
             options: [8, 9, 10, 11],
             answer: 9,
-            mascotHint: "hàng đơn vị 1 + 8 = 9, viết 9. Kết quả 9."
+            mascotHint: "Ta tính: 1 + 8 = 9."
           }
         },
         {

@@ -88,7 +88,7 @@ export const g3c6 = {
               6
             ],
             "answer": 4,
-            "mascotHint": "hàng đơn vị 2 × 2 = 4, viết 4. Kết quả 4."
+            "mascotHint": "Tính hàng đơn vị: 2 × 2 = 4, viết 4. Kết quả là 4."
           }
         },
         {
@@ -102,7 +102,7 @@ export const g3c6 = {
               216
             ],
             "answer": 639,
-            "mascotHint": "3 × 3 = 9; 1 × 3 = 3; 2 × 3 = 6. Kết quả 639."
+            "mascotHint": "3 × 3 = 9; 1 × 3 = 3; 2 × 3 = 6. Kết quả là 639."
           }
         },
         {
@@ -116,7 +116,7 @@ export const g3c6 = {
               643
             ],
             "answer": 642,
-            "mascotHint": "1 × 2 = 2; 2 × 2 = 4; 3 × 2 = 6. Kết quả 642."
+            "mascotHint": "1 × 2 = 2; 2 × 2 = 4; 3 × 2 = 6. Kết quả là 642."
           }
         },
         {
@@ -207,7 +207,7 @@ export const g3c6 = {
               13
             ],
             "answer": 12,
-            "mascotHint": "hàng đơn vị 4 × 3 = 12, viết 2 nhớ 1. Kết quả 12."
+            "mascotHint": "Tính hàng đơn vị: 4 × 3 = 12, viết 2 nhớ 1. Kết quả là 12."
           }
         },
         {
@@ -221,7 +221,7 @@ export const g3c6 = {
               638
             ],
             "answer": 648,
-            "mascotHint": "6×3=18 viết 8 nhớ 1; 1×3+1=4; 2×3=6. Kết quả 648."
+            "mascotHint": "6×3=18 viết 8 nhớ 1; 1×3+1=4; 2×3=6. Kết quả là 648."
           }
         },
         {
@@ -235,7 +235,7 @@ export const g3c6 = {
               520
             ],
             "answer": 540,
-            "mascotHint": "5×4=20 viết 0 nhớ 2; 3×4+2=14 viết 4 nhớ 1; 1×4+1=5. Kết quả 540."
+            "mascotHint": "5×4=20 viết 0 nhớ 2; 3×4+2=14 viết 4 nhớ 1; 1×4+1=5. Kết quả là 540."
           }
         },
         {
@@ -321,7 +321,7 @@ export const g3c6 = {
               312
             ],
             "answer": 213,
-            "mascotHint": "6:3=2; 3:3=1; 9:3=3. Kết quả 213."
+            "mascotHint": "6:3=2; 3:3=1; 9:3=3. Kết quả là 213."
           }
         },
         {
@@ -335,7 +335,7 @@ export const g3c6 = {
               343
             ],
             "answer": 243,
-            "mascotHint": "4:2=2; 8:2=4; 6:2=3. Kết quả 243."
+            "mascotHint": "4:2=2; 8:2=4; 6:2=3. Kết quả là 243."
           }
         },
         {
@@ -546,7 +546,7 @@ export const g3c6 = {
               76
             ],
             "answer": 66,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 66."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 66."
           }
         },
         {
@@ -560,7 +560,7 @@ export const g3c6 = {
               57
             ],
             "answer": 55,
-            "mascotHint": "hàng đơn vị 2 + 3 = 5, viết 5. Kết quả 55."
+            "mascotHint": "Tính hàng đơn vị: 2 + 3 = 5, viết 5. Kết quả là 55."
           }
         },
         {
@@ -672,7 +672,7 @@ export const g3c6 = {
               13
             ],
             "answer": 12,
-            "mascotHint": "hàng đơn vị 3 × 4 = 12, viết 2 nhớ 1. Kết quả 12."
+            "mascotHint": "Tính hàng đơn vị: 3 × 4 = 12, viết 2 nhớ 1. Kết quả là 12."
           }
         },
         {
@@ -881,7 +881,7 @@ export const g3c6 = {
               520
             ],
             "answer": 519,
-            "mascotHint": "hàng đơn vị 3 × 3 = 9, viết 9. Kết quả 519."
+            "mascotHint": "Tính hàng đơn vị: 3 × 3 = 9, viết 9. Kết quả là 519."
           }
         },
         {
@@ -895,7 +895,7 @@ export const g3c6 = {
               126
             ],
             "answer": 248,
-            "mascotHint": "4 × 2 = 8; 2 × 2 = 4; 1 × 2 = 2. Kết quả 248."
+            "mascotHint": "4 × 2 = 8; 2 × 2 = 4; 1 × 2 = 2. Kết quả là 248."
           }
         },
         {

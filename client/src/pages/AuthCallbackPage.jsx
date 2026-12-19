@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { CheckCircle2, ArrowRight, Sparkles } from 'lucide-react'
+import { CheckCircle2, XCircle, ArrowRight, Sparkles } from 'lucide-react'
 import MascotIcon from '../components/common/MascotIcon'
 import { supabase } from '../services/supabaseClient'
 import soundManager from '../utils/soundManager'
@@ -9,20 +9,28 @@ import './AuthCallbackPage.css'
 
 export default function AuthCallbackPage() {
   const navigate = useNavigate()
-  const [status, setStatus] = useState('processing') // 'processing' | 'ready' | 'error'
+  const hasOauthError = (() => {
+    const sp = new URLSearchParams(window.location.search || '')
+    const hp = new URLSearchParams((window.location.hash || '').replace(/^#/, ''))
+    return Boolean(sp.get('error') || hp.get('error'))
+  })()
+  const [status, setStatus] = useState(hasOauthError ? 'error' : 'processing') // 'processing' | 'ready' | 'error'
 
   useEffect(() => {
+    if (hasOauthError) return
     const rawSearch = window.location.search || ''
     const rawHash = window.location.hash || ''
     const searchParams = new URLSearchParams(rawSearch)
+    const hashParams = new URLSearchParams(rawHash.replace(/^#/, ''))
     const fromApp = searchParams.get('from') === 'app'
+    let redirectTimer = null
 
     // Xử lý nạp phiên đăng nhập cho Supabase
     const processSession = async () => {
       try {
         if (!supabase) {
           setStatus('ready')
-          setTimeout(() => navigate('/', { replace: true }), 800)
+          redirectTimer = setTimeout(() => navigate('/', { replace: true }), 800)
           return
         }
 
@@ -30,19 +38,27 @@ export default function AuthCallbackPage() {
         const code = searchParams.get('code')
         if (code) {
           const { error } = await supabase.auth.exchangeCodeForSession(code)
-          if (error) console.warn('Web exchangeCode error:', error.message)
+          if (error) {
+            console.warn('Web exchangeCode error:', error.message)
+            setStatus('error')
+            return
+          }
         }
 
         // 2. Kiểm tra hash tokens
         if (rawHash) {
-          const hashParams = new URLSearchParams(rawHash.replace(/^#/, ''))
           const accessToken = hashParams.get('access_token')
           const refreshToken = hashParams.get('refresh_token')
           if (accessToken && refreshToken) {
-            await supabase.auth.setSession({
+            const { error: sessErr } = await supabase.auth.setSession({
               access_token: accessToken,
               refresh_token: refreshToken,
             })
+            if (sessErr) {
+              console.warn('Web setSession error:', sessErr.message)
+              setStatus('error')
+              return
+            }
           }
         }
 
@@ -58,10 +74,9 @@ export default function AuthCallbackPage() {
           }
         } else {
           // Luôn giữ người dùng ở lại Web mượt mà
-          const timer = setTimeout(() => {
+          redirectTimer = setTimeout(() => {
             navigate('/', { replace: true })
           }, 1000)
-          return () => clearTimeout(timer)
         }
       } catch (err) {
         console.error('Lỗi xử lý Auth Callback:', err)
@@ -70,7 +85,10 @@ export default function AuthCallbackPage() {
     }
 
     processSession()
-  }, [navigate])
+    return () => {
+      if (redirectTimer) clearTimeout(redirectTimer)
+    }
+  }, [navigate, hasOauthError])
 
   const handleContinueWeb = () => {
     soundManager.playClick()
@@ -88,11 +106,21 @@ export default function AuthCallbackPage() {
         <div className="callback-mascot-wrapper">
           <MascotIcon size={64} />
           <div className="callback-badge">
-            <CheckCircle2 size={24} color="#10B981" />
+            {status === 'error' ? (
+              <XCircle size={24} color="#EF4444" />
+            ) : (
+              <CheckCircle2 size={24} color="#10B981" />
+            )}
           </div>
         </div>
 
-        <h2>Đăng Nhập Thành Công!</h2>
+        <h2>
+          {status === 'error'
+            ? 'Đăng Nhập Chưa Thành Công'
+            : status === 'processing'
+              ? 'Đang Xác Thực...'
+              : 'Đăng Nhập Thành Công!'}
+        </h2>
 
         <p className="callback-desc">
           {status === 'error'

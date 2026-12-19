@@ -44,6 +44,8 @@ let petSyncDebounceTimer = null;
 let cupSyncDebounceTimer = null;
 // Promise của lần "nhập dữ liệu khách lên tài khoản" đang chạy — xem `autoMigrateGuestDataToCloud`.
 let migrateInFlight = null;
+// Chặn auto-sync ghi đè dữ liệu rỗng lên Cloud nếu lần tải hồ sơ bé trước đó bị lỗi mạng
+const failedLoadChildIds = new Set();
 
 export function setActiveChildIdGetter(fn) {
   activeChildIdGetter = fn;
@@ -231,10 +233,65 @@ export const syncService = {
         return { activeChild };
       }
 
-      // 2. Nếu CHƯA có hồ sơ: Di chuyển toàn bộ tiến độ local của bé lên Cloud
-      const localUserData = getLocalStoreData("toan-vui-user") || {};
-      const localProgressData = getLocalStoreData("toan-vui-progress") || {};
-      const localPetData = getLocalStoreData("toan-vui-pet") || {};
+      // 2. Nếu CHƯA có hồ sơ: Di chuyển toàn bộ tiến độ local/in-memory của bé lên Cloud
+      // (Trên Native ở guest mode, localStorage bị chặn bởi createGuestAwareStorage nên phải ưu tiên Zustand .getState())
+      const memUser = useUserStore.getState();
+      const memProgress = useProgressStore.getState();
+      const memPet = usePetStore.getState();
+      const lsUser = getLocalStoreData("toan-vui-user") || {};
+      const lsProgress = getLocalStoreData("toan-vui-progress") || {};
+      const lsPet = getLocalStoreData("toan-vui-pet") || {};
+
+      const localUserData = {
+        ...lsUser,
+        nickname:
+          memUser.nickname && memUser.nickname !== "Bé Yêu"
+            ? memUser.nickname
+            : lsUser.nickname || memUser.nickname,
+        grade: memUser.grade || lsUser.grade || 1,
+        avatar: memUser.avatar || lsUser.avatar || "👦",
+        unlockedAvatars:
+          memUser.unlockedAvatars?.length > 2
+            ? memUser.unlockedAvatars
+            : lsUser.unlockedAvatars || memUser.unlockedAvatars,
+        level: Math.max(Number(memUser.level) || 1, Number(lsUser.level) || 1),
+        xp: Math.max(Number(memUser.xp) || 0, Number(lsUser.xp) || 0),
+        totalXpForNextLevel:
+          memUser.totalXpForNextLevel || lsUser.totalXpForNextLevel || 100,
+        coins: Math.max(Number(memUser.coins) || 0, Number(lsUser.coins) || 0),
+      };
+      const localProgressData = {
+        ...lsProgress,
+        completedLessons:
+          Object.keys(memProgress.completedLessons || {}).length >=
+          Object.keys(lsProgress.completedLessons || {}).length
+            ? memProgress.completedLessons
+            : lsProgress.completedLessons,
+        exerciseResults:
+          Object.keys(memProgress.exerciseResults || {}).length >=
+          Object.keys(lsProgress.exerciseResults || {}).length
+            ? memProgress.exerciseResults
+            : lsProgress.exerciseResults,
+        currentStreak: Math.max(
+          Number(memProgress.currentStreak) || 0,
+          Number(lsProgress.currentStreak) || 0,
+        ),
+        longestStreak: Math.max(
+          Number(memProgress.longestStreak) || 0,
+          Number(lsProgress.longestStreak) || 0,
+        ),
+        lastActiveDate:
+          memProgress.lastActiveDate || lsProgress.lastActiveDate || null,
+        mathRaceWins: Math.max(
+          Number(memProgress.mathRaceWins) || 0,
+          Number(lsProgress.mathRaceWins) || 0,
+        ),
+        totalGamesPlayed: Math.max(
+          Number(memProgress.totalGamesPlayed) || 0,
+          Number(lsProgress.totalGamesPlayed) || 0,
+        ),
+      };
+      const localPetData = memPet.hasPet ? memPet : lsPet;
 
       // Nếu là tên mặc định guest ('Bé Yêu' / 'Bé Học Giỏi'), ưu tiên lấy tên Google;
       // nếu người dùng đã tự đặt tên riêng từ trước thì giữ nguyên tên đó
@@ -357,8 +414,10 @@ export const syncService = {
         .eq("id", childId)
         .single();
 
-      if (profileErr) {
+      if (profileErr && profileErr.code !== "PGRST116") {
         console.warn("Lỗi đọc child_profiles từ Supabase:", profileErr);
+        failedLoadChildIds.add(childId);
+        return false;
       }
 
       // 2. Tải tiến độ bài học & streak từ Cloud
@@ -368,9 +427,19 @@ export const syncService = {
         .eq("child_id", childId)
         .single();
 
-      if (progressErr) {
+      if (progressErr && progressErr.code !== "PGRST116") {
         console.warn("Lỗi đọc child_progress từ Supabase:", progressErr);
+        failedLoadChildIds.add(childId);
+        return false;
       }
+
+      // Bảo vệ chống ghi đè trắng khi không có row hợp lệ ở cả 2 bảng lỗi mạng
+      if (!childProfile) {
+        console.warn("Không tìm thấy hồ sơ child_profiles cho:", childId);
+        failedLoadChildIds.add(childId);
+        return false;
+      }
+      failedLoadChildIds.delete(childId);
 
       const unlocked =
         childProfile?.unlocked_avatars &&
@@ -397,6 +466,11 @@ export const syncService = {
       const today = localDateKey();
       const isDailyDoneToday =
         dailyChallengeMeta?.date === today && !!dailyChallengeMeta?.completed;
+      const isChestOpenedToday =
+        isDailyDoneToday && !!dailyChallengeMeta?.chestOpened;
+      const chestRewardToday = isChestOpenedToday
+        ? Number(dailyChallengeMeta?.chestReward) || 0
+        : 0;
 
       // Đồng bộ điểm giải đấu tuần từ exercise_results.__league
       const leagueMeta = exerciseResults?.__league;
@@ -405,12 +479,24 @@ export const syncService = {
           ? leagueMeta.userWeeklyXp
           : 0;
 
+      // Khôi phục tier giải đấu hiện tại từ bảng leaderboard (tránh reset về bronze khi đổi máy)
+      let cloudTier = null;
+      try {
+        const { data: lbRow } = await supabase
+          .from("leaderboard")
+          .select("tier")
+          .eq("id", childId)
+          .single();
+        if (lbRow?.tier) cloudTier = lbRow.tier;
+      } catch {}
+
       // Kho cúp Vô Địch: Supabase là NGUỒN THẬT (migration 0022).
       // Chưa chạy migration ⇒ `childProfile.tournament_cups` là `undefined` ⇒ 0-0-0, không lỗi.
       const cloudCups = childProfile?.tournament_cups || {};
 
       useLeagueStore.setState({
         userWeeklyXp: cloudLeagueXp,
+        ...(cloudTier ? { currentTier: cloudTier } : {}),
         cups: {
           gold: Number(cloudCups.gold) || 0,
           silver: Number(cloudCups.silver) || 0,
@@ -426,18 +512,114 @@ export const syncService = {
         lastActiveDate: progress?.last_active_date || null,
         dailyChallengeCompleted: isDailyDoneToday,
         dailyChallengeDate: isDailyDoneToday ? today : null,
+        dailyChallengeChestOpened: isChestOpenedToday,
+        dailyChallengeChestReward: chestRewardToday,
         mathRaceWins: Number(progress?.math_race_wins) || 0,
         totalGamesPlayed: Number(progress?.total_games_played) || 0,
       });
 
+      // 2b. Tải Sổ tay lỗi sai chưa thuộc từ `child_mistakes` (tránh mất khi đổi thiết bị)
+      try {
+        const { data: cloudMistakes, error: mistakesErr } = await supabase
+          .from("child_mistakes")
+          .select("*")
+          .eq("child_id", childId)
+          .eq("mastered", false)
+          .order("next_review_date", { ascending: true });
+        if (!mistakesErr && Array.isArray(cloudMistakes)) {
+          const unpackVisualDisplay = (raw) => {
+            if (!raw) return { visualDisplay: null, dots: null, type: null };
+            let parsed = raw;
+            if (typeof raw === "string") {
+              const trimmed = raw.trim();
+              if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+                try {
+                  parsed = JSON.parse(trimmed);
+                } catch {
+                  return { visualDisplay: raw, dots: null, type: null };
+                }
+              } else {
+                return { visualDisplay: raw, dots: null, type: null };
+              }
+            }
+            if (
+              parsed &&
+              typeof parsed === "object" &&
+              parsed.__kind === "dotCards" &&
+              parsed.dots
+            ) {
+              return {
+                visualDisplay: null,
+                dots: parsed.dots,
+                type: "dotCards",
+              };
+            }
+            return { visualDisplay: parsed, dots: null, type: null };
+          };
+
+          const mappedMistakes = cloudMistakes.map((row) => {
+            const unpacked = unpackVisualDisplay(row.visual_display);
+            return {
+              id:
+                row.id || `mst_cloud_${Math.random().toString(36).slice(2, 8)}`,
+              dbId: row.id,
+              question: row.question,
+              options: row.options || [],
+              answer: row.answer,
+              hint: row.hint || "Hãy suy nghĩ cẩn thận từng bước nhé!",
+              explanation: row.explanation || `Đáp án đúng là: ${row.answer}`,
+              visualDisplay: unpacked.visualDisplay,
+              dots: unpacked.dots,
+              type: unpacked.type,
+              grade: row.grade || 1,
+              stage: row.stage || 1,
+              failedCount: row.failed_count || 1,
+              nextReviewDate: row.next_review_date || localDateKey(),
+              mastered: !!row.mastered,
+            };
+          });
+          if (mappedMistakes.length > 0) {
+            const currentQueue = useProgressStore.getState().mistakesQueue || [];
+            // Merge giữ các thuộc tính local (`dots`, `type`, `ref`) nếu trùng dbId
+            const localByDbId = new Map(
+              currentQueue.filter((m) => m.dbId).map((m) => [m.dbId, m]),
+            );
+            const cloudDbIds = new Set(mappedMistakes.map((cm) => cm.dbId));
+            const mergedActive = mappedMistakes.map((cm) => {
+              const local = localByDbId.get(cm.dbId);
+              return local
+                ? {
+                    ...cm,
+                    dots: cm.dots ?? local.dots ?? null,
+                    type: cm.type ?? local.type ?? null,
+                    ref: local.ref ?? null,
+                    topic: local.topic ?? null,
+                  }
+                : cm;
+            });
+            // Giữ lại các mục đã thuộc (`mastered: true`) đang có ở local thay vì ghi đè xoá mất
+            const localMastered = currentQueue.filter(
+              (m) => m.mastered && (!m.dbId || !cloudDbIds.has(m.dbId)),
+            );
+            useProgressStore.setState({
+              mistakesQueue: [...mergedActive, ...localMastered],
+            });
+          }
+        }
+      } catch (e) {
+        console.warn("Lỗi tải child_mistakes:", e?.message);
+      }
+
       // 3. Tải thú cưng
-      const { data: pet } = await supabase
+      const { data: pet, error: petErr } = await supabase
         .from("child_pets")
         .select("*")
         .eq("child_id", childId)
         .single();
 
-      if (pet && pet.has_pet) {
+      if (petErr && petErr.code !== "PGRST116") {
+        console.warn("Lỗi đọc child_pets từ Supabase:", petErr);
+      } else if (pet && pet.has_pet) {
         const fedTime =
           typeof pet.last_fed_time === "string"
             ? Date.parse(pet.last_fed_time)
@@ -503,6 +685,15 @@ export const syncService = {
    */
   async saveCurrentProgressToCloud(childId) {
     if (!isSupabaseConfigured() || !supabase || !childId) return;
+
+    if (!isSupabaseConfigured() || !supabase || !childId) return;
+    if (failedLoadChildIds.has(childId)) {
+      console.warn(
+        "Bỏ qua đồng bộ lên Cloud vì lần tải hồ sơ trước bị lỗi:",
+        childId,
+      );
+      return;
+    }
 
     const userState = useUserStore.getState();
     const progressState = useProgressStore.getState();

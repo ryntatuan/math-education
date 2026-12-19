@@ -207,7 +207,7 @@ export const g3c16 = {
             question: "7 × 6 bằng bao nhiêu?",
             options: [2, 41, 42, 43],
             answer: 42,
-            mascotHint: "hàng đơn vị 7 × 6 = 42, viết 2 nhớ 4. Kết quả 42."
+            mascotHint: "Tính hàng đơn vị: 7 × 6 = 42, viết 2 nhớ 4. Kết quả là 42."
           }
         },
         {
@@ -314,7 +314,7 @@ export const g3c16 = {
             question: "6 × 9 bằng bao nhiêu?",
             options: [4, 53, 54, 55],
             answer: 54,
-            mascotHint: "hàng đơn vị 6 × 9 = 54, viết 4 nhớ 5. Kết quả 54."
+            mascotHint: "Tính hàng đơn vị: 6 × 9 = 54, viết 4 nhớ 5. Kết quả là 54."
           }
         },
         {
@@ -505,7 +505,7 @@ export const g3c16 = {
             question: "7 × 2 bằng bao nhiêu?",
             options: [4, 13, 14, 15],
             answer: 14,
-            mascotHint: "hàng đơn vị 7 × 2 = 14, viết 4 nhớ 1. Kết quả 14."
+            mascotHint: "Tính hàng đơn vị: 7 × 2 = 14, viết 4 nhớ 1. Kết quả là 14."
           }
         },
         {
@@ -690,7 +690,7 @@ export const g3c16 = {
             question: "3 × 4 bằng bao nhiêu?",
             options: [2, 11, 12, 13],
             answer: 12,
-            mascotHint: "hàng đơn vị 3 × 4 = 12, viết 2 nhớ 1. Kết quả 12."
+            mascotHint: "Tính hàng đơn vị: 3 × 4 = 12, viết 2 nhớ 1. Kết quả là 12."
           }
         },
         {

@@ -376,15 +376,6 @@ export const g3c3 = {
         {
           type: "quiz",
           content: {
-            question: "4 × 2 bằng bao nhiêu?",
-            options: [7, 8, 9, 10],
-            answer: 8,
-            mascotHint: "hàng đơn vị 4 × 2 = 8, viết 8. Kết quả 8."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
             question: "Hình tròn có bán kính 4 cm. Đường kính dài bao nhiêu?",
             options: ["2 cm", "4 cm", "8 cm", "16 cm"],
             answer: "8 cm",

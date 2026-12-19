@@ -145,7 +145,7 @@ export const MATH_STORIES = [
           'Nhìn kìa! Rương ngọc trai phát sáng có ổ khóa mật mã hình học: "Khối nào có 6 mặt đều là hình vuông bằng nhau?". Giúp tớ chọn đúng để mở rương nào!',
         question: {
           prompt: 'Khối có 6 mặt đều là hình vuông là:',
-          options: ['Khối lập phương', 'Khối chữ nhật', 'Khối trụ', 'Khối cầu'],
+          options: ['Khối lập phương', 'Khối hộp chữ nhật', 'Khối trụ', 'Khối cầu'],
           answer: 'Khối lập phương',
           hint: 'Giống như viên xúc xắc đồ chơi của bé vậy!',
           successMessage: 'Keng! Rương ngọc trai đã mở, tỏa ánh sáng lung linh khắp đại dương! 💎🐬',
@@ -355,9 +355,9 @@ export const MATH_STORIES = [
         character: '🦉',
         characterName: 'Thám Tử Cú Mèo',
         dialogue:
-          'Manh mối thứ nhất khắc trên tảng đá cổ: "Một hình có 3 cạnh và 3 đỉnh nhọn". Đố bé đó là hình gì?',
+          'Manh mối thứ nhất khắc trên tảng đá cổ: "Một hình có 3 cạnh và 3 đỉnh". Đố bé đó là hình gì?',
         question: {
-          prompt: 'Hình có 3 cạnh và 3 góc nhọn là:',
+          prompt: 'Hình có 3 cạnh và 3 góc là:',
           options: ['Hình vuông', 'Hình tam giác', 'Hình tròn', 'Hình chữ nhật'],
           answer: 'Hình tam giác',
           hint: 'Tam nghĩa là ba đó bé!',
@@ -417,7 +417,7 @@ export const MATH_STORIES = [
     ageRange: 'Lớp 3 - 4',
     gradeLevel: 3,
     topic: 'Diện tích hình chữ nhật, nhân chia số lớn & bảng cửu chương',
-    description: 'Vượt qua 4 tầng Tháp Phép Thuật, giải cứu chú Rồng Con bị phong ấn!',
+    description: 'Vượt qua 3 tầng Tháp Phép Thuật, giải cứu chú Rồng Con bị phong ấn!',
     rewardCoins: 65,
     rewardXp: 130,
     scenes: [
@@ -601,8 +601,8 @@ export const MATH_STORIES = [
           'Khối pin lượng tử A có dung lượng 4,75 Gigawatt, khối pin B có dung lượng 3,25 Gigawatt. Tổng năng lượng của hai khối pin là bao nhiêu?',
         question: {
           prompt: '4,75 + 3,25 = ?',
-          options: [7, 7.5, 8, 8.2],
-          answer: 8,
+          options: ['7', '7,5', '8', '8,2'],
+          answer: '8',
           hint: '0,75 + 0,25 = 1,00; 4 + 3 + 1 = 8,0 (tức là 8)!',
           successMessage: 'Hoàn hảo! Tổng năng lượng đạt đúng 8 Gigawatt! Cổng thời gian phát sáng! ⚡🔋',
         },

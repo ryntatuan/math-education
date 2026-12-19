@@ -561,8 +561,17 @@ const useLeagueStore = create(
             (t) => t.id === currentTier,
           );
 
-          const standings = get().getStandings(customName, customAvatar);
-          const userRank = standings.findIndex((p) => p.isUser) + 1;
+          const endedAt = new Date(new Date(end).getTime() - 1000);
+          const standings = get().getStandings(
+            customName,
+            customAvatar,
+            undefined,
+            endedAt,
+          );
+          const userRank =
+            standings.userRank > 0
+              ? standings.userRank
+              : standings.findIndex((p) => p.isUser) + 1;
 
           let nextTier = currentTier;
           let status = "stayed";
@@ -657,6 +666,9 @@ const useLeagueStore = create(
             userWeeklyXp: 0,
             lastPromotionStatus: status,
           });
+          try {
+            useProgressStore.getState().setLeagueXp?.(0);
+          } catch {}
 
           // Reset điểm 10 bot của tier mới về 0 trên Supabase cho tuần mới
           if (isSupabaseConfigured() && supabase) {
@@ -731,10 +743,15 @@ const useLeagueStore = create(
        * - Học ngẫu nhiên trong ngày và dừng lại sau 21:00
        * - Người thật có điểm cao hơn bot sẽ xếp trên bot và thay thế vị trí bot
        */
-      getStandings: (customName, customAvatar, currentChildId) => {
+      getStandings: (
+        customName,
+        customAvatar,
+        currentChildId,
+        referenceDate = new Date(),
+      ) => {
         const { userWeeklyXp, cloudPlayers, currentTier } = get();
         const tier = currentTier || "bronze";
-        const dynamicBots = getTierDynamicBots(tier);
+        const dynamicBots = getTierDynamicBots(tier, referenceDate);
 
         let userName = customName;
         let userAvatar = customAvatar;

@@ -67,8 +67,10 @@ export default function Sidebar() {
             type="button"
             className={`sidebar-sound-btn ${soundEnabled ? 'active' : 'muted'}`}
             onClick={() => {
-              toggleSound()
-              soundManager.playClick()
+              const nextEnabled = !soundEnabled;
+              toggleSound();
+              soundManager.setSoundEnabled(nextEnabled);
+              if (nextEnabled) soundManager.playClick();
             }}
             title={soundEnabled ? 'Tắt âm thanh hiệu ứng' : 'Bật âm thanh hiệu ứng'}
           >

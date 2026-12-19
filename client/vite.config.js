@@ -3,6 +3,30 @@ import react from "@vitejs/plugin-react";
 
 // https://vite.dev/config/
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("framer-motion")) return "vendor-motion";
+            if (id.includes("@supabase")) return "vendor-supabase";
+            if (id.includes("lucide-react")) return "vendor-lucide";
+            if (
+              id.includes("react-dom") ||
+              id.includes("react-router") ||
+              id.includes("/react/")
+            )
+              return "vendor-react";
+          }
+          if (id.includes("/src/data/grade1")) return "curriculum-g1";
+          if (id.includes("/src/data/grade2")) return "curriculum-g2";
+          if (id.includes("/src/data/grade3")) return "curriculum-g3";
+          if (id.includes("/src/data/grade4")) return "curriculum-g4";
+          if (id.includes("/src/data/grade5")) return "curriculum-g5";
+        },
+      },
+    },
+  },
   // Port cố định để không tranh chấp với Admin Portal (admin/ chạy ở 5174).
   // Không dùng strictPort: nếu 5173 bận thì Vite tự nhảy port thay vì báo lỗi.
   server: { port: 5173 },

@@ -9,7 +9,8 @@ import GoogleIcon from "../components/common/GoogleIcon";
 import useUserStore from "../store/useUserStore";
 import useLeagueStore from "../store/useLeagueStore";
 import useProgressStore from "../store/useProgressStore";
-import { demBaiDaHoc } from "../data/curriculum";
+import curriculum, { demBaiDaHoc } from "../data/curriculum";
+import { isIOS } from "../utils/deviceHelper";
 import useAuthStore from "../store/useAuthStore";
 import soundManager from "../utils/soundManager";
 import { APP_VERSION } from "../config/appVersion";
@@ -68,7 +69,7 @@ const BADGES_DATA = [
 ];
 
 function ApkDownloadBanner({ isWeb }) {
-  if (!isWeb) return null;
+  if (!isWeb || isIOS()) return null;
   return (
     <motion.div
       className="profile-apk-download-card"
@@ -140,14 +141,16 @@ export default function ProfilePage() {
 
   const [isEditingName, setIsEditingName] = useState(false);
   const [tempName, setTempName] = useState(nickname);
+  const [prevNickname, setPrevNickname] = useState(nickname);
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
 
-  // Đồng bộ tempName khi nickname thay đổi
-  useEffect(() => {
+  // Đồng bộ tempName khi nickname thay đổi (tránh setState trong useEffect)
+  if (nickname !== prevNickname) {
+    setPrevNickname(nickname);
     if (!isEditingName) {
       setTempName(nickname);
     }
-  }, [nickname, isEditingName]);
+  }
 
   // Calculate total stars
   //
@@ -168,7 +171,15 @@ export default function ProfilePage() {
     if (badgeId === "perfect_quiz")
       return Object.values(completedLessons).some((l) => l.stars === 3);
     if (badgeId === "math_race_win") return (mathRaceWins || 0) >= 1;
-    if (badgeId === "grade_master") return totalLessonsDone >= 8;
+    if (badgeId === "grade_master") {
+      return curriculum.grades.some((gr) => {
+        const allLessons = (gr.chapters || []).flatMap((c) => c.lessons || []);
+        return (
+          allLessons.length > 0 &&
+          allLessons.every((l) => Boolean(completedLessons[l.id]))
+        );
+      });
+    }
     return false;
   };
 
@@ -378,11 +389,28 @@ export default function ProfilePage() {
                   type="text"
                   value={tempName}
                   onChange={(e) => setTempName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleSaveName();
+                    if (e.key === "Escape") {
+                      setTempName(nickname);
+                      setIsEditingName(false);
+                    }
+                  }}
                   maxLength={20}
                   autoFocus
                 />
                 <Button variant="primary" size="sm" onClick={handleSaveName}>
                   Lưu
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setTempName(nickname);
+                    setIsEditingName(false);
+                  }}
+                >
+                  Hủy
                 </Button>
               </div>
             )}

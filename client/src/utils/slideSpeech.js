@@ -22,7 +22,27 @@ export function planSlideSpeech(slide) {
   if (!slide) return "";
   const c = slide.content ?? {};
 
-  if (slide.type === "quiz") return c.question || "";
+  if (
+    slide.type === "quiz" ||
+    slide.type === "multiQuiz" ||
+    slide.type === "buildExpression" ||
+    slide.type === "matchPairs" ||
+    slide.type === "typeAnswer" ||
+    slide.type === "numberLineAnswer"
+  ) {
+    return c.question || "";
+  }
+  if (slide.type === "dialogue") {
+    const lines = [];
+    if (c.title) lines.push(c.title);
+    if (Array.isArray(c.dialogueList)) {
+      c.dialogueList.forEach((d) => {
+        if (d?.text) lines.push(`${d.name || d.character || ""}: ${d.text}`);
+      });
+    }
+    if (c.question) lines.push(c.question);
+    return lines.filter(Boolean).join(". ");
+  }
   if (slide.type === "story") return c.text || "";
 
   if (slide.type === "visual") {
@@ -38,6 +58,9 @@ export function planSlideSpeech(slide) {
     const parts = [c.title];
     if (showExplanation) parts.push(explanationText);
     if (showRule) parts.push(ruleText);
+    if (Array.isArray(c.steps) && c.steps.length > 0) {
+      parts.push(c.steps.join(". "));
+    }
     if (c.points) parts.push(c.points.join(". "));
     if (c.example) {
       const ex = c.example;

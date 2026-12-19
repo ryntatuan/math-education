@@ -28,13 +28,10 @@ export default function DownloadAppModal() {
   const { isOpen, closeDownloadModal } = useDownloadModalStore();
   const [copied, setCopied] = useState(false);
   const [apkMeta, setApkMeta] = useState(null);
-  const [activeOS, setActiveOS] = useState("android");
+  const [activeOS, setActiveOS] = useState(() => (isIOS() ? "ios" : "android"));
 
   useEffect(() => {
     if (!isOpen || Capacitor.isNativePlatform()) return;
-    // Auto-detect user OS on modal open
-    setActiveOS(isIOS() ? "ios" : "android");
-
     // 🔴 Lấy thông tin APK từ BẢN PHÁT HÀNH MỚI NHẤT trên GitHub, KHÔNG đọc file trong repo.
     // VÌ SAO (2026-09-28): đường dẫn `/downloads/ToanVui.apk` nay là chuyển tiếp sang APK của
     // bản phát hành mới nhất (xem `vercel.json`) — GitHub Actions tự build mỗi lần push, nên
@@ -78,8 +75,23 @@ export default function DownloadAppModal() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      // Fallback textarea cho WebView / HTTP không có navigator.clipboard
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = textToCopy;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2500);
+        }
+      } catch {
+        setCopied(false);
+      }
     }
   };
 

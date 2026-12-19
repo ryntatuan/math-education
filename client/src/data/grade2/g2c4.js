@@ -139,7 +139,7 @@ export const g2c4 = {
             question: "6 + 5 bằng bao nhiêu?",
             options: [1, 10, 11, 12],
             answer: 11,
-            mascotHint: "hàng đơn vị 6 + 5 = 11, viết 1 nhớ 1. Kết quả 11.",
+            mascotHint: "Ta tính: 6 + 5 = 11.",
           },
         },
         {
@@ -148,7 +148,7 @@ export const g2c4 = {
             question: "27 + 5 bằng bao nhiêu?",
             options: [22, 30, 32, 33],
             answer: 32,
-            mascotHint: "7 + 5 = 12, viết 2 nhớ 1. 2 + 1 = 3. Kết quả 32.",
+            mascotHint: "7 + 5 = 12, viết 2 nhớ 1. 2 + 1 = 3. Kết quả là 32.",
           },
         },
         {
@@ -168,7 +168,7 @@ export const g2c4 = {
             question: "48 + 4 bằng bao nhiêu?",
             options: [42, 43, 52, 512],
             answer: 52,
-            mascotHint: "8 + 4 = 12 viết 2 nhớ 1; 4 thêm 1 bằng 5. Kết quả 52.",
+            mascotHint: "8 + 4 = 12 viết 2 nhớ 1; 4 thêm 1 bằng 5. Kết quả là 52.",
           },
         },
         {
@@ -280,7 +280,7 @@ export const g2c4 = {
             question: "58 + 7 bằng bao nhiêu?",
             options: [55, 64, 65, 66],
             answer: 65,
-            mascotHint: "8 + 7 = 15 viết 5 nhớ 1; 5 thêm 1 bằng 6. Kết quả 65.",
+            mascotHint: "8 + 7 = 15 viết 5 nhớ 1; 5 thêm 1 bằng 6. Kết quả là 65.",
           },
         },
         {
@@ -289,7 +289,7 @@ export const g2c4 = {
             question: "36 + 8 bằng bao nhiêu?",
             options: [34, 42, 44, 46],
             answer: 44,
-            mascotHint: "6 + 8 = 14, viết 4 nhớ 1. 3 + 1 = 4. Kết quả 44.",
+            mascotHint: "6 + 8 = 14, viết 4 nhớ 1. 3 + 1 = 4. Kết quả là 44.",
           },
         },
         {
@@ -298,7 +298,7 @@ export const g2c4 = {
             question: "45 + 9 bằng bao nhiêu?",
             options: [44, 53, 54, 55],
             answer: 54,
-            mascotHint: "5 + 9 = 14, viết 4 nhớ 1. 4 + 1 = 5. Kết quả 54.",
+            mascotHint: "5 + 9 = 14, viết 4 nhớ 1. 4 + 1 = 5. Kết quả là 54.",
           },
         },
         {
@@ -414,7 +414,7 @@ export const g2c4 = {
             question: "47 + 39 bằng bao nhiêu?",
             options: [76, 85, 86, 87],
             answer: 86,
-            mascotHint: "7 + 9 = 16 viết 6 nhớ 1; 4 + 3 + 1 = 8. Kết quả 86.",
+            mascotHint: "7 + 9 = 16 viết 6 nhớ 1; 4 + 3 + 1 = 8. Kết quả là 86.",
           },
         },
         {
@@ -423,7 +423,7 @@ export const g2c4 = {
             question: "38 + 25 bằng bao nhiêu?",
             options: [53, 60, 63, 613],
             answer: 63,
-            mascotHint: "8 + 5 = 13 viết 3 nhớ 1; 3 + 2 + 1 = 6. Kết quả 63.",
+            mascotHint: "8 + 5 = 13 viết 3 nhớ 1; 3 + 2 + 1 = 6. Kết quả là 63.",
           },
         },
         {
@@ -432,7 +432,7 @@ export const g2c4 = {
             question: "47 + 18 bằng bao nhiêu?",
             options: [55, 59, 65, 66],
             answer: 65,
-            mascotHint: "7 + 8 = 15 viết 5 nhớ 1; 4 + 1 + 1 = 6. Kết quả 65.",
+            mascotHint: "7 + 8 = 15 viết 5 nhớ 1; 4 + 1 + 1 = 6. Kết quả là 65.",
           },
         },
         {
@@ -533,7 +533,7 @@ export const g2c4 = {
             question: "46 + 38 bằng bao nhiêu?",
             options: [74, 83, 84, 85],
             answer: 84,
-            mascotHint: "6 + 8 = 14 viết 4 nhớ 1; 4 + 3 + 1 = 8. Kết quả 84.",
+            mascotHint: "6 + 8 = 14 viết 4 nhớ 1; 4 + 3 + 1 = 8. Kết quả là 84.",
           },
         },
         {
@@ -639,7 +639,7 @@ export const g2c4 = {
             question: "68 + 24 bằng bao nhiêu?",
             options: [82, 91, 92, 93],
             answer: 92,
-            mascotHint: "8 + 4 = 12 viết 2 nhớ 1; 6 + 2 + 1 = 9. Kết quả 92.",
+            mascotHint: "8 + 4 = 12 viết 2 nhớ 1; 6 + 2 + 1 = 9. Kết quả là 92.",
           },
         },
         {
@@ -648,7 +648,7 @@ export const g2c4 = {
             question: "56 + 27 bằng bao nhiêu?",
             options: [73, 82, 83, 84],
             answer: 83,
-            mascotHint: "6 + 7 = 13 viết 3 nhớ 1; 5 + 2 + 1 = 8. Kết quả 83.",
+            mascotHint: "6 + 7 = 13 viết 3 nhớ 1; 5 + 2 + 1 = 8. Kết quả là 83.",
           },
         },
         {
@@ -657,7 +657,7 @@ export const g2c4 = {
             question: "19 + 19 bằng bao nhiêu?",
             options: [28, 38, 39, 219],
             answer: 38,
-            mascotHint: "9 + 9 = 18 viết 8 nhớ 1; 1 + 1 + 1 = 3. Kết quả 38.",
+            mascotHint: "9 + 9 = 18 viết 8 nhớ 1; 1 + 1 + 1 = 3. Kết quả là 38.",
           },
         },
         {
@@ -778,7 +778,7 @@ export const g2c4 = {
             options: [43, 45, 46, 55],
             answer: 45,
             mascotHint:
-              "Mượn 1 chục: 14 − 9 = 5, viết 5; 5 bớt 1 còn 4. Kết quả 45.",
+              "Mượn 1 chục: 14 − 9 = 5, viết 5; 5 bớt 1 còn 4. Kết quả là 45.",
           },
         },
         {
@@ -787,7 +787,7 @@ export const g2c4 = {
             question: "32 − 7 bằng bao nhiêu?",
             options: [24, 25, 26, 35],
             answer: 25,
-            mascotHint: "Mượn 1 chục: 12 − 7 = 5; 3 bớt 1 còn 2. Kết quả 25.",
+            mascotHint: "Mượn 1 chục: 12 − 7 = 5; 3 bớt 1 còn 2. Kết quả là 25.",
           },
         },
         {
@@ -796,7 +796,7 @@ export const g2c4 = {
             question: "43 − 6 bằng bao nhiêu?",
             options: [36, 37, 38, 47],
             answer: 37,
-            mascotHint: "13 − 6 = 7; 4 bớt 1 còn 3. Kết quả 37.",
+            mascotHint: "13 − 6 = 7; 4 bớt 1 còn 3. Kết quả là 37.",
           },
         },
         {
@@ -919,7 +919,7 @@ export const g2c4 = {
             question: "63 − 27 bằng bao nhiêu?",
             options: [16, 36, 44, 46],
             answer: 36,
-            mascotHint: "13 − 7 = 6; 6 bớt 1 còn 5, rồi 5 − 2 = 3. Kết quả 36.",
+            mascotHint: "13 − 7 = 6; 6 bớt 1 còn 5, rồi 5 − 2 = 3. Kết quả là 36.",
           },
         },
         {
@@ -1047,7 +1047,7 @@ export const g2c4 = {
             question: "81 − 46 bằng bao nhiêu?",
             options: [35, 43, 45, 47],
             answer: 35,
-            mascotHint: "11 − 6 = 5; 8 bớt 1 còn 7, rồi 7 − 4 = 3. Kết quả 35.",
+            mascotHint: "11 − 6 = 5; 8 bớt 1 còn 7, rồi 7 − 4 = 3. Kết quả là 35.",
           },
         },
         {
@@ -1056,7 +1056,7 @@ export const g2c4 = {
             question: "52 − 27 bằng bao nhiêu?",
             options: [25, 35, 39, 79],
             answer: 25,
-            mascotHint: "12 − 7 = 5; 4 − 2 = 2. Kết quả 25.",
+            mascotHint: "12 − 7 = 5; 4 − 2 = 2. Kết quả là 25.",
           },
         },
         {
@@ -1065,7 +1065,7 @@ export const g2c4 = {
             question: "63 − 45 bằng bao nhiêu?",
             options: [18, 22, 28, 108],
             answer: 18,
-            mascotHint: "13 − 5 = 8; 6 bớt 1 còn 5, 5 − 4 = 1. Kết quả 18.",
+            mascotHint: "13 − 5 = 8; 6 bớt 1 còn 5, 5 − 4 = 1. Kết quả là 18.",
           },
         },
         {
@@ -1180,7 +1180,7 @@ export const g2c4 = {
             question: "74 − 28 bằng bao nhiêu?",
             options: [44, 46, 54, 56],
             answer: 46,
-            mascotHint: "14 − 8 = 6; 7 bớt 1 còn 6, 6 − 2 = 4. Kết quả 46.",
+            mascotHint: "14 − 8 = 6; 7 bớt 1 còn 6, 6 − 2 = 4. Kết quả là 46.",
           },
         },
         {
@@ -1315,7 +1315,7 @@ export const g2c4 = {
             question: "53 + 8 bằng bao nhiêu?",
             options: [51, 60, 61, 62],
             answer: 61,
-            mascotHint: "hàng đơn vị 3 + 8 = 11, viết 1 nhớ 1. Kết quả 61.",
+            mascotHint: "Tính hàng đơn vị: 3 + 8 = 11, viết 1 nhớ 1. Kết quả là 61.",
           },
         },
         {
@@ -1324,7 +1324,7 @@ export const g2c4 = {
             question: "47 + 8 bằng bao nhiêu?",
             options: [45, 54, 55, 56],
             answer: 55,
-            mascotHint: "7 + 8 = 15 viết 5 nhớ 1; 4 thêm 1 bằng 5. Kết quả 55.",
+            mascotHint: "7 + 8 = 15 viết 5 nhớ 1; 4 thêm 1 bằng 5. Kết quả là 55.",
           },
         },
         {

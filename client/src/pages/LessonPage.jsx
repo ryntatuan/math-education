@@ -19,6 +19,7 @@ import {
   baoDangTrongBaiHoc,
   ngheNoiDung,
   taiNoiDung,
+  taiSlidesLop,
 } from "../data/contentSource";
 import soundManager from "../utils/soundManager";
 import speechHelper from "../utils/speechHelper";
@@ -107,8 +108,30 @@ export default function LessonPage() {
   const { completeLesson, recordMistake, progressQuest, completedLessons } =
     useProgressStore();
 
+  const [triedGrades, setTriedGrades] = useState({});
   const found = findLesson(lessonId);
   const coBaiHoc = Boolean(found);
+  const gradeIdForLesson = found?.grade?.id ?? null;
+  const lessonSlidesLen = found?.lesson?.slides?.length ?? 0;
+  const isLazyLoadingSlides =
+    coBaiHoc &&
+    lessonSlidesLen === 0 &&
+    gradeIdForLesson !== null &&
+    !triedGrades[gradeIdForLesson];
+
+  // Khi dùng dữ liệu tĩnh (manifest nhẹ), tự nạp lười slides của đúng lớp chứa bài đang mở.
+  useEffect(() => {
+    if (!isLazyLoadingSlides || gradeIdForLesson === null) return;
+    let cancelled = false;
+    taiSlidesLop(gradeIdForLesson).finally(() => {
+      if (!cancelled) {
+        setTriedGrades((prev) => ({ ...prev, [gradeIdForLesson]: true }));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isLazyLoadingSlides, gradeIdForLesson]);
 
   // Đang trong bài thì `contentSource` KHÔNG được đổi cây rồi bắt app render lại —
   // bé sẽ bị đẩy về slide 1 giữa bài. Khai lúc vào, gỡ lúc ra.
@@ -151,7 +174,7 @@ export default function LessonPage() {
   const [currentSlide, setCurrentSlide] = useState(0);
   // GĐ 2b — mốc bắt đầu làm câu hỏi của slide hiện tại, dùng để tính `ms`
   // gửi lên `question_attempts`. Sang slide khác thì tính lại.
-  const slideStartedAt = useRef(Date.now());
+  const slideStartedAt = useRef(0);
   useEffect(() => {
     slideStartedAt.current = Date.now();
     // Đợt 5.1 — bé tới slide nào (biết bé dừng lại ở đâu). Không chặn giao diện.
@@ -303,6 +326,18 @@ export default function LessonPage() {
   //    Xảy ra thật khi một dòng `content_lessons` có `payload = null` hoặc
   //    `payload.slides = []` — đúng thứ một lệnh `UPDATE`/`INSERT` tay trong SQL
   //    Editor tạo ra được, và cũng là trạng thái của một bài vừa bị rút nội dung.
+  if (isLazyLoadingSlides) {
+    return (
+      <div className="page-empty">
+        <span style={{ fontSize: "3rem" }}>📖</span>
+        <h2>Đang tải bài học…</h2>
+        <p style={{ maxWidth: 420, textAlign: "center", opacity: 0.75 }}>
+          Chờ một chút xíu nhé!
+        </p>
+      </div>
+    );
+  }
+
   if (totalSlides === 0) {
     return (
       <div className="page-empty">
@@ -421,15 +456,33 @@ export default function LessonPage() {
    * `dapAn` truyền vào CHỈ ĐỂ GHI SỔ câu sai (hiển thị lại cho bé ôn) — luật chấm vẫn nằm ở
    * `lesson/answerLogic.js`, không nằm ở đây.
    */
-  const handleInteractiveAnswer = ({ isCorrect, dapAn }) => {
+  const handleInteractiveAnswer = ({ isCorrect, dapAn, savedState }) => {
     setInteractiveDone(true);
 
-    // Chặn quay lại slide cũ để nhận thưởng / ghi trùng recordAttempt nhiều lần.
-    if (quizAnswers[currentSlide]) return;
+    // Chặn quay lại slide cũ để nhận thưởng / ghi trùng recordAttempt nhiều lần,
+    // nhưng vẫn lưu lại savedState mới nhất & phát tiếng chúc mừng khi làm lại đúng.
+    if (quizAnswers[currentSlide]) {
+      if (savedState !== undefined) {
+        setQuizAnswers((prev) => ({
+          ...prev,
+          [currentSlide]: {
+            ...prev[currentSlide],
+            savedState,
+          },
+        }));
+      }
+      if (isCorrect) soundManager.playCorrect();
+      else soundManager.playWrong();
+      return;
+    }
 
     setQuizAnswers((prev) => ({
       ...prev,
-      [currentSlide]: { answer: dapAn ?? null, correct: isCorrect },
+      [currentSlide]: {
+        answer: dapAn ?? null,
+        correct: isCorrect,
+        savedState: savedState ?? null,
+      },
     }));
 
     const questionRef = `lesson:${lessonId}:${currentSlide}`;
@@ -466,6 +519,7 @@ export default function LessonPage() {
 
   const canGoNext =
     !PHAI_TRA_LOI.has(slide?.type) ||
+    (slide?.type === "dialogue" && !slide?.content?.question) ||
     answerFeedback !== null ||
     interactiveDone;
 
@@ -676,14 +730,18 @@ export default function LessonPage() {
               content={slide.content}
               onAnswerRecorded={(isCorrect) => {
                 setInteractiveDone(true);
-                if (quizAnswers[currentSlide]) return;
+                if (quizAnswers[currentSlide]) {
+                  if (isCorrect) soundManager.playCorrect();
+                  else soundManager.playWrong();
+                  return;
+                }
                 setQuizAnswers((prev) => ({
                   ...prev,
                   [currentSlide]: { answer: null, correct: isCorrect },
                 }));
-                // GĐ 2b — hội thoại cũng có câu hỏi, ghi lại như slide quiz
+                const qRef = `lesson:${lessonId}:${currentSlide}`;
                 recordAttempt({
-                  ref: `lesson:${lessonId}:${currentSlide}`,
+                  ref: qRef,
                   source: "lesson",
                   lessonId,
                   grade: found?.grade?.id || 1,
@@ -693,6 +751,23 @@ export default function LessonPage() {
                 if (isCorrect) {
                   soundManager.playCorrect();
                   grantReward("lesson.quiz_correct", lessonId);
+                } else {
+                  soundManager.playWrong();
+                  recordMistake({
+                    lessonId,
+                    ref: qRef,
+                    question: slide.content?.question || "",
+                    options: slide.content?.options || [
+                      "Đúng rồi 👍",
+                      "Sai rồi 👎",
+                    ],
+                    answer: slide.content?.correctAnswer ?? null,
+                    explanation:
+                      slide.content?.explanation ||
+                      "Xem lại hội thoại nhé!",
+                    grade: found?.grade?.id || 1,
+                    chapterTitle: found?.chapter?.name || "Bài học",
+                  });
                 }
               }}
             />
@@ -723,10 +798,14 @@ export default function LessonPage() {
             <MultiQuizSlide
               key={currentSlide}
               content={slide.content}
-              onDone={({ isCorrect }) =>
+              lessonId={lessonId}
+              slideIndex={currentSlide}
+              initialState={quizAnswers[currentSlide]?.savedState || null}
+              onDone={({ isCorrect, daChon }) =>
                 handleInteractiveAnswer({
                   isCorrect,
                   dapAn: (slide.content.answers || []).join(" · "),
+                  savedState: { daChon, dung: isCorrect },
                 })
               }
             />
@@ -736,13 +815,17 @@ export default function LessonPage() {
             <BuildExpressionSlide
               key={currentSlide}
               content={slide.content}
-              onDone={({ isCorrect, bieuThuc }) =>
+              lessonId={lessonId}
+              slideIndex={currentSlide}
+              initialState={quizAnswers[currentSlide]?.savedState || null}
+              onDone={({ isCorrect, bieuThuc, oDaDien, soLanSai }) =>
                 handleInteractiveAnswer({
                   isCorrect,
                   dapAn:
                     (slide.content.solutions || [])
                       .map((s) => `${slide.content.target} = ${s.join(" ")}`)
                       .join("  |  ") || bieuThuc?.join(" "),
+                  savedState: { oDaDien, dung: isCorrect, soLanSai },
                 })
               }
             />
@@ -752,12 +835,16 @@ export default function LessonPage() {
             <MatchPairsSlide
               key={currentSlide}
               content={slide.content}
-              onDone={({ isCorrect }) =>
+              lessonId={lessonId}
+              slideIndex={currentSlide}
+              initialState={quizAnswers[currentSlide]?.savedState || null}
+              onDone={({ isCorrect, daNoi, soLanSai }) =>
                 handleInteractiveAnswer({
                   isCorrect,
                   dapAn: (slide.content.pairs || [])
                     .map((p) => `${p[0]} → ${p[1]}`)
                     .join(" · "),
+                  savedState: { daNoi, soLanSai },
                 })
               }
             />
@@ -767,10 +854,14 @@ export default function LessonPage() {
             <TypeAnswerSlide
               key={currentSlide}
               content={slide.content}
-              onDone={({ isCorrect }) =>
+              lessonId={lessonId}
+              slideIndex={currentSlide}
+              initialState={quizAnswers[currentSlide]?.savedState || null}
+              onDone={({ isCorrect, daGo, soLanSai }) =>
                 handleInteractiveAnswer({
                   isCorrect,
                   dapAn: slide.content.answer,
+                  savedState: { nhap: daGo, dung: isCorrect, soLanSai },
                 })
               }
             />
@@ -780,10 +871,14 @@ export default function LessonPage() {
             <NumberLineAnswerSlide
               key={currentSlide}
               content={slide.content}
-              onDone={({ isCorrect }) =>
+              lessonId={lessonId}
+              slideIndex={currentSlide}
+              initialState={quizAnswers[currentSlide]?.savedState || null}
+              onDone={({ isCorrect, daChon, soLanSai }) =>
                 handleInteractiveAnswer({
                   isCorrect,
                   dapAn: slide.content.answer,
+                  savedState: { chon: daChon, dung: isCorrect, soLanSai },
                 })
               }
             />

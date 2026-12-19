@@ -17,20 +17,56 @@
  *   • `answer` — số đúng (số tự nhiên). Luật chấm: `matchesNumber` — so theo GIÁ TRỊ nên bé gõ
  *     `16` hay `016` đều đúng, còn `1 6` (có dấu cách) là không phải số.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Delete, RotateCcw, Volume2 } from "lucide-react";
 import speechHelper from "../../utils/speechHelper";
+import ReportQuestionButton from "../../components/report/ReportQuestionButton";
 import { matchesNumber } from "./answerLogic.js";
 
 /** Số chữ số tối đa — đủ cho mọi bài trong chương trình (lớn nhất là số có 6 chữ số). */
 const TOI_DA_CHU_SO = 6;
 
-export function TypeAnswerSlide({ content, onDone }) {
-  const [nhap, setNhap] = useState("");
-  const [daCham, setDaCham] = useState(false);
-  const [dung, setDung] = useState(false);
-  const [soLanSai, setSoLanSai] = useState(0);
+export function TypeAnswerSlide({
+  content,
+  onDone,
+  lessonId,
+  slideIndex,
+  initialState = null,
+}) {
+  const [nhap, setNhap] = useState(() =>
+    typeof initialState?.nhap === "string" ? initialState.nhap : "",
+  );
+  const [daCham, setDaCham] = useState(() => Boolean(initialState));
+  const [dung, setDung] = useState(() => Boolean(initialState?.dung));
+  const [soLanSai, setSoLanSai] = useState(
+    () => Number(initialState?.soLanSai) || 0,
+  );
+  const [speaking, setSpeaking] = useState(false);
+  const feedbackRef = useRef(null);
+
+  useEffect(() => () => speechHelper.stop(), []);
+  useEffect(() => {
+    if (daCham) {
+      feedbackRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  }, [daCham]);
+
+  const handleSpeak = () => {
+    if (speaking) {
+      speechHelper.stop();
+      setSpeaking(false);
+      return;
+    }
+    speechHelper.speak(
+      content.question,
+      () => setSpeaking(true),
+      () => setSpeaking(false),
+    );
+  };
 
   const bamSo = (chuSo) => {
     if (daCham) return;
@@ -62,6 +98,26 @@ export function TypeAnswerSlide({ content, onDone }) {
     setDung(false);
   };
 
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (daCham) return;
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        bamSo(e.key);
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        xoaMot();
+      } else if (e.key === "Enter" && nhap !== "") {
+        e.preventDefault();
+        kiemTra();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
   return (
     <div className="slide-quiz-card type-answer-card">
       <div className="quiz-header-banner">
@@ -79,12 +135,18 @@ export function TypeAnswerSlide({ content, onDone }) {
           )}
           <button
             type="button"
-            className="quiz-speak-btn"
-            onClick={() => speechHelper.speak(content.question)}
-            title="Nghe đọc câu hỏi"
+            className={`quiz-speak-btn ${speaking ? "is-playing" : ""}`}
+            onClick={handleSpeak}
+            title={speaking ? "Dừng đọc" : "Nghe đọc câu hỏi"}
           >
             <Volume2 size={18} />
           </button>
+          <ReportQuestionButton
+            lessonId={lessonId}
+            slideIndex={slideIndex}
+            questionText={content.question}
+            correctAnswer={content.answer}
+          />
         </div>
       </div>
 
@@ -155,6 +217,7 @@ export function TypeAnswerSlide({ content, onDone }) {
 
       {daCham && (
         <div
+          ref={feedbackRef}
           className={`quiz-feedback quiz-feedback-${dung ? "correct" : "wrong"}`}
         >
           <span>

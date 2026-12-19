@@ -68,7 +68,7 @@ export const g3c14 = {
               22
             ],
             "answer": 12,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 12."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 12."
           }
         },
         {
@@ -82,7 +82,7 @@ export const g3c14 = {
               16
             ],
             "answer": 15,
-            "mascotHint": "hàng đơn vị 3 × 5 = 15, viết 5 nhớ 1. Kết quả 15."
+            "mascotHint": "Tính hàng đơn vị: 3 × 5 = 15, viết 5 nhớ 1. Kết quả là 15."
           }
         },
         {

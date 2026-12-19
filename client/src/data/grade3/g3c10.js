@@ -93,7 +93,7 @@ export const g3c10 = {
               13
             ],
             "answer": 3,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 3."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 3."
           }
         },
         {
@@ -107,7 +107,7 @@ export const g3c10 = {
               6
             ],
             "answer": 4,
-            "mascotHint": "hàng đơn vị 2 + 2 = 4, viết 4. Kết quả 4."
+            "mascotHint": "Ta tính: 2 + 2 = 4."
           }
         },
         {
@@ -216,7 +216,7 @@ export const g3c10 = {
               11
             ],
             "answer": 1,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 1."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 1."
           }
         },
         {
@@ -230,7 +230,7 @@ export const g3c10 = {
               5
             ],
             "answer": 3,
-            "mascotHint": "hàng đơn vị 4 − 1 = 3, viết 3. Kết quả 3."
+            "mascotHint": "Ta tính: 4 − 1 = 3."
           }
         },
         {
@@ -360,7 +360,7 @@ export const g3c10 = {
               3435
             ],
             "answer": 3434,
-            "mascotHint": "hàng đơn vị 6 + 8 = 14, viết 4 nhớ 1. Kết quả 3434."
+            "mascotHint": "Tính hàng đơn vị: 6 + 8 = 14, viết 4 nhớ 1. Kết quả là 3434."
           }
         },
         {
@@ -452,7 +452,7 @@ export const g3c10 = {
               25
             ],
             "answer": 15,
-            "mascotHint": "Bé đặt tính rồi tính từ hàng đơn vị. Kết quả 15."
+            "mascotHint": "Bé tính cẩn thận từ phải sang trái (hàng đơn vị). Kết quả là 15."
           }
         },
         {
@@ -466,7 +466,7 @@ export const g3c10 = {
               8
             ],
             "answer": 6,
-            "mascotHint": "hàng đơn vị 3 × 2 = 6, viết 6. Kết quả 6."
+            "mascotHint": "Tính hàng đơn vị: 3 × 2 = 6, viết 6. Kết quả là 6."
           }
         },
         {
@@ -697,7 +697,7 @@ export const g3c10 = {
               9256
             ],
             "answer": 9255,
-            "mascotHint": "hàng đơn vị 5 × 3 = 15, viết 5 nhớ 1. Kết quả 9255."
+            "mascotHint": "Tính hàng đơn vị: 5 × 3 = 15, viết 5 nhớ 1. Kết quả là 9255."
           }
         },
         {
@@ -828,7 +828,7 @@ export const g3c10 = {
               19
             ],
             "answer": 9,
-            "mascotHint": "hàng đơn vị 4 < 5 nên mượn 1: 14 − 5 = 9, viết 9. Kết quả 9."
+            "mascotHint": "Tính hàng đơn vị: 4 < 5 nên mượn 1: 14 − 5 = 9, viết 9. Kết quả là 9."
           }
         },
         {
@@ -941,7 +941,7 @@ export const g3c10 = {
               6707
             ],
             "answer": 6706,
-            "mascotHint": "hàng đơn vị 2 + 4 = 6, viết 6. Kết quả 6706."
+            "mascotHint": "Tính hàng đơn vị: 2 + 4 = 6, viết 6. Kết quả là 6706."
           }
         },
         {

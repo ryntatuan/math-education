@@ -534,15 +534,6 @@ export const g2c3 = {
         {
           type: "quiz",
           content: {
-            question: "1 + 1 bằng bao nhiêu?",
-            options: [1, 2, 3, 4],
-            answer: 2,
-            mascotHint: "hàng đơn vị 1 + 1 = 2, viết 2. Kết quả 2."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
             question:
               "Mẹ mua 2 kg gạo rồi mua thêm 3 kg gạo nữa. Hỏi mẹ mua tất cả bao nhiêu ki-lô-gam gạo?",
             options: ["1 kg", "5 kg", "6 kg", "23 kg"],
@@ -631,15 +622,6 @@ export const g2c3 = {
               sign: "−"
             },
             text: "Bé tự đặt tính: 4 − 1\nhàng đơn vị 4 − 1 = 3, viết 3\nVậy 4 − 1 = 3."
-          }
-        },
-        {
-          type: "quiz",
-          content: {
-            question: "6 − 5 bằng bao nhiêu?",
-            options: [1, 2, 3],
-            answer: 1,
-            mascotHint: "hàng đơn vị 6 − 5 = 1, viết 1. Kết quả 1."
           }
         },
         {

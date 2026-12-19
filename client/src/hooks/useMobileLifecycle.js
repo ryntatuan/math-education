@@ -142,7 +142,14 @@ export function useMobileLifecycle() {
           try {
             const currentUser = (await supabase.auth.getUser()).data?.user
             if (currentUser) {
-              await syncService.autoMigrateGuestDataToCloud(currentUser)
+              const migRes =
+                await syncService.autoMigrateGuestDataToCloud(currentUser)
+              if (migRes?.activeChild) {
+                useAuthStore.setState({
+                  activeChild: migRes.activeChild,
+                  isGuest: false,
+                })
+              }
             }
           } catch (syncErr) {
             console.warn('Lỗi autoMigrate sau deep link:', syncErr)
