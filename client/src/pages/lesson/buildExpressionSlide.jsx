@@ -22,7 +22,6 @@
  * bấm ô đã có thẻ để trả thẻ về khay.
  */
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { RotateCcw, Volume2 } from "lucide-react";
 import speechHelper from "../../utils/speechHelper";
 import { matchesTarget, oTrongDauTien, demODaDien } from "./answerLogic.js";

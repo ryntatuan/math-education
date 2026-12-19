@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import Button from "../components/ui/Button";
 import GoogleIcon from "../components/common/GoogleIcon";
 import ProgressBar, { StarsDisplay } from "../components/ui/ProgressBar";
@@ -167,6 +167,8 @@ export default function LessonPage() {
   /** Ba dạng bài mới (chọn nhiều đáp án · ghép thẻ · nối cặp) tự quản trạng thái của chúng
    *  — trang chỉ cần biết “slide này đã trả lời xong chưa” để mở nút Tiếp tục. */
   const [interactiveDone, setInteractiveDone] = useState(false);
+  /** Chỉ hiện banner "đã trả lời rồi" khi bé quay lại slide đã làm từ trước (không hiện ngay sau khi vừa bấm Kiểm tra). */
+  const [revisitedAnswered, setRevisitedAnswered] = useState(false);
 
   // Phần thưởng THỰC SỰ đã cấp, lưu lại để hiển thị ở màn hình kết quả.
   // Không thể tính lại từ `isRelearning` ở render sau: completeLesson() đã
@@ -192,7 +194,6 @@ export default function LessonPage() {
   const correctAnswers = Object.values(quizAnswers).filter(
     (a) => a.correct,
   ).length;
-  const alreadyAnsweredCurrent = Boolean(quizAnswers[currentSlide]);
   const isInteractiveSlide =
     slide?.type === "multiQuiz" ||
     slide?.type === "buildExpression" ||
@@ -323,10 +324,12 @@ export default function LessonPage() {
       setSelectedAnswer(saved.answer ?? null);
       setAnswerFeedback(saved.correct ? "correct" : "wrong");
       setInteractiveDone(true);
+      setRevisitedAnswered(true);
     } else {
       setSelectedAnswer(null);
       setAnswerFeedback(null);
       setInteractiveDone(false);
+      setRevisitedAnswered(false);
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     if (document.documentElement) document.documentElement.scrollTop = 0;
@@ -584,6 +587,7 @@ export default function LessonPage() {
                 setSelectedAnswer(null);
                 setAnswerFeedback(null);
                 setInteractiveDone(false);
+                setRevisitedAnswered(false);
                 setEarnedReward(null);
               }}
               className="result-action-btn"
@@ -710,7 +714,7 @@ export default function LessonPage() {
           {/* ── Ba dạng bài mới (2026-09-28), lấy ý từ Duolingo Math ──
               Mỗi dạng tự quản trạng thái của nó rồi báo kết quả qua `onDone`;
               phần ghi sổ câu sai / thưởng / combo do `handleInteractiveAnswer` lo. */}
-          {isInteractiveSlide && alreadyAnsweredCurrent && (
+          {isInteractiveSlide && revisitedAnswered && (
             <div className="lesson-answered-banner" role="status">
               ✅ Bé đã trả lời câu này rồi — bấm <strong>Tiếp tục</strong> để đi tiếp nhé!
             </div>
@@ -817,14 +821,18 @@ export default function LessonPage() {
         <Button
           variant={isLastSlide ? "success" : "primary"}
           size="lg"
+          icon={
+            !canGoNext ? <Lock size={16} strokeWidth={2.5} /> : undefined
+          }
           iconRight={
-            !isLastSlide ? (
+            canGoNext && !isLastSlide ? (
               <ArrowRight size={20} strokeWidth={2.5} />
             ) : undefined
           }
           onClick={handleNext}
           disabled={!canGoNext}
           glow={canGoNext}
+          title={!canGoNext ? "Bé hãy trả lời câu hỏi trước nhé!" : undefined}
           className="lesson-nav-btn lesson-nav-btn-next"
         >
           {isLastSlide ? "🎉 Hoàn thành bài" : "Tiếp tục"}

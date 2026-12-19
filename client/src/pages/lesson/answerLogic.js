@@ -275,6 +275,17 @@ export function matchesNumberLine(giaTri, dapAn) {
 }
 
 /**
+ * Vị trí khởi đầu của con trỏ trên trục số (`numberLineAnswer`):
+ * LUÔN hiển thị con trỏ ngay khi mở slide để bé thấy vật cần kéo,
+ * nhưng KHÔNG bao giờ đặt sẵn đúng vào đáp án (nếu vạch đầu trùng đáp án thì đặt ở vạch cuối).
+ */
+export function initialNumberLineTick(ticks, answer) {
+  const ds = ticks || [];
+  if (ds.length < 2) return null;
+  return matchesNumberLine(ds[0], answer) ? ds[ds.length - 1] : ds[0];
+}
+
+/**
  * ĐẢO VÒNG cho cột “nối cặp”: dữ liệu viết theo cặp (1–1, 2–2 …) nên nếu vẽ nguyên thứ tự thì
  * bé chỉ việc nối hàng trên với hàng dưới — hết bài mà không phải nghĩ.
  *

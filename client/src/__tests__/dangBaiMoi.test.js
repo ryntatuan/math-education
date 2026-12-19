@@ -19,6 +19,7 @@ import {
   demODaDien,
   dungTatCa,
   evaluateTokens,
+  initialNumberLineTick,
   isNumberToken,
   isOperator,
   khoaCap,
@@ -405,6 +406,14 @@ describe("nearestTick / matchesNumberLine — kéo con trỏ trên trục số (
     expect(matchesNumberLine(4, 6)).toBe(false);
     expect(matchesNumberLine(null, 6)).toBe(false);
     expect(matchesNumberLine(6, undefined)).toBe(false);
+  });
+
+  it("initialNumberLineTick luôn hiện con trỏ ngay từ đầu nhưng không đặt sẵn đúng đáp án", () => {
+    expect(initialNumberLineTick(vach, 6)).toBe(0);
+    expect(initialNumberLineTick(vach, 0)).toBe(10);
+    expect(initialNumberLineTick([40, 41, 42, 43, 44, 45], 42)).toBe(40);
+    expect(initialNumberLineTick([40], 40)).toBeNull();
+    expect(initialNumberLineTick([], 40)).toBeNull();
   });
 });
 

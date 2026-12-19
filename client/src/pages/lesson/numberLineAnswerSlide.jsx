@@ -17,10 +17,14 @@
  *     (bé kéo đúng cũng không bao giờ chạm tới) — cổng soạn bài chặn điều đó.
  */
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { RotateCcw, Volume2 } from "lucide-react";
 import speechHelper from "../../utils/speechHelper";
-import { matchesNumberLine, nearestTick, ticksOf } from "./answerLogic.js";
+import {
+  initialNumberLineTick,
+  matchesNumberLine,
+  nearestTick,
+  ticksOf,
+} from "./answerLogic.js";
 
 /** Hiện số kiểu Việt Nam: 1 000 (dấu cách phân cách nghìn). Vạch của bài học chỉ là số nhỏ. */
 const hienSo = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -28,7 +32,9 @@ const hienSo = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 export function NumberLineAnswerSlide({ content, onDone }) {
   const ticks = ticksOf(content);
   const n = ticks.length;
-  const [chon, setChon] = useState(null);
+  const mocDau = initialNumberLineTick(ticks, content.answer);
+  const [chon, setChon] = useState(mocDau);
+  const [daTuongTac, setDaTuongTac] = useState(false);
   const [daCham, setDaCham] = useState(false);
   const [dung, setDung] = useState(false);
   const [soLanSai, setSoLanSai] = useState(0);
@@ -47,11 +53,13 @@ export function NumberLineAnswerSlide({ content, onDone }) {
     if (!r || r.width === 0 || n < 2) return;
     const ti = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
     setChon(nearestTick(ticks[0] + ti * (ticks[n - 1] - ticks[0]), ticks));
+    setDaTuongTac(true);
   };
 
   const chonVach = (giaTri) => {
     if (daCham) return;
     setChon(giaTri);
+    setDaTuongTac(true);
   };
 
   const bamPhim = (e) => {
@@ -60,14 +68,16 @@ export function NumberLineAnswerSlide({ content, onDone }) {
     if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
       e.preventDefault();
       setChon(ticks[Math.max(0, i - 1)]);
+      setDaTuongTac(true);
     } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
       e.preventDefault();
       setChon(ticks[Math.min(n - 1, i + 1)]);
+      setDaTuongTac(true);
     }
   };
 
   const kiemTra = () => {
-    if (daCham || chon === null) return;
+    if (daCham || !daTuongTac || chon === null) return;
     const ok = matchesNumberLine(chon, content.answer);
     setDaCham(true);
     setDung(ok);
@@ -80,7 +90,8 @@ export function NumberLineAnswerSlide({ content, onDone }) {
   };
 
   const lamLai = () => {
-    setChon(null);
+    setChon(mocDau);
+    setDaTuongTac(false);
     setDaCham(false);
     setDung(false);
   };
@@ -132,7 +143,7 @@ export function NumberLineAnswerSlide({ content, onDone }) {
           aria-valuemin={ticks[0]}
           aria-valuemax={ticks[n - 1]}
           aria-valuenow={chon ?? ticks[0]}
-          aria-valuetext={chon === null ? "chưa chọn" : hienSo(chon)}
+          aria-valuetext={!daTuongTac ? "chưa chọn" : hienSo(chon)}
           onPointerDown={(e) => {
             if (daCham) return;
             e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -156,7 +167,7 @@ export function NumberLineAnswerSlide({ content, onDone }) {
                 key={t}
                 type="button"
                 className={`number-line-label ${
-                  chon === t ? `is-picked ${lopChon}` : ""
+                  daTuongTac && chon === t ? `is-picked ${lopChon}` : ""
                 }`}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -184,7 +195,7 @@ export function NumberLineAnswerSlide({ content, onDone }) {
             ))}
             {chon !== null && (
               <span
-                className={`number-line-marker ${lopChon}`}
+                className={`number-line-marker ${!daTuongTac ? "is-idle" : lopChon}`}
                 style={{ left: `${viTri(chon)}%` }}
                 aria-hidden="true"
               />
@@ -198,19 +209,19 @@ export function NumberLineAnswerSlide({ content, onDone }) {
         </p>
       )}
 
-      {/* (3) Nút kiểm tra — chỉ bật khi bé đã chọn một vạch. */}
+      {/* (3) Nút kiểm tra — chỉ bật khi bé đã kéo hoặc bấm chọn một vạch. */}
       <button
         type="button"
         className="quiz-check-btn number-line-check"
         onClick={kiemTra}
-        disabled={chon === null || daCham}
+        disabled={!daTuongTac || chon === null || daCham}
       >
         KIỂM TRA
       </button>
 
       {!daCham && n >= 2 && (
         <p className="build-expr-hint">
-          {chon === null
+          {!daTuongTac
             ? "Kéo con trỏ trên trục số (hoặc bấm vào số) để chọn đáp án"
             : `Bé đang chọn: ${hienSo(chon)}`}
         </p>
