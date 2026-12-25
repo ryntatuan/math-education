@@ -52,6 +52,7 @@
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px);
   max-width: 1060px;
   margin: 0 auto;
   width: 100%;
@@ -67,7 +68,7 @@
   position: sticky;
   top: 0;
   background: var(--color-bg, #f8fafc);
-  padding: 14px 0;
+  padding: calc(14px + var(--sat, 0px)) 0 14px;
   z-index: 20;
   border-bottom: 1.5px solid rgba(0, 0, 0, 0.05);
 }
@@ -1316,7 +1317,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 16px 0;
+  padding: 16px 0 calc(16px + var(--sab, 0px));
   border-top: 2px solid rgba(0, 0, 0, 0.06);
   position: sticky;
   bottom: 0;

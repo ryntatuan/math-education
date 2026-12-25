@@ -5,6 +5,7 @@
 .sidebar {
   width: 260px;
   height: 100vh;
+  height: 100dvh;
   position: fixed;
   top: 0;
   left: 0;
@@ -17,7 +18,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 24px 18px 20px 18px;
+  padding: calc(24px + var(--sat, 0px)) 18px calc(20px + var(--sab, 0px)) calc(18px + var(--sal, 0px));
   box-sizing: border-box;
   z-index: 100;
   overflow-y: auto;
